@@ -63,6 +63,8 @@ Do not analyse until these are ticked or their absence is written down.
 - [ ] The period is at least one buying cycle long and ended one cycle ago.
 - [ ] Sales, stock gaps, press and price changes in the period are listed.
 
+The full list is in `references/checks.md`, 71 checks with fault and fix on the question, anchor, spend, claims, paths, each channel, customer answers and the step. It also holds how to read sources that disagree, tests from cheap to dear and wording for the owner.
+
 ## 2. The scoreboard
 Numbers no platform can bend. Run the script from the skill's folder.
 
