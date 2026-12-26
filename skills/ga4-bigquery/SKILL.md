@@ -48,12 +48,13 @@ The export gives you every event as a raw row, with no sampling and no row limit
 | A person | `user_pseudo_id`, the browser's id. `user_id` only if the site sends one |
 | A session | `user_pseudo_id` together with the `ga_session_id` parameter. The session id alone is not unique |
 | Time | `event_timestamp` is microseconds in UTC. `event_date` is the day in the property's time zone |
-| Source of the session | `session_traffic_source_last_click` in exports since 2024. `traffic_source` is the person's first ever source, not the session's |
+| Source of the session | `session_traffic_source_last_click` in newer exports. Check that the oldest table in your range has it. `traffic_source` is the person's first ever source, not the session's |
 | Orders | `ecommerce.transaction_id` and `ecommerce.purchase_revenue` on `purchase` events, with products in `items` |
 
 **Things that differ between properties**
 - Streaming tables only, daily only, or both. Both can hold today twice.
-- Daily limits on standard properties can stop the export on busy days. Run the missing days query.
+- The daily export of a standard property is limited to 1 million events a day. A property that keeps going over it has the export paused, and the missed days are not filled in later. Streaming has no such limit. Run the missing days query.
+- Streaming tables are best effort and leave out some source fields for new visitors. Use the daily table for source questions.
 - Older tables lack newer fields. Read the schema tab of the oldest table in the range.
 - Region is fixed for the dataset. Tables in two regions cannot be joined.
 
@@ -146,10 +147,10 @@ How to read this run. The query looks sensible and has five faults. It would sca
 |---|---|
 | The interface estimates large user counts | User totals differ by a small share |
 | Modelled data for visitors who declined cookies | In the interface, never in the export |
-| Google Signals | Used by the interface to join devices, not in the export |
+| Reporting identity | The interface can join devices by user id and add modelled users. Set it to device based while you compare |
 | Attribution | The interface applies its model. The export holds raw source fields |
 | Time zone | `event_date` follows the property. A filter on `event_timestamp` follows UTC |
-| Late events | Daily tables can still change for up to three days |
+| Late events | A daily table is updated for up to two days after its own date, now and then later |
 | Rows withheld on small numbers | Hidden in the interface, present in the export |
 
 A gap of a few percent on sessions and users is normal. Orders and revenue should match closely once repeats are removed.
@@ -200,7 +201,7 @@ Out of 100. Pass line 85. An unrun query scores at most 40 and is labelled "writ
 | 15 | Cost and care | Bytes known, columns named, no writes without a yes |
 
 ## Illustration, counting listeners or listening
-Picture an audio site shaped like SoundCloud, with a `play_started` event. The event is made up.
+Picture a made up audio site with a `play_started` event.
 - "How many plays" counts events.
 - "How many people played" counts person ids.
 - "How many visits had a play" counts session keys.

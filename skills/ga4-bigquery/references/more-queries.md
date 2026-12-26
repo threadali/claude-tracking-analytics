@@ -1,6 +1,6 @@
 # More GA4 BigQuery queries
 
-Health checks first, then analysis, then the summary table. Written from Google's published export schema and not run on a live dataset. Change the project, dataset number and dates, and run on one day first.
+Health checks first, then analysis, then the summary table. Field names were checked against Google's export schema page (support.google.com/analytics/answer/7029846) on 26 December 2026. The queries were not run on a live dataset. Change the project, dataset number and dates, and run on one day first.
 
 ## Missing or thin days
 Run before any other query on a new range. A missing date means a stopped export or no data.
@@ -72,7 +72,7 @@ LIMIT 50;
 ```
 
 ## Channel paths before a purchase
-Gives the path, conversions and value columns that the path script in `attribution-analysis` reads. Looks back over the range you load, so start the range one buying cycle before the first purchase that counts.
+Gives the path, conversions and value columns that the path script in `attribution-analysis` reads. Looks back over the range you load, so start the range one buying cycle before the first purchase that counts. The channel here is source and medium, because Google's schema page lists no channel group field in this record. If your schema tab shows one, use it.
 
 ```sql
 WITH sessions AS (
@@ -80,7 +80,10 @@ WITH sessions AS (
     user_pseudo_id,
     (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id') AS session_id,
     MIN(event_timestamp) AS started,
-    IFNULL(ANY_VALUE(session_traffic_source_last_click.cross_channel_campaign.default_channel_group), 'Unknown') AS channel
+    CONCAT(
+      IFNULL(ANY_VALUE(session_traffic_source_last_click.cross_channel_campaign.source), 'unknown'), ' / ',
+      IFNULL(ANY_VALUE(session_traffic_source_last_click.cross_channel_campaign.medium), 'unknown')
+    ) AS channel
   FROM `your-project.analytics_123456789.events_*`
   WHERE _TABLE_SUFFIX BETWEEN '20261001' AND '20261128'
     AND user_pseudo_id IS NOT NULL
@@ -171,7 +174,7 @@ WHERE first_order >= first_seen;
 ```
 
 ## Daily summary table
-One small table for dashboards. Schedule it daily to rewrite the last four days, because late events still arrive.
+One small table for dashboards. Schedule it daily to rewrite the last four days, because late events still arrive. The `DELETE` and `INSERT` need a project with billing on. The free sandbox refuses them.
 
 ```sql
 CREATE TABLE IF NOT EXISTS `your-project.reporting.ga4_daily` (
@@ -189,7 +192,10 @@ WITH s AS (
     CONCAT(user_pseudo_id, '-', CAST((
       SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id'
     ) AS STRING)) AS session_key,
-    IFNULL(ANY_VALUE(session_traffic_source_last_click.cross_channel_campaign.default_channel_group), 'Unknown') AS channel,
+    CONCAT(
+      IFNULL(ANY_VALUE(session_traffic_source_last_click.cross_channel_campaign.source), 'unknown'), ' / ',
+      IFNULL(ANY_VALUE(session_traffic_source_last_click.cross_channel_campaign.medium), 'unknown')
+    ) AS channel,
     COUNTIF(event_name = 'generate_lead') AS leads,
     COUNT(DISTINCT IF(event_name = 'purchase', NULLIF(ecommerce.transaction_id, ''), NULL)) AS orders
   FROM `your-project.analytics_123456789.events_*`

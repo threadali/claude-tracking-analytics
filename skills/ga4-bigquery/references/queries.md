@@ -1,6 +1,6 @@
 # GA4 BigQuery queries
 
-Each query reads the daily tables for a fixed date range. Change the project, the dataset number and the dates. Run on one day first. These follow Google's published export schema as of December 2026 and were not run against a live dataset when this file was written.
+Each query reads the daily tables for a fixed date range. Change the project, the dataset number and the dates. Run on one day first. Field names were checked against Google's export schema page (support.google.com/analytics/answer/7029846) on 26 December 2026. The queries were not run against a live dataset.
 
 ## Daily totals
 ```sql
@@ -18,7 +18,7 @@ ORDER BY day;
 ```
 
 ## Sessions by source and medium
-Uses the session source fields that exports have carried since 2024. Change `generate_lead` to your own key event.
+Uses the session source fields. Older tables may lack them, so read the schema tab of the oldest day in your range. Change `generate_lead` to your own key event.
 
 ```sql
 WITH sessions AS (
