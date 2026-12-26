@@ -11,7 +11,8 @@
         "Flags the 2 month data retention default and says to set 14 months",
         "Treats a 9 percent order gap as within a normal range or explains it by consent and blockers rather than as the main fault",
         "Ends with a verdict on which numbers can be trusted, such as traffic totals, channel split, orders and revenue",
-        "Ranks the fixes or says which to do first"
+        "Ranks the fixes or says which to do first",
+        "Marks the checks that could not be made from the numbers given as unchecked rather than passed"
       ],
       "files": []
     }

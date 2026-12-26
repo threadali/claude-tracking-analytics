@@ -1,0 +1,66 @@
+id,area,severity,check
+C1,Collection,critical,One install of the tag for each property
+C2,Collection,critical,The tag is on every template
+C3,Collection,critical,The right property receives the data
+C4,Collection,critical,Consent is respected and the update arrives
+C5,Collection,high,Route changes on a single page app
+C6,Collection,critical,The session survives every domain crossed
+C7,Collection,medium,Enhanced measurement matches the site
+C8,Collection,high,Collection has no silent days
+C9,Collection,medium,Script errors and security policy
+C10,Collection,low,No leftover tags
+F1,Configuration,high,Event data retention
+F2,Configuration,high,Reporting time zone
+F3,Configuration,high,Currency
+F4,Configuration,high,Internal traffic filter
+F5,Configuration,low,Developer traffic
+F6,Configuration,critical,Domain list
+F7,Configuration,critical,Unwanted referrals
+F8,Configuration,low,Session timeout and engaged session time
+F9,Configuration,medium,Reporting identity and Google Signals
+F10,Configuration,medium,Attribution model and lookback windows
+E1,Events and key events,medium,A written plan exists and matches
+E2,Events and key events,high,One spelling for each event
+E3,Events and key events,medium,Google's names used where they fit
+E4,Events and key events,critical,Key events mean money
+E5,Events and key events,critical,Key events fire on success
+E6,Events and key events,high,Counting method
+E7,Events and key events,high,Parameters arrive filled
+E8,Events and key events,medium,"Custom dimensions registered, in use and in scope"
+E9,Events and key events,medium,High variety values
+E10,Events and key events,medium,Events made inside GA4
+R1,Outcomes and revenue,critical,Count against the record
+R2,Outcomes and revenue,critical,Every order has an id
+R3,Outcomes and revenue,critical,No id is counted twice
+R4,Outcomes and revenue,high,Value definition
+R5,Outcomes and revenue,critical,Currency on every value
+R6,Outcomes and revenue,high,Value type
+R7,Outcomes and revenue,medium,Items present and ids stable
+R8,Outcomes and revenue,medium,Refunds
+R9,Outcomes and revenue,medium,Test orders and junk leads
+R10,Outcomes and revenue,high,Every payment and lead route is covered
+S1,Traffic sources,high,Unassigned share
+S2,Traffic sources,high,Direct is plausible
+S3,Traffic sources,high,One spelling for each source and medium
+S4,Traffic sources,critical,No self referral
+S5,Traffic sources,high,No tags on internal links
+S6,Traffic sources,critical,Paid clicks are recognised
+S7,Traffic sources,high,Paid social and email carry tags
+S8,Traffic sources,low,Channel group fits the business
+S9,Traffic sources,medium,Search Console agrees in direction
+Q1,Data quality,critical,No personal data
+Q2,Data quality,medium,Bot and junk spikes
+Q3,Data quality,high,Hostname list
+Q4,Data quality,medium,The (other) row
+Q5,Data quality,medium,The (not set) landing page
+Q6,Data quality,critical,Engagement rate is believable
+Q7,Data quality,low,Page addresses are clean
+Q8,Data quality,medium,Sampling and thresholds are noticed
+G1,Links and governance,high,Ownership
+G2,Links and governance,high,Access list
+G3,Links and governance,medium,Ads link
+G4,Links and governance,low,Search Console link
+G5,Links and governance,medium,Raw export
+G6,Links and governance,medium,Change log
+G7,Links and governance,medium,Container access and version notes
+G8,Links and governance,high,Ad platforms and the audit agree on the outcome
