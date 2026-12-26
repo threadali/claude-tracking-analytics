@@ -1,0 +1,7 @@
+name,kind,row,definition,source,comparison,good,series,question
+Qualified leads,kpi,1,Leads sales accepted,CRM,previous,up,1,
+Cost for each qualified lead,kpi,1,Spend divided by qualified leads,CRM and ad accounts,target,,1,
+Impressions,kpi,1,Ad impressions,Ad accounts,,up,1,
+Leads by week,line,2,Leads sales accepted,CRM,last_year,up,2,trend
+Leads by channel,pie,3,Leads sales accepted,CRM,,,8,share
+Spend and leads,combo,3,Spend beside leads,Ad accounts,,,2,relation
