@@ -18,7 +18,9 @@ Claude analytics skills for Claude Code that make your marketing numbers trustwo
 - Consent Mode v2 wired and tested, and a straight answer on whether server side tracking pays for you
 - UTM links built and checked before they go out
 - A method for the day traffic drops, for tools that disagree and for finding which channel really works
-- Seven small scripts that do the sums, so no number is guessed from a screen
+- Written checks for every job, each with what to look at, what good looks like and how to fix it
+- A score out of 100 with a pass line, so you know when a job is really done
+- Nineteen small scripts that count and check, so no number is guessed from a screen
 - Nothing changed in your accounts without your yes
 
 ## Install in 60 seconds
@@ -92,12 +94,24 @@ flowchart LR
 | `marketing-dashboard` | Design a KPI dashboard that answers one question on one screen |
 | `analytics-reporting` | Write a monthly report that leads with the conclusion and ends with actions |
 
-## UTM builder, tracking plan checker and five more scripts
+## GA4 audit score, GTM container checker and 17 more scripts
 
-Seven small scripts ship inside the skills. They use the Python standard library only, so there is nothing to install. Claude runs them for you, or you can run them yourself.
+Nineteen small scripts ship inside the skills. They use the Python standard library only, so there is nothing to install. Claude runs them for you, or you can run them yourself.
 
 | Script | What it does |
 |---|---|
+| `score_audit.py` | Turns the results of 65 GA4 checks into a score, a verdict and the first five fixes |
+| `scan_exports.py` | Scans GA4 exports for split event names, personal data in addresses and wrong sources |
+| `check_install.py` | Counts the Google tags in saved page source and spots a doubled install |
+| `lint_container.py` | Reads an exported Google Tag Manager container and lists doubled, risky and unused parts |
+| `read_hits.py` | Reads saved browser requests and shows which GA4 events were sent, twice or with empty values |
+| `audit_conversions.py` | Finds ad platform conversions that count one sale twice or chase a click |
+| `check_consent.py` | Checks the consent code in saved page source for order and missing signals |
+| `match_events.py` | Matches browser and server events by id to prove nothing counts twice |
+| `ai_sources.py` | Groups AI assistant visits and shows how sure their conversion rate is |
+| `attribution.py` | Lays platform claims beside real orders and compares credit across click paths |
+| `lint_sql.py` | Finds costly and wrong habits in GA4 BigQuery SQL before it runs |
+| `lint_dashboard.py` | Checks a dashboard design sheet before anyone builds it |
 | `lint_tracking_plan.py` | Checks event and parameter names against GA4 naming rules and limits |
 | `utm.py` | Builds a campaign URL, or checks a file of links for UTM mistakes |
 | `check_purchase.py` | Validates a GA4 purchase payload before it goes live |
@@ -195,7 +209,7 @@ Then it answered. The drop is likely real, because store orders fell and they do
 
 ## How it behaves
 
-Every skill restates your brief, works from your data, and marks anything it could not check as not checked. Numbers are worked out, not read off a screen. It never invents a benchmark or a cause, and it treats your store or CRM as the record of revenue. It never designs a way around a visitor who declined cookies. Suggestions stay suggestions until you confirm them. Nothing is published or changed in your accounts for you.
+Every skill restates your brief, works from your data, and marks anything it could not check as not checked. Numbers are worked out, not read off a screen. It never invents a benchmark or a cause, and it treats your store or CRM as the record of revenue. It never designs a way around a visitor who declined cookies. Suggestions stay suggestions until you confirm them. Nothing is published or changed in your accounts without your yes.
 
 ## FAQ
 
@@ -205,7 +219,7 @@ A skill is a folder with a `SKILL.md` file that tells Claude how to do one job. 
 
 ### Can Claude set up or audit Google Analytics 4?
 
-Yes, when it follows a method. The `ga4-setup` skill gives the settings in the order they must be made, with the ones that cannot be fixed later marked. The `ga4-audit` skill checks seven areas and ends with a plain verdict on which numbers you can trust.
+Yes, when it follows a method. The `ga4-setup` skill gives the settings in the order they must be made, with the ones that cannot be fixed later marked. The `ga4-audit` skill runs 65 written checks over seven areas, scores the result and ends with a plain verdict on which numbers you can trust.
 
 ### Does it connect to my GA4 account?
 

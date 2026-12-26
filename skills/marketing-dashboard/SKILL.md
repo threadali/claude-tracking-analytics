@@ -144,7 +144,7 @@ Bars start at zero. Lines may not, but say so. Never use two different vertical 
 ## Colour and numbers
 - One meaning for each colour across the whole dashboard. Paid Search is the same colour in every chart.
 - Up to seven series colours. More than that, group them or change the chart.
-- Never rely on colour alone. Add labels at the line ends, shapes or patterns. About one man in twelve has some colour vision deficiency.
+- Never rely on colour alone. Add labels at the line ends, shapes or patterns. Some readers cannot tell red from green.
 - Keep red and green for status, not for series.
 - Highlight one series and grey the rest when one thing is the story.
 - Shorten large numbers and keep the precision the decision needs. 12.4 percent, not 12.4381 percent.
