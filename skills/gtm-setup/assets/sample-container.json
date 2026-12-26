@@ -1,0 +1,135 @@
+{
+ "exportFormatVersion": 2,
+ "containerVersion": {
+  "container": {
+   "publicId": "GTM-SAMPLE1"
+  },
+  "tag": [
+   {
+    "tagId": "1",
+    "name": "GA4 - Config",
+    "type": "googtag",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "tagId",
+      "value": "{{CONST - GA4 ID}}"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479573"
+    ]
+   },
+   {
+    "tagId": "2",
+    "name": "google tag new",
+    "type": "googtag",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "tagId",
+      "value": "{{CONST - GA4 ID}}"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479553"
+    ]
+   },
+   {
+    "tagId": "3",
+    "name": "GA4 - Event - generate_lead",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "generate_lead"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "value",
+      "value": "{{DLV - lead_value}}"
+     }
+    ],
+    "firingTriggerId": [
+     "10"
+    ]
+   },
+   {
+    "tagId": "4",
+    "name": "Lead event copy",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "generate_lead"
+     }
+    ],
+    "firingTriggerId": [
+     "10"
+    ]
+   },
+   {
+    "tagId": "5",
+    "name": "Chat widget",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script src='https://example.com/chat.js'></script>"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479553"
+    ]
+   },
+   {
+    "tagId": "6",
+    "name": "Meta - Lead",
+    "type": "html",
+    "paused": true,
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script></script>"
+     }
+    ],
+    "firingTriggerId": [
+     "10"
+    ]
+   }
+  ],
+  "trigger": [
+   {
+    "triggerId": "10",
+    "name": "Click - send button",
+    "type": "CLICK"
+   },
+   {
+    "triggerId": "11",
+    "name": "CE - generate_lead",
+    "type": "CUSTOM_EVENT"
+   }
+  ],
+  "variable": [
+   {
+    "variableId": "1",
+    "name": "CONST - GA4 ID",
+    "type": "c"
+   },
+   {
+    "variableId": "2",
+    "name": "DLV - lead_value",
+    "type": "v"
+   },
+   {
+    "variableId": "3",
+    "name": "DOM - price text",
+    "type": "d"
+   }
+  ]
+ }
+}
