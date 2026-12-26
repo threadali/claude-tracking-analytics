@@ -59,7 +59,7 @@ Lead generation L1 to L10. Online store O1 to O12. Subscription software A1 to A
 - [ ] **B4. Cancelled and moved bookings are handled (R8, R3).** Move a test booking to another date. Fault, a second booking event. Fix, keep the booking number the same.
 - [ ] **B5. Booking date and stay date are not mixed (F2).** Fault, the record counts by arrival and GA4 by booking day. Fix, compare by booking day.
 - [ ] **B6. The widget in a frame reports back (C6).** Fault, a frame with its own session or none. Fix, a message to the parent page.
-- [ ] **B7. Bookings through agents and marketplaces are left out of the record (R1).** Fix, filter to the site's own channel.
+- [ ] **B7. Bookings through agents and marketplaces are left out of the record (R1).** Fault, a gap against the record that is really another sales route. Fix, filter to the site's own channel.
 
 ## Several countries or brands
 - [ ] **M1. One table of hosts, languages, ids and currencies (C3, Q3).** Build it from the live sites. Fault, a country site that sends to another country's stream without intent. Fix, correct the constant.
