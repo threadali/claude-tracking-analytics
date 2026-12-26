@@ -26,7 +26,7 @@ Claude analytics skills for Claude Code that make your marketing numbers trustwo
 In Claude Code run
 
 ```
-/plugin marketplace add threadali/claude-ga4-analytics
+/plugin marketplace add threadali/claude-tracking-analytics
 /plugin install measured-analytics@measured-analytics
 ```
 
@@ -35,10 +35,10 @@ Then just ask. "Audit our GA4 setup", "Why does GA4 not match Shopify", "Build a
 Prefer plain files? Copy the skills and agents into your Claude folder instead.
 
 ```
-git clone https://github.com/threadali/claude-ga4-analytics
+git clone https://github.com/threadali/claude-tracking-analytics
 mkdir -p ~/.claude/skills ~/.claude/agents
-cp -r claude-ga4-analytics/skills/* ~/.claude/skills/
-cp claude-ga4-analytics/agents/*.md ~/.claude/agents/
+cp -r claude-tracking-analytics/skills/* ~/.claude/skills/
+cp claude-tracking-analytics/agents/*.md ~/.claude/agents/
 ```
 
 ## The 18 analytics skills
