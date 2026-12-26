@@ -13,7 +13,7 @@ import re
 import sys
 
 SIGNALS = ["ad_storage", "analytics_storage", "ad_user_data", "ad_personalization"]
-TAGS = {"Tag Manager": r"googletagmanager\.com/gtm\.js|GTM-[A-Z0-9]{4,}", "Google tag": r"googletagmanager\.com/gtag/js",
+TAGS = {"Tag Manager": r"googletagmanager\.com/gtm\.js|GTM-[A-Z0-9]{4,}", "Google tag config": r"gtag\(\s*['\"]config['\"]",
         "Meta pixel": r"connect\.facebook\.net", "LinkedIn": r"snap\.licdn\.com", "TikTok": r"analytics\.tiktok\.com",
         "Microsoft Ads": r"bat\.bing\.com", "Hotjar": r"static\.hotjar\.com", "Clarity": r"clarity\.ms/tag"}
 CALL = re.compile(r"gtag\(\s*['\"]consent['\"]\s*,\s*['\"](default|update)['\"]\s*,\s*\{(.*?)\}\s*\)", re.S)
@@ -60,7 +60,7 @@ def main():
             if pos < first:
                 out.append(("ERROR", f"{name} comes before the consent default."))
     for pos, name in tags:
-        if name in ("Tag Manager", "Google tag"):
+        if name in ("Tag Manager", "Google tag config"):
             continue
         near = code[max(0, code.rfind("<script", 0, pos)):pos]
         if not re.search(r"type=['\"]text/plain['\"]|data-(?:cookie)?consent|data-category", near):

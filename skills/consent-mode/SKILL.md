@@ -122,19 +122,19 @@ Save the page source from a fresh profile and run this from the skill's folder.
 ```
 $ python scripts/check_consent.py assets/sample-page.html
 Order in the source
-  Google tag
+  Google tag config
   consent default
   Meta pixel
 
 ERROR  Default leaves out ad_user_data, ad_personalization.
 NOTE   Default has no wait_for_update. A slow banner can miss the first page view.
-ERROR  Google tag comes before the consent default.
+ERROR  Google tag config comes before the consent default.
 ERROR  Meta pixel sits in the page with no consent marker. It runs before any choice.
 
 Errors 3, others 1
 ```
 
-How to read this run. The tag loads before the default, two of the four signals are missing, and the Meta pixel is pasted in the page where the banner cannot reach it. All three can look fine to someone clicking the banner. Use `python3` where `python` is not found. A banner tool that sets its state by script after loading must be judged in the browser.
+How to read this run. The tag is configured before the default is set, two of the four signals are missing, and the Meta pixel is pasted in the page where the banner cannot reach it. All three can look fine to someone clicking the banner. Use `python3` where `python` is not found. A banner tool that sets its state by script after loading must be judged in the browser.
 
 ## Basic or advanced
 | | Basic | Advanced |
