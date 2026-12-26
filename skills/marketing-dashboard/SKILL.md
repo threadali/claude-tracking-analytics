@@ -34,7 +34,7 @@ A dashboard is one screen that answers one question at a glance. Most fail becau
 | Job | Do |
 |---|---|
 | New dashboard | Whole method |
-| "Make it clearer" | Review steps in the reference, then redesign the top row first |
+| "Make it clearer" | Review steps in `references/blueprints.md`, then the checks in `references/review-checks.md`, then redesign the top row first |
 | "It is slow" | Data grain, number of live queries, blends. Looks come second |
 | Which chart | The chart table, one answer, one reason |
 | A client's monthly page | Client type, with the written report beside it |
@@ -64,7 +64,7 @@ A dashboard is one screen that answers one question at a glance. Most fail becau
 11. **Ten second test** with someone who did not build it.
 12. **Look again after a month.** Which tiles changed a decision. Offer to archive the rest.
 
-Layouts for six common jobs, alert lines, joining sources and how to review an existing dashboard are in `references/blueprints.md`.
+Layouts for six common jobs, alert lines, joining sources and how to review an existing dashboard are in `references/blueprints.md`. The 74 review checks, how to prove a number and definitions to print are in `references/review-checks.md`.
 
 ## Pick the type
 | Type | Job | What it needs |
@@ -82,7 +82,7 @@ Each candidate has to pass all five.
 - [ ] It has a fair comparison.
 - [ ] It comes from the record for that number.
 
-Pair any number that can be gamed with its check. Leads with accepted share. Spend with cost for each result. Revenue with margin or refunds.
+Pair any number that can be gamed with its check. Leads with accepted share. Spend with cost for each result. Revenue with margin or refunds. Eight pairs are in `references/review-checks.md`.
 
 ## Layout
 The most important number goes top left. General at the top, detail below.
@@ -209,6 +209,7 @@ Out of 100. Pass line 80. Any number that fails its check against the source hol
 | 10 | Upkeep | Freshness shown, owner named, access through a shared account |
 
 ## Checklist before it ships
+The short list. For a review, or a dashboard that steers money, run every line of `references/review-checks.md`.
 - The type is chosen and the question is written on the screen
 - It fits one screen at the size people will use
 - Each KPI tile has a name, value, period, comparison, good direction and definition
@@ -253,7 +254,7 @@ Tile sheet, checklist and actions are tables. A review is written as short bulle
 4. **Linter output** and changes made.
 5. **Ranges, filters, freshness, alerts.**
 6. **Data needed.** Source, grain, owner, exists or not.
-7. **For a review.** Findings, worst first. Tile, what a reader would wrongly conclude, fix.
+7. **For a review.** Findings, worst first. Check id, tile, what a reader would wrongly conclude, fix. Wrong numbers come before looks.
 8. **Actions.** Number, action, who, effort, effect.
 9. **Score, checklist, still open.**
 
