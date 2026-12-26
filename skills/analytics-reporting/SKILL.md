@@ -2,7 +2,7 @@
 name: analytics-reporting
 description: Write a weekly or monthly marketing performance report that leads with the conclusion, compares like for like periods, explains what drove each change, is honest about misses and ends with actions that have an owner and a date, with a script that works out period over period and year over year changes from daily data. Use when asked to write an analytics report, a monthly marketing or SEO report, a client report, a performance summary for a manager or board, to compare this month with last month or last year, to turn GA4 numbers into insights, or to explain what the numbers mean and what to do next. Use it whenever period totals or daily numbers are shared for a report, even when the percent changes look easy to do by hand, because it runs the comparison script.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Analytics reporting
@@ -11,23 +11,52 @@ A report is read by someone with five minutes who needs to know three things. Ar
 
 **Source.** By Ali Sheikh ([rankarrow.com](https://rankarrow.com)).
 
-## Before you start (restate in four lines)
+## Ground rules (never break)
+- **Draft, then a person sends.** A report goes to nobody without a yes.
+- **Ask first**
+  - Sending or sharing it, inside or outside the company.
+  - Changing a definition, a target or a status rule used last time.
+  - Naming a person or a supplier as the cause of a miss.
+- **Never**
+  - Invent a target, a baseline or an industry average.
+  - Choose the comparison that flatters. Show both, previous and last year, every time.
+  - Leave a miss out, or put it only in a footnote.
+  - Claim a result for work done after the change began.
+  - Print names, emails or order details of customers.
+- **Where facts come from.** The store or CRM for sales and leads, ad accounts for spend, GA4 for where visits came from, Search Console for search, the work log for what was done. When two disagree, use the record, footnote the other. If the record itself is in doubt, stop and ask.
+
+## 0. Start
 1. Who reads it and what they decide from it.
 2. The goal for the period and the KPIs agreed in the measurement plan.
 3. The data on hand, its dates and what changed in tracking or on the site in the period.
 4. What was done in the period. Campaigns, pages, fixes.
 
-## The method
-1. **Fix the periods.** Whole weeks. The current period against the one before and against the same days last year.
-2. **Work the numbers out** with the script, even when the sums look easy. Never by reading two screens and subtracting in your head.
-3. **Sort each KPI** as ahead, on track or behind against its target or baseline.
-4. **Explain the two or three changes that matter.** For each, what moved, where exactly, why, and how sure you are.
-5. **Tie work to results** where the evidence allows, and say where it does not.
-6. **Write the headline last.** One sentence a reader could repeat in a meeting.
-7. **End with actions.** Each with an owner and a date.
-8. **Add the data notes.** Tracking changes, missing days, anything that makes a comparison unfair.
+**The reader decides the length and the words.**
 
-## The script
+| Reader | Length | Lead with | Leave out |
+|---|---|---|---|
+| Owner | One page | Money in against money out, decision needed | Tool terms |
+| Board | Half a page | Year against plan, one risk, one ask | Channels, unless money moves |
+| Marketing team | One to two pages | What to keep, change, stop | Praise |
+| Client | One page and a table | Their goal, in their words | Your hours |
+| Sales lead | Half a page | Accepted leads by source | Traffic |
+
+**The rhythm decides the depth.** Weekly is five lines and looks for faults. Monthly explains. Quarterly decides. Do not write a monthly report every week.
+
+Templates for each, plus a bad month, a first report and a campaign wrap up, are in `references/templates.md`.
+
+## 1. Check the data before reading it
+- [ ] Every day in both periods has rows.
+- [ ] The periods are whole weeks and hold the same weekdays.
+- [ ] The last days have settled. Leave out two or three if not.
+- [ ] No tag, banner, filter or definition changed between the periods. If one did, the affected KPI is not judged.
+- [ ] GA4 leads or orders sit at the usual share of the record.
+- [ ] Movable holidays, sales and outages are listed for both periods.
+- [ ] Last report's numbers still match when pulled again. If not, say why.
+
+One failed line goes into the data notes. Two failed lines on one KPI and it gets no status.
+
+## 2. Do the sums
 Export one row for each day and run this from the skill's folder. A sample is in `assets/sample-daily.csv`.
 
 ```
@@ -52,6 +81,39 @@ When you only have totals for each period, type them in and skip the file. Write
 ```
 python scripts/compare_periods.py --current sessions=30952 leads=711 --previous sessions=28918 leads=686 --last-year sessions=25178 leads=589 --ratio leads/sessions
 ```
+
+The script does totals. Add three reads by hand.
+- **Usual range.** Highest and lowest of the last eight or more like weeks. A change inside it is normal movement. Say so.
+- **Count behind the rate.** 2.30 percent of what.
+- **Days of difference.** A month with an extra weekend changes a shop's total with no cause at all.
+
+## 3. Set the status
+Use the rules in the templates file, fixed before looking.
+- One status for each KPI, never "slightly amber".
+- No target. Use the usual range and offer a target as an open question.
+- A status is about the KPI. Work that went well on a KPI that fell is still behind.
+
+## 4. Find what drove it
+Two or three changes, no more. For each.
+1. **What** moved, in counts.
+2. **Where.** Channel, then page, device or product. Use `traffic-drop-analysis` and its breakdown for a large move.
+3. **Why**, with its evidence word from the table. Because, most likely, may be, not known.
+4. **So what.** What it means for the goal if it goes on.
+
+Tests for a claimed cause.
+- [ ] It began before the change, not after.
+- [ ] It touches the part that moved.
+- [ ] The parts it does not touch stayed level.
+- [ ] Last year's same weeks do not show the same move.
+
+## 5. Tie work to results
+| Work | Say |
+|---|---|
+| Done this period, effect visible in the part it touched | What changed there, with counts and dates |
+| Done this period, too early | "Read on" and a date |
+| Done, no effect | "No effect seen", and keep, change or stop |
+| Moved, nothing was done | "Not our work", and the likely cause |
+| Not done | Why, and the new date |
 
 ## The report on one page
 | Part | What it holds |
@@ -85,6 +147,53 @@ Written from the script output above for a made up bookkeeping firm.
 | Traffic is down due to seasonality | Traffic is down 12 percent. The same weeks last year fell 11 percent |
 | We recommend improving conversion | Shorten the quote form from nine fields to five, owner named, by a date |
 
+## 6. Write it
+- Headline last, at the top. It holds a result, a comparison and a cause.
+- The decision needed goes second.
+- One idea in a sentence. One number in a sentence where possible.
+- Round. 31 thousand visits, 2.3 percent, 138 thousand.
+- Every technical word is replaced or explained once.
+- Actions start with a verb and have one owner. "Marketing" is not an owner.
+- A chart only when the shape matters. Its title says what it shows. "Leads rose after the form was shortened."
+- Read it aloud. Cut what you would not say.
+
+**Read it as the reader would.** Three questions, answered without scrolling. Are we on track. Why. What do you need from me.
+
+## Places a careless report misses
+- Percent and points mixed up.
+- Rates averaged over days or channels.
+- Users added over weeks.
+- "Conversions" that are clicks in one table and orders in another.
+- An ad platform's revenue set beside the store's.
+- A record that is only the longest month.
+- The best channel being the smallest.
+- A fall that began in the last report's period and was not mentioned then.
+- Refunds that arrived after the last report.
+- An action from last month that quietly vanished. List last month's actions with done, late or dropped.
+
+## Score before it leaves
+Out of 100. Pass line 85. A wrong number or an unsupported "because" sends it back whatever the score.
+
+| Points | Category | Full marks when |
+|---|---|---|
+| 25 | Right numbers | Script used, three rechecked at the source, data list passed |
+| 20 | Conclusion first | Headline and decision answer the reader's three questions |
+| 20 | Causes | Evidence word fits the evidence, tests passed |
+| 15 | Honest | Misses, unknowns and last month's actions shown |
+| 15 | Actions | One owner, one date, expected effect each |
+| 5 | Short | Fits the length for this reader |
+
+## Illustration, the same month told twice
+Think of a gym chain shaped like Planet Fitness in January, when many people join gyms. The numbers are illustrative.
+- **Weak.** "Record month. Sign ups up 60 percent on December thanks to our new campaign."
+- **Strong.** "1,600 joined, against 1,000 in December and 1,550 last January. The rise is the season. The campaign's own regions grew no faster than the others, so we see no effect yet. Read again on 15 February."
+- The second is less pleasant and is the one that saves next year's budget.
+
+## Confirm with the owner, only when it changes the work
+- **Who reads this and what do they decide.** Recommend the owner version if unknown.
+- **What is the target.** Recommend the usual range until one is agreed.
+- **Did anything change in tracking.** Recommend asking every time.
+
 ## Rules that matter
 - Conclusion first. A reader who stops after one line still has the answer.
 - Compare whole weeks with whole weeks. Calendar months differ in length and in weekends.
@@ -96,16 +205,28 @@ Written from the script output above for a made up bookkeeping firm.
 - Search and analytics data arrive late. Do not report the last two days as final.
 
 ## Output format
-1. The headline.
-2. The scorecard table with status for each KPI.
-3. What drove it, two or three items, each with its confidence.
-4. What was done.
-5. What is next, with owners and dates.
-6. Data notes.
-7. Open questions for the reader.
+Scorecard and actions are tables. Everything else is short prose or bullets, one page in all.
+1. **Headline.**
+2. **Decision needed**, with a recommendation, or "none".
+3. **Scorecard.** KPI, now, previous, change, last year, change, target, status.
+4. **What drove it.**
+5. **What was done** and what did not work.
+6. **Next.** Action, owner, date, expected effect.
+7. **Last period's actions.** Done, late or dropped.
+8. **Data notes.**
+9. **Open questions**, each with a recommended answer.
+
+When a source is missing, print it in the data notes. `skipped: CRM export, not supplied. Leads are GA4 counts, quality not known.`
+
+## Done means
+Three numbers were rechecked at the source, each cause carries the right word, every action has an owner and a date, someone else understood it in five minutes, and a person approved the sending.
 
 ## Related skills
-`measurement-plan` (the KPIs and targets), `marketing-dashboard` (the screen that goes with the report), `traffic-drop-analysis` (when a number fell), `attribution-analysis` (channel credit), `funnel-analysis`, `data-reconciliation` (which source each number comes from).
+- No agreed KPIs. `measurement-plan`.
+- A KPI fell and the cause is open. `traffic-drop-analysis`, or `funnel-analysis` when traffic held.
+- Two totals disagree. `data-reconciliation`.
+- Where the next money goes. `attribution-analysis`.
+- The reader wants a live view. `marketing-dashboard`, with the scorecard as its top row.
 
 ## Limits
 Say where each number came from and which were worked out by the script. A report explains what the data shows. Where a cause is a guess, it is labelled as one. Without a target or a baseline, status cannot be judged, so ask for one or propose it as an open question.
