@@ -43,7 +43,7 @@ Analytics tells you what happened. An ad platform's conversions tell its bidding
 | Subscription software | Trial or account now, first payment later | The payment happens on the server, so send it from there |
 | Appointments on a third party page | Confirmed booking | The tool's own event or a webhook, see `tracking-debugging` for broken domains |
 
-**The job decides the depth.** New setup runs steps 1 to 8. "It shows no conversions" starts at step 1, then the under counting ladder. "It shows too many" starts at step 1, then the over counting ladder. An audit before scaling spend runs all and ends with the score.
+**The job decides the depth.** New setup runs steps 1 to 8. "It shows no conversions" starts at step 1, then the under counting ladder. "It shows too many" starts at step 1, then the over counting ladder. An audit before scaling spend runs all, works through the 70 lines in `references/checks.md` for each platform, and ends with the score.
 
 ## 1. Inventory every action
 One row for each conversion action on every platform, including old and paused ones. Save it as a CSV with the columns the script asks for and run it from the skill's folder.
@@ -110,7 +110,7 @@ Checks before naming a primary.
 | TikTok | Pixel | Events API | `ttclid` | Same `event_id` from both sides | Events Manager test events |
 | Microsoft Ads | UET tag | Offline conversion import | `msclkid` | The goal's count setting, unique or all | UET Tag Helper and goal status |
 
-Build steps, checks and usual faults for each platform, and the offline route, are in `references/platforms.md`.
+Build steps, checks and usual faults for each platform, and the offline route, are in `references/platforms.md`. The checks that hold for every platform, with fault and fix, are in `references/checks.md`.
 
 ## 4. Keep the click id
 - Capture on landing, not on the form page. The id is gone after the first internal click.
@@ -139,6 +139,8 @@ For each platform and each primary action.
 - [ ] Browser and server copies merge into one.
 - [ ] Reject. Nothing leaves for that platform.
 - [ ] Seven full days later, platform count against backend, with the window written beside it.
+
+The ten tests in order, with how to clean up after a test order, are in `references/checks.md`.
 
 ## Audit verdicts
 | What you see | Verdict |
@@ -195,6 +197,8 @@ Out of 100 for each platform. Pass line 80, with no error from the script.
 - **Large.** Server events, CRM uploads, value by lead type.
 - **Needs approval.** Any change of primary, any customer data sent out, any upload.
 
+The method for each fix, and a swap day plan for a new primary, are at the end of `references/checks.md`.
+
 Change the primary in a quiet week. Note the date in every report that crosses it. Compare after a full buying cycle, not the next morning.
 
 ## Illustration, a booking business
@@ -222,7 +226,7 @@ Airbnb earns when a stay is booked. This uses only that public fact, and every f
 The inventory, target setup and action list are tables. Findings are short bullets with the account, the action's exact name and the proof.
 1. **Answer.** Can bidding trust its signal today, for each platform.
 2. **Inventory** and the script output.
-3. **Findings**, worst first. What was seen, where, effect on spend, fix.
+3. **Findings**, worst first. Check id, what was seen, where, effect on spend, fix. Then one line for each group that passed.
 4. **Target setup.** Platform, outcome, primary, source, count, value, id, window.
 5. **Actions.** Number, action, who, effort, expected effect, date it goes live.
 6. **Verification** for each platform, or not checked.
@@ -232,7 +236,7 @@ The inventory, target setup and action list are tables. Findings are short bulle
 When a source is missing, print it. `skipped: LinkedIn, no account access. Setup taken from the description.`
 
 ## Done means
-One primary for each outcome on each platform, every verify line ticked or marked not checked, the script shows no error, the change log has a date, and a review is booked after one buying cycle.
+One primary for each outcome on each platform, every check id has a result for each platform, every verify line ticked or marked not checked, the script shows no error, the change log has a date, and a review is booked after one buying cycle.
 
 ## Related skills
 - Build it. `gtm-setup`, with the target setup table.
