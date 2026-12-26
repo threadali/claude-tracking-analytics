@@ -176,7 +176,7 @@ How to read this run. Impressions leave the top row, the pie of eight becomes so
 - Mark tracking changes, releases and campaigns on the trend line.
 
 ## Tool notes
-- Point the dashboard at a small summary table, not at raw events. It loads faster and avoids connector limits.
+- Point the dashboard at a small summary table, not at raw events. It loads faster and avoids connector limits. Google renamed Looker Studio to Data Studio in April 2026, so its help pages now use that name.
 - Blending sources inside the dashboard tool is fragile. Join the data before it reaches the tool where possible.
 - One dashboard with a filter for each client or site beats a copy for each.
 
@@ -229,7 +229,7 @@ The short list. For a review, or a dashboard that steers money, run every line o
 - **Needs approval.** Removing tiles, changing formulas, wider sharing.
 
 ## Illustration, one shop, two screens
-Take a chain shaped like Sephora, with shops and an online store. All of this is an example.
+Take a made up beauty chain with shops and an online store. All of this is an example.
 - **Online manager, each morning.** Is anything broken since yesterday. Orders against the usual range, payment success, phone conversion rate, pages with errors. No month to date.
 - **Marketing head, each Monday.** Which channel gets more. New customers and cost by channel, four weeks against the four before. No live numbers.
 - Both asked for "the ecommerce dashboard". One screen for both would serve neither.

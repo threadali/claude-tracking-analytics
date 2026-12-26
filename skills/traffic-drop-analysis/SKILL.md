@@ -201,7 +201,7 @@ Out of 100. Pass line 75 before anything is done on it.
 The order of recovery, how long to wait for each kind and wording for the client are at the end of `references/checks.md`.
 
 ## Illustration, a season that looks like a fall
-Spotify runs a year end recap that is widely shared each December. Take a made up site that writes about it. January against December falls sharply, across search, social and referral at once.
+Take a made up music blog that publishes a yearly recap each December, shared widely for three weeks. January against December falls sharply, across search, social and referral at once.
 - Every channel falling together suggests tracking. The backend and page check clear it.
 - The page split shows recap pages hold nearly all the loss.
 - The same weeks last year have the same shape.

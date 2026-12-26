@@ -191,7 +191,7 @@ Out of 100. Pass line 75 before anyone changes a page for it.
 | 15 | Prize | Upper bound and careful case with sums |
 
 ## Illustration, a sign up on two screens
-Duolingo lets people begin a lesson before they create an account, which anyone can see by opening it. All numbers here are illustrative.
+A made up language app lets people begin a lesson before they create an account. All numbers here are illustrative.
 - Steps. Language chosen, first lesson done, account made, back the next day.
 - 1,000 choose, 600 finish, 240 make an account, 120 return. The largest loss is at the first step by count, the worst rate is at the account.
 - The account step is not free to move. Asking earlier would show a better account rate and may lose learners before the lesson.

@@ -191,7 +191,7 @@ Out of 100. Pass line 85. A wrong number or an unsupported "because" sends it ba
 | 5 | Short | Fits the length for this reader |
 
 ## Illustration, the same month told twice
-Think of a gym chain shaped like Planet Fitness in January, when many people join gyms. The numbers are illustrative.
+Think of a made up gym chain in January, when many people join gyms. The numbers are illustrative.
 - **Weak.** "Record month. Sign ups up 60 percent on December thanks to our new campaign."
 - **Strong.** "1,600 joined, against 1,000 in December and 1,550 last January. The rise is the season. The campaign's own regions grew no faster than the others, so we see no effect yet. Read again on 15 February."
 - The second is less pleasant and is the one that saves next year's budget.

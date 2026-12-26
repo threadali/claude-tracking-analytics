@@ -186,7 +186,7 @@ Work through `references/checks.md` before scoring. It holds 77 checks with faul
 Half marks when most of the line is true. A plan with a personal data field scores nothing until it is removed.
 
 ## Illustration, a coffee chain's app
-Starbucks has shops, an app and a rewards programme. That is all this uses, and the choices are examples.
+A made up coffee chain has shops, an app and a rewards programme. The choices are examples.
 - **Decision.** Push app ordering or in shop sign up for rewards next month.
 - **KPI.** New members who order again within 30 days, by how they joined.
 - **Events.** `sign_up` with `method` as `app` or `in_store_code`, `purchase` with `order_type`.

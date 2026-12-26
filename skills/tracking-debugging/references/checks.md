@@ -71,11 +71,11 @@ Bench B1 to B7. Page views V1 to V8. Clicks and forms F1 to F10. Embedded tools 
 - [ ] **O6. Its script does not break the page.** Fault, an error that stops the form itself. Fix, pause it now with a yes from the owner, then repair.
 
 ## Property
-- [ ] **G1. DebugView shows the event with its parameters.** Fault, request seen, event not. Fix, check the ID, then the device chosen at the top of the screen.
+- [ ] **G1. DebugView shows the event with its parameters.** Fault, request seen, event not. Fix, check the ID, then the device chosen at the top of the screen, then analytics consent, since events sent without it do not show there.
 - [ ] **G2. No rule rewrites it.** Fault, a create or modify rule from an old project. Fix, list the rules and ask.
 - [ ] **G3. No filter takes it out.** Fault, your office address is excluded, so tests vanish. Fix, test from another network.
 - [ ] **G4. Text parameters have a registered dimension.** Fault, `(not set)`. Fix, register and give the date.
-- [ ] **G5. The name is within the rules.** Letters, numbers, underscores, not a reserved name. Fault, dropped without a warning. Fix, the lint script in `measurement-plan`.
+- [ ] **G5. The name is within the rules.** Letters, numbers, underscores, not a reserved name. Fault, the event never shows in reports. Fix, the lint script in `measurement-plan`.
 - [ ] **G6. Key event is set on the exact spelling.** Fault, set on `Lead`, sent as `generate_lead`. Fix, mark the live one.
 - [ ] **G7. The report is wide enough.** Fault, a filter, a comparison or a short date range left on. Fix, open a fresh exploration.
 - [ ] **G8. Enough time has passed.** Fault, called missing after an hour. Fix, DebugView today, reports after two days.

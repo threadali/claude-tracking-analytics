@@ -227,7 +227,7 @@ Out of 100. Below 60 give no budget advice, only the next test. From 60 to 79 a 
 | 10 | Plain about doubt | Confidence and runner up stated |
 
 ## Illustration, a drink with no click
-Red Bull puts its name on sports and events. Almost none of that ends in a click, and most cans are sold in shops.
+A made up drinks brand puts its name on sports events. Almost none of that ends in a click, and most cans are sold in shops.
 - Last click would credit nothing to it. That is a limit of clicks, not a finding about the events.
 - The usable evidence is sales by region around events, and what people say.
 - The lesson for a small brand. Before cutting a channel with no clicks, ask what else would show its effect.

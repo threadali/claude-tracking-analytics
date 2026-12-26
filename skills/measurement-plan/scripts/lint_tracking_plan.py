@@ -105,7 +105,7 @@ def main(argv):
         elif name != name.lower():
             add("WARN", f"Names are case sensitive. Use lowercase, {name.lower()}.")
         low = name.lower()
-        if low.startswith(RESERVED_PREFIXES):
+        if low.startswith(RESERVED_PREFIXES + ("query_id",)):
             add("ERROR", "Name starts with a prefix GA4 reserves.")
         if low in AUTOMATIC:
             add("NOTE", "GA4 collects this one itself. Keep it in the plan as automatic and do not send your own.")

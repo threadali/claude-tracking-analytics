@@ -190,7 +190,7 @@ Out of 100. Pass line 80. Below it, call the answer provisional.
 | Honest decline and blockers | None. Record the share and use GA4 for proportions | None | Owner |
 
 ## Illustration, a shop with stores and a site
-Nike sells on its own site, in its app, in its stores and through other retailers. That is public. Nothing else here is about them.
+A made up sportswear brand sells on its own site, in its app, in its stores and through other retailers.
 - A finance total for a month covers every route. GA4 on the site covers one.
 - The first bridge line is not consent. It is "orders that never touched the site", and it can be the largest.
 - App orders are in GA4 only if the app sends to the same property.

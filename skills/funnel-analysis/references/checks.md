@@ -101,7 +101,7 @@ Definition D1 to D9. Counting C1 to C10. Splitting S1 to S9. Comparing Q1 to Q8.
 - Check whether the funnel is set to open or closed before reading any rate.
 - Check whether each step must follow directly or may follow at any time.
 - Read the time limit between steps, if one is set.
-- Break down by one dimension at a time and note that the breakdown may show only the largest values.
+- Break down by one dimension at a time and check how many values the table shows.
 - Look for a sampling or data limit notice at the top.
 - Use the people behind a step, not events, unless the question is about events.
 - Copy the settings into the notes. A picture of the chart does not hold them.

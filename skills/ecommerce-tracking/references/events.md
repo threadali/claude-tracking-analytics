@@ -23,7 +23,7 @@ Item fields. View and pick. Cart. Checkout. Purchase. Refund. Promotions. Platfo
 **Variant rule.** If the feed lists variants, send the variant id everywhere. If a product page opens before a size is chosen, send the default variant or the parent, and write down which.
 
 ## View and pick
-- `view_item_list`. Once when the list appears, with the items on screen, not the whole catalogue. Large lists can exceed the request size, so send ids, names, price and index only.
+- `view_item_list`. Once when the list appears, with the items on screen, not the whole catalogue. GA4 takes up to 200 items in one event, so split longer lists, and send ids, names, price and index only.
 - `select_item`. The one item clicked, with the same list name. The click must not wait for the hit.
 - `view_item`. On page load, and again when a variant with another price is chosen, if that matters to anyone. Decide once.
 - `search` results are a list as well. Name it `Search results`.

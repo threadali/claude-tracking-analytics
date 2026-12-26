@@ -20,7 +20,7 @@ Definition D1 to D7. Lists and products V1 to V9. Cart C1 to C9. Checkout K1 to 
 - [ ] **V3. It carries the price shown.** Look at one product on sale. Fault, the old price. Fix, the current price, with `discount` for the difference.
 - [ ] **V4. Changing size or colour follows the written rule.** Fault, each click adds a view. Fix, send once for each page, or once for each variant, not by accident.
 - [ ] **V5. Recommended products are not counted as viewed.** Fault, `view_item` with eight items. Fix, `view_item_list` for those.
-- [ ] **V6. `view_item_list` holds what was on screen.** Fault, 200 products in one hit, which may be cut or refused. Fix, send by screen or by row.
+- [ ] **V6. `view_item_list` holds what was on screen.** Fault, the whole category in one hit. GA4 takes up to 200 items in one event. Fix, send by screen or by row.
 - [ ] **V7. The list name survives to the cart.** Pick from "Sale", add it, read the push. Fault, empty. Fix, keep the last list for each item in the session.
 - [ ] **V8. List names are few and fixed.** Fault, the product's own name is in the list name. Fix, a short list such as category, search, related, home.
 - [ ] **V9. Search sends its term, with nothing private.** Fault, people type emails and order numbers. Fix, drop terms with an at sign or long digits.

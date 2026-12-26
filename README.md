@@ -18,7 +18,7 @@ Claude analytics skills for Claude Code that make your marketing numbers trustwo
 - Consent Mode v2 wired and tested, and a straight answer on whether server side tracking pays for you
 - UTM links built and checked before they go out
 - A method for the day traffic drops, for tools that disagree and for finding which channel really works
-- Written checks for every job, each with what to look at, what good looks like and how to fix it
+- Written checks for every job, each with what to look at, what good looks like and how to fix it. Each skill keeps its list in `references/checks.md` (`container-checks.md` in `gtm-setup`, `review-checks.md` in `marketing-dashboard`)
 - A score out of 100 with a pass line, so you know when a job is really done
 - Nineteen small scripts that count and check, so no number is guessed from a screen
 - Nothing changed in your accounts without your yes
@@ -235,7 +235,7 @@ Build a custom channel group with a rule on the session source. The `ai-traffic-
 
 ### What is a key event in GA4?
 
-A key event is an action you mark as important, such as a lead or a purchase. Google renamed GA4 conversions to key events in 2024. The word conversion now belongs to Google Ads. Most sites need two to five key events.
+A key event is an action you mark as important, such as a lead or a purchase. Google Analytics used to call these conversions. The word conversion now belongs to Google Ads. Most sites need two to five key events.
 
 ### Why do my campaigns show as Unassigned in GA4?
 

@@ -114,7 +114,7 @@ A tracking fault sits in one of four places. The site, the container, the reques
 | `epn.name` | A number parameter |
 | `dl` | The page address |
 | `cid` and `sid` | The browser id and the session id |
-| `gcs` | The consent state. `G111` granted, `G100` denied |
+| `gcs` | The consent state for ads and analytics. Seen as `G111` for both granted, `G100` for both denied |
 
 A quick look at what the page has announced.
 
@@ -225,7 +225,7 @@ Symptom given. Lead count doubled from 4 December. Nothing else changed.
 Cause. The form moves to a thank you route without a reload, which fires the new history change trigger, and that trigger was attached to the lead tag by mistake. Fix. Remove the history change trigger from the lead tag, publish, retest. Note for reports. Leads from 4 December to the fix date are doubled and should be halved in any comparison.
 
 ## Illustration, a journey over two domains
-Many hotels hand the visitor from their own site to a separate booking engine. Picture a large chain such as Hilton running such a hand over. This describes the shape only, nothing was tested on their site.
+Many hotels hand the visitor from their own site to a separate booking engine. Picture a made up hotel group running such a hand over.
 - The symptom would read "bookings show our own website as the source".
 - Link 1 to 3 would all look fine on each domain alone.
 - The proof sits between them. Compare `cid` and `sid` on the last page of the first domain and the first page of the second.
@@ -261,4 +261,4 @@ When a source is missing, print it. `skipped: container preview, no access. Link
 - Unsure whether real traffic changed. `traffic-drop-analysis`.
 
 ## Limits
-Say which links were checked directly and which rest on a description. Request field names are those GA4 used in December 2026. Without access to the site or the container, this skill returns the test steps for a person to run and the causes in order of likelihood.
+Say which links were checked directly and which rest on a description. Request field names are read from real requests. Google does not publish them as a reference, so they can change without notice. Without access to the site or the container, this skill returns the test steps for a person to run and the causes in order of likelihood.

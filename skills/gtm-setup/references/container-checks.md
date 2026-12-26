@@ -50,7 +50,7 @@ Install N1 to N8. Data layer L1 to L10. Triggers T1 to T12. Tags G1 to G10. Vari
 - [ ] **G6. Custom HTML cannot fire twice.** Fault, a script adds a listener on every route change. Fix, fire once for each page, or guard it.
 - [ ] **G7. Templates are preferred to pasted scripts.** Fault, a hand made pixel where a maintained template exists. Fix, read the template's permissions, then swap in one version.
 - [ ] **G8. Firing limits suit the site.** Fault, once for each page on an app that never reloads. Fix, once for each event.
-- [ ] **G9. Sequences and priorities are needed.** Fault, a setup tag that failed and silently stops the main one. Fix, remove the sequence unless a reason is written.
+- [ ] **G9. Sequences and priorities are needed.** Fault, a setup tag that failed and silently stops the main one, which happens when the option not to fire after a failed setup tag is ticked. Fix, remove the sequence unless a reason is written.
 - [ ] **G10. Paused tags have a reason and a date.** Fault, twenty with none. Fix, archive list, then remove with a yes.
 
 ## Variables

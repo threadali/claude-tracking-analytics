@@ -118,7 +118,7 @@ Use the highest rung the site allows. Lower rungs count attempts, not successes.
 |---|---|---|
 | 1 | A data layer event pushed when the server confirms success | Needs a developer once |
 | 2 | A thank you page view with its own address | Reloads and bookmarks count again |
-| 3 | The built in form submission trigger | Misses forms sent by script and can fire on failed validation |
+| 3 | The built in form submission trigger | Misses forms sent by script. Fires on failed attempts too unless Check Validation is on |
 | 4 | A click on the button | Counts every click, including ones that ended in an error |
 
 Then narrow it.
@@ -225,7 +225,7 @@ Judge it out of 100 before handing over. The pass line is 80 with no error left 
 Half marks when most but not all of the line is true. An untested line scores nothing.
 
 ## Illustration, a contract for a streaming sign up
-Take a service shaped like Netflix, where the money step is a subscription. Nothing here describes its real setup.
+Take a made up film streaming service, where the money step is a subscription.
 - `sign_up` when the account exists. Keys `method` with the allowed values `email`, `google`, `apple`.
 - `plan_selected` when a plan is saved, with `plan_name`. Not on hover or card click.
 - `purchase` when the first payment is confirmed by the server, with `transaction_id`, `value`, `currency`.
@@ -260,4 +260,4 @@ The linter shows no error, every test line is ticked or marked not run, the vers
 - After. `tracking-debugging` for a tag that misfires, with the test list. `ga4-audit` a month later. `server-side-tracking` only once this container is clean.
 
 ## Limits
-This skill returns a build sheet. It does not publish a container. The linter reads one export and knows nothing of tags outside it, and its consent check covers only what the export records. Names of menus and tag types are those of Google Tag Manager in December 2026.
+This skill returns a build sheet. It does not publish a container. The linter was tested on a made up export, so compare its first run with the container by eye. It reads one export and knows nothing of tags outside it, and its consent check covers only what the export records. Names of menus and tag types are those of Google Tag Manager in December 2026.

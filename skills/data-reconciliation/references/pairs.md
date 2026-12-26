@@ -52,7 +52,7 @@ For each pair, line up the definitions, run the tests in order, then read the re
 
 ## Search Console against GA4 organic
 1. Google only against all search engines. Filter GA4 to google / organic.
-2. Search Console days follow Pacific time by default in the daily reports. Compare weeks or months, not single days.
+2. Search Console days follow Pacific time, except in its 24 hour view. Compare weeks or months, not single days.
 3. Same property coverage. Domain property against one host.
 4. Clicks to files and images open nothing with a tag.
 5. Judge the trend. The ratio between the two should be steady month by month.

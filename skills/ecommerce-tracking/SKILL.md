@@ -202,7 +202,7 @@ Any repeated order id caps the score at 60.
 The method and the proof for each fix are in `references/checks.md`.
 
 ## Illustration, a brand that sells in colours and sizes
-Allbirds sells shoes in many colours and sizes on its own site and in shops. The rest is an example, with illustrative numbers.
+A made up shoe brand sells in many colours and sizes on its own site and in shops. The numbers are illustrative.
 - One shoe, 8 sizes, 5 colours, 40 variants. The feed lists variants, so `item_id` is the variant.
 - The product page opens on a colour with no size. Send the colour's id as agreed in writing, not a different one each time.
 - A pair at 110 with 10 off and quantity 2 is `price` 100, `discount` 10, `quantity` 2, `value` 200.
