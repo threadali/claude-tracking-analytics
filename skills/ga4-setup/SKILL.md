@@ -83,7 +83,7 @@ Tags added by apps or by the container do not show in source. Confirm in the net
 13. **Access.** The business owns the account from a company login. At least two administrators. Agencies get a role, not ownership.
 14. **Check that data arrives.** Use the steps below, then add an annotation with the launch date.
 
-Every setting with its value, check and cost of being late is in `references/settings.md`. Fill it as you go.
+Every setting with its value, check and cost of being late is in `references/settings.md`. Fill it as you go. How to prove each part, with the fault and the fix, is in `references/checks.md`, 52 lines by stage. It also holds the build order for seven kinds of site, taking over an old property and moving off a second install.
 
 ## What does not apply backwards
 | Setting | What happens if it is late |
@@ -133,7 +133,7 @@ If the launch is tomorrow, do these six first and the rest next week. Property t
 
 6. Repeat step 2 on a phone and in a second browser.
 7. Press reject in a clean profile and confirm the tag behaves as the consent plan says.
-8. After seven days, compare leads or orders with the backend. Hand to `data-reconciliation` if the capture share is under about 85 percent.
+8. After seven days, compare leads or orders with the backend. The first month has its own calendar in `references/checks.md`. Hand to `data-reconciliation` if the capture share is under about 85 percent.
 
 ## What setups usually miss
 - The filter left in Testing.
@@ -195,7 +195,7 @@ The settings sheet and the action list are tables. The rest is short bullets.
 When a source is missing, print it. `skipped: admin access, not given. Sheet lists target values only.`
 
 ## Done means
-Every row of the sheet has a value and a date, all eight arrival checks are seen or marked, the score is 85 or more, the launch date is annotated, and someone at the business can log in as administrator.
+Every row of the sheet has a value and a date, every line of the stage checks is ticked or marked not checked, all eight arrival checks are seen or marked, the score is 85 or more, the launch date is annotated, and someone at the business can log in as administrator.
 
 ## Related skills
 - Before. `measurement-plan`, for events and dimensions.
