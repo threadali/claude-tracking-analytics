@@ -158,6 +158,8 @@ An illustrative sum. 2,100 phone carts, 50 percent reach checkout against 60 on 
 
 The full list for each step, with ticks for the page, the data to read and evidence beyond counts, is in `references/steps.md`.
 
+The checks on the analysis itself are in `references/checks.md`. Run the definition and counting groups before the script, the splitting and comparing groups with it, and the rest before writing. It also holds what a pattern across segments means and how to write a lead that can be proven wrong.
+
 ## Mix or rate
 A total rate can fall with no step getting worse, because more people came from a weak segment.
 - Work out the rate for each segment in both periods.
