@@ -143,7 +143,7 @@ A made up software review site, 90 days.
 | AI assistants in total | 603 | 451 | 30 | 5.0% |
 | Organic Search for comparison | 48,210 | 29,890 | 1,205 | 2.5% |
 
-The reading given. AI assistants sent 1.2 percent as many sessions as search. Their key event rate looks twice as high, on 30 key events, which is too few to call it settled. Four comparison pages took 61 percent of the AI landings. Recommendation, add a clear next step to those four pages and look again in 90 days.
+The reading given. AI assistants sent 1.2 percent as many sessions as search. Their key event rate looks twice as high and the ranges are apart, but it rests on 30 key events and on different landing pages, so it is likely and not settled. Four comparison pages took 61 percent of the AI landings. Recommendation, add a clear next step to those four pages and look again in 90 days.
 
 ## Score the report
 Out of 100. Pass line 80.
