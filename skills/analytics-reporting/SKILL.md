@@ -54,7 +54,7 @@ Templates for each, plus a bad month, a first report and a campaign wrap up, are
 - [ ] Movable holidays, sales and outages are listed for both periods.
 - [ ] Last report's numbers still match when pulled again. If not, say why.
 
-One failed line goes into the data notes. Two failed lines on one KPI and it gets no status.
+One failed line goes into the data notes. Two failed lines on one KPI and it gets no status. The full list, with the fault and fix for each, is D1 to D14 in `references/checks.md`. Run all of it for a monthly or quarterly report, and the seven above for a weekly note.
 
 ## 2. Do the sums
 Export one row for each day and run this from the skill's folder. A sample is in `assets/sample-daily.csv`.
@@ -86,6 +86,9 @@ The script does totals. Add three reads by hand.
 - **Usual range.** Highest and lowest of the last eight or more like weeks. A change inside it is normal movement. Say so.
 - **Count behind the rate.** 2.30 percent of what.
 - **Days of difference.** A month with an extra weekend changes a shop's total with no cause at all.
+- **Mix.** A total rate can fall while every channel's rate holds. N8 in `references/checks.md` has a worked example.
+
+The scorecard rows for each kind of business, and how to read each source, are in the same file.
 
 ## 3. Set the status
 Use the rules in the templates file, fixed before looking.
@@ -94,7 +97,7 @@ Use the rules in the templates file, fixed before looking.
 - A status is about the KPI. Work that went well on a KPI that fell is still behind.
 
 ## 4. Find what drove it
-Two or three changes, no more. For each.
+Two or three changes, no more. `references/checks.md` has an eight step route to the driver, with volume and rate worked apart. For each.
 1. **What** moved, in counts.
 2. **Where.** Channel, then page, device or product. Use `traffic-drop-analysis` and its breakdown for a large move.
 3. **Why**, with its evidence word from the table. Because, most likely, may be, not known.
@@ -105,6 +108,8 @@ Tests for a claimed cause.
 - [ ] It touches the part that moved.
 - [ ] The parts it does not touch stayed level.
 - [ ] Last year's same weeks do not show the same move.
+
+Eight more tests, C1 to C12 in all, are in `references/checks.md`. Use them for any cause that moves money.
 
 ## 5. Tie work to results
 | Work | Say |
@@ -156,6 +161,8 @@ Written from the script output above for a made up bookkeeping firm.
 - Actions start with a verb and have one owner. "Marketing" is not an owner.
 - A chart only when the shape matters. Its title says what it shows. "Leads rose after the form was shortened."
 - Read it aloud. Cut what you would not say.
+
+Before scoring, tick H1 to H9 and W1 to W12 in `references/checks.md`.
 
 **Read it as the reader would.** Three questions, answered without scrolling. Are we on track. Why. What do you need from me.
 
