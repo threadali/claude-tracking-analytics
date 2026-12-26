@@ -82,6 +82,8 @@ Checks on the rule.
 - [ ] Links you tagged yourself for an AI placement also land here, or are kept apart on purpose.
 - [ ] A date is written beside the rule.
 
+The full list is in `references/checks.md`, 68 checks with fault and fix on the rule, sources, numbers, landing pages, search surfaces, hidden visits and logs. It also holds a same page comparison and replies to common questions. Building steps and side evidence are in `references/reports.md`.
+
 ## The script
 Run it from the skill's folder.
 
