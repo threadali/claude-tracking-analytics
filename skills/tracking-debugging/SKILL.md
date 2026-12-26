@@ -163,6 +163,8 @@ Use `python3` where `python` is not found. For one request, use `--url` with the
 
 Step by step tests for each of these are in `references/symptoms.md`.
 
+When no symptom fits, or before calling a fix proven, use `references/checks.md`. It holds 65 checks by what is being tracked, the method for faults that come and go, and how to word the request to a developer.
+
 ## Places a careless hunt misses
 - **Two buttons, one shown.** The desktop and phone versions both exist in the page and the trigger matches only one.
 - **The form plugin's own analytics add on**, sending the same lead under another name.
