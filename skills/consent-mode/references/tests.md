@@ -25,6 +25,8 @@ Use a new profile for each run, no extensions, the network log preserved, and th
 | 12 | Banner script blocked or slow | Nothing granted | None | Only necessary ones |
 
 ## Reading gcs
+Google's consent mode overview says `gcs` carries `ad_storage` and `analytics_storage`. It does not list the codes, so the readings here are what is seen in requests, not a published table. If a code and the preview's consent tab disagree, trust the tab.
+
 `gcs` starts with `G1`, then one digit for ads and one for analytics. 1 is granted and 0 is denied.
 - `G100` neither. `G101` analytics only. `G110` ads only. `G111` both.
 - Two of the four signals, `ad_user_data` and `ad_personalization`, are not in `gcs`. Read them in the preview's consent tab.

@@ -106,7 +106,9 @@ The banner sends the update when the visitor chooses. This one is a visitor who 
 gtag('consent', 'update', { analytics_storage: 'granted' });
 ```
 
-A consent platform's own template does both for you. Use it and still run the tests.
+A consent platform's own template does both for you. Use it and still run the tests. Google asks templates inside Tag Manager to set consent through the template functions and not through `gtag` commands, because those wait in a queue and can arrive after a tag has fired.
+
+**Regions.** Add `region` to a default to limit it, with ISO 3166-2 codes such as `ES` or `US-CA`. A default with no region covers everyone else, and the narrower region wins. Google suggests limiting denied defaults to the regions where a banner is shown, so visitors with no banner are not lost. The owner decides.
 
 **Tick for the code**
 - [ ] The default stands above the container and every Google tag.
@@ -141,10 +143,11 @@ How to read this run. The tag is configured before the default is set, two of th
 |---|---|---|
 | Before a choice | Google tags do not load | Google tags load and send cookieless signals with no identifiers |
 | After a no | Nothing is sent | Cookieless signals only |
-| Modelling by Google | Little | Google can model part of the gap, once its volume thresholds are met |
+| Modelling in Google Ads | A general model, once its volume thresholds are met | A model built on your own account's data, once its volume thresholds are met |
+| Modelling in GA4 | None | Possible, once its volume thresholds are met |
 | Who picks it | The cautious choice | The fuller data choice. Confirm it with whoever owns privacy decisions |
 
-Questions that settle it for the owner. May any request leave before a choice. Is modelled data wanted in ad reports. Is there enough volume for modelling to start. A no or an unsure on the first means basic.
+Questions that settle it for the owner. May any request leave before a choice. Is modelled data wanted in ad reports. Is there enough volume for modelling to start. As read on 26 December 2026, GA4 asks for at least 1,000 events a day with analytics storage denied for 7 days, and 1,000 daily users who sent events with it granted for 7 of the last 28 days. Google Ads asks for 700 ad clicks over 7 days for each country and domain group. A no or an unsure on the first means basic.
 
 ## The five tests
 1. **Fresh visit, no choice.** In the tag manager preview, the consent tab shows the default as denied before the first tag. No analytics or ad cookie is set.
@@ -212,7 +215,7 @@ Out of 100. Pass line 90. Any request to a vendor before a needed choice caps it
 - Accept share moves with the banner's design. When the design changes, annotate again.
 
 ## Illustration, a news site
-The Guardian funds its journalism with advertising and reader support, and shows visitors a consent choice in some countries. It is named for its shape only.
+A made up news site lives on advertising and reader support, and shows visitors a consent choice in some countries.
 - Article pages carry many vendors, so step 1 is most of the work.
 - Embedded posts and videos in old articles call other hosts, so tests need old pages too.
 - Reader support is a sale. Its confirmation needs the same tests as a shop's.
@@ -254,4 +257,4 @@ Twelve tests are recorded, none shows an early request, the owner's decisions ar
 - Someone panics about the fall. `traffic-drop-analysis`.
 
 ## Limits
-Not legal advice. Say which tests were run in a browser and which were not. Signal names and the `gcs` values are those of Google's consent mode in December 2026. Google sets the thresholds for modelling and small sites often do not reach them.
+Not legal advice. Say which tests were run in a browser and which were not. Signal names are those on Google's consent mode pages on 26 December 2026. The `gcs` codes are not published by Google and are read as seen in requests. Google sets the thresholds for modelling and small sites often do not reach them.

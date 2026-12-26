@@ -58,7 +58,7 @@ Reason R1 to R7. Entry E1 to E6. Host and address H1 to H8. Web side W1 to W7. S
 - [ ] **I3. Event names match for each vendor.** Fault, `purchase` beside `Purchase`. Fix, map to the vendor's own spelling on both.
 - [ ] **I4. A page reload keeps the order's id.** Fault, a random id each time. Fix, build it from the order.
 - [ ] **I5. No two events share one id.** Fault, the visit's id is used for all. Fix, one for each event.
-- [ ] **I6. Both copies arrive within the vendor's time limit.** Fault, a nightly upload long after the browser's. Fix, read the limit in its help, send sooner.
+- [ ] **I6. Both copies arrive within the vendor's time limit.** Fault, a nightly upload long after the browser's. Fix, send sooner. Meta and TikTok both give 48 hours. Read the current limit in each vendor's help.
 - [ ] **I7. Retries keep the id.** Fault, a new one at each try. Fix, store it with the job.
 - [ ] **I8. A day of ids was matched with the script.** Fault, "the tool looks fine". Fix, `scripts/match_events.py`.
 

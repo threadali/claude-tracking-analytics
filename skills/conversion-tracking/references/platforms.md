@@ -1,6 +1,6 @@
 # Platform build and check sheets
 
-One block for each platform. Build, match, repeat protection, checks and usual faults. Tool names move, so describe the setting to the account holder as well as the path. Confirm each platform's current windows, limits and required fields in its own help pages before writing them in a plan.
+One block for each platform. Build, match, repeat protection, checks and usual faults. Tool names move, so describe the setting to the account holder as well as the path. Confirm each platform's current windows, limits and required fields in its own help pages before writing them in a plan. The merge rules, count settings and limits below were read on the platforms' own help and developer pages on 26 December 2026.
 
 ## Google Ads
 **Choose the source**
@@ -13,14 +13,14 @@ One block for each platform. Build, match, repeat protection, checks and usual f
 
 **Build**
 - One conversion action for each outcome, in the category that names it truthfully.
-- Conversion linker on all pages, so the click id survives to the conversion page.
+- The Google tag on every page, so the click id survives to the conversion page. Tag Manager needs a separate conversion linker only where no Google tag loads on every page.
 - Auto tagging on. Test that one ad click arrives with `gclid` on the final address after every redirect.
-- Transaction id from the order number on every purchase.
-- Enhanced conversions with hashed email or phone, where consent allows and the customer data terms are accepted.
+- Transaction id from the order number on every purchase. It removes repeats inside one conversion action, never between two actions.
+- Enhanced conversions with hashed email or phone, where consent allows and the customer data terms are accepted. Google now has one setting for web and leads, and recommends enhanced conversions for leads over a plain offline import. Uploads are moving to its Data Manager, so read the import page before building one.
 - Value and currency from the order. Leads get an agreed fixed value.
 
 **Check**
-- [ ] Status says recording, not "no recent conversions" or "unverified".
+- [ ] Status says recording, not "no recent conversions", "unverified" or "inactive".
 - [ ] One primary for each outcome. Account goals used by campaigns contain only primaries that matter.
 - [ ] Count is every for orders, one for leads.
 - [ ] The click window covers the usual buying time.
@@ -33,7 +33,7 @@ One block for each platform. Build, match, repeat protection, checks and usual f
 **Build**
 - Pixel base code once, on all pages. Standard event names spelt as Meta spells them, `Purchase`, `Lead`, `AddToCart`, `InitiateCheckout`, `CompleteRegistration`.
 - `value`, `currency`, `content_ids` and `content_type` on store events, with ids equal to the catalogue's.
-- The same `event_id` on the browser and server copy of each event.
+- The same event name and `event_id` on the browser and server copy of each event, within 48 hours. Meta merges a browser copy with a server copy. It does not merge two browser copies or two server copies, so a reload still counts twice.
 - Server events carry the browser id cookie `_fbp`, the click id `_fbc`, address, browser string and any consented hashed contact detail.
 
 **Check**
@@ -50,6 +50,7 @@ One block for each platform. Build, match, repeat protection, checks and usual f
 **Build**
 - Insight Tag on all pages. Event specific conversions fired on success, not page rules where avoidable.
 - `li_fat_id` kept with the lead for the server route.
+- With both routes, one conversion rule for the tag and one for the server, both attached to the campaigns, and one event id on both. LinkedIn's developer page says it then drops the server copy and counts the tag's. Some of its help pages describe this differently, so compare the two rules' counts in a test.
 - A value for each lead type, in the account's currency.
 
 **Check**
@@ -62,7 +63,7 @@ One block for each platform. Build, match, repeat protection, checks and usual f
 
 ## TikTok
 **Build**
-- Pixel once. Money event named from the standard list. `event_id` shared with the server copy.
+- Pixel once. Money event named from the standard list. `event_id` shared with the server copy, sent within 48 hours.
 - Product ids equal to the catalogue's when shopping ads run.
 
 **Check**
@@ -76,7 +77,7 @@ One block for each platform. Build, match, repeat protection, checks and usual f
 **Build**
 - UET tag once, on all pages. Event goals fired on success with revenue passed.
 - `msclkid` kept with the lead.
-- An import from Google Ads copies campaigns, not measurement. Rebuild and test each goal.
+- After an import from Google Ads, open each goal and test it. An imported goal still needs a UET tag that feeds it.
 
 **Check**
 - [ ] The tag reads as active and the goal as recording.
@@ -90,6 +91,6 @@ One block for each platform. Build, match, repeat protection, checks and usual f
 2. Save them on the CRM record, with the lead time and consent state.
 3. Pick the stage to send back. The earliest one that predicts revenue and happens often enough.
 4. Send the click id or hashed contact detail, the time of the stage, the value and a unique id.
-5. Upload on a schedule. Daily is ideal. Late uploads can miss the platform's window.
+5. Upload on a schedule. Daily is ideal. Late uploads can miss the platform's window. Microsoft Ads takes conversions up to 90 days old. Read each platform's limit on its help page.
 6. Read the upload's error report each time. A silent rejection looks like a quiet week.
 7. Compare accepted rows with CRM rows monthly. Ideally 70 percent or more of ad leads carry an id.

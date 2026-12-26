@@ -42,7 +42,7 @@ Goals G1 to G10. Firing T1 to T11. Value and identity V1 to V9. Repeat counting 
 - [ ] **V9. Margin is considered.** Fault, bidding chases large orders that earn little. Fix, send profit or a margin band as the value, only after the revenue figure is proven, and rename it in reports.
 
 ## Repeat counting
-- [ ] **D1. Reload adds nothing.** Fault, the count rises. Fix, an order id plus a printed once flag.
+- [ ] **D1. Reload adds nothing.** Fault, the count rises. Fix, a printed once flag, plus the order id. The id alone is enough for Google Ads and not for Meta.
 - [ ] **D2. The email's order link adds nothing.** Open it a day later on another device. Fault, a second sale with the old order id. Fix, as D1, held in the store.
 - [ ] **D3. Browser and server copies share one id.** Read both. Fault, the two sides each make their own. Fix, make it once and pass it to the other side.
 - [ ] **D4. Browser and server copies share one event name.** Fault, `Purchase` beside `purchase` or `CompletePayment`. Fix, one spelling.

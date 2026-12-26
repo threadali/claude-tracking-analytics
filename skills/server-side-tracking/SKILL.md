@@ -90,12 +90,12 @@ To decide, sign off or judge one that somebody else built, work through `referen
 ## Deduplication
 | Platform | The rule |
 |---|---|
-| Meta | Browser and server events with the same event name and the same `event_id` count once |
-| TikTok | The same `event_id` on the pixel and the Events API counts once |
-| LinkedIn | The same event id on the Insight Tag and the Conversions API counts once |
-| Google Ads | The same order id on the conversion counts once |
+| Meta | A browser and a server event with the same event name and the same `event_id` count once, within 48 hours. Two copies from the same side are not merged |
+| TikTok | The same event name and `event_id` on the pixel and the Events API count once, within 48 hours |
+| LinkedIn | The same event id on the Insight Tag and the Conversions API counts once, under the tag's rule. Each side needs its own conversion rule |
+| Google Ads | The same order id counts once inside one conversion action |
 
-Create the id once in the browser, for example the order number plus the event name, and pass that same value both ways. Two ids made separately never match.
+Read on each platform's own pages on 26 December 2026. Create the id once in the browser, for example the order number plus the event name, and pass that same value both ways. Two ids made separately never match.
 
 **Prove it with a day of events.** Export event name and id from both sides and run this from the skill's folder.
 
@@ -168,7 +168,7 @@ Out of 100. Pass line 85. Double counting or a tag firing after reject caps it a
 - **Needs approval.** All DNS, billing and customer data.
 
 ## Illustration, a business that sells after the visit
-Tesla lets people book a test drive online, and the sale, if there is one, comes later. Nothing here describes its tracking.
+A made up car maker lets people book a test drive online, and the sale, if there is one, comes later.
 - The browser sees a booking. The value arrives weeks later in another system.
 - The useful server event is not a second copy of the booking. It is "order placed", sent from the CRM with the booking's id.
 - So the smallest answer is an offline upload. A server container adds nothing to that gap.

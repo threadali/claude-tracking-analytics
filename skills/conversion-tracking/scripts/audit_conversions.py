@@ -57,7 +57,7 @@ def main():
             if r["n"] == 0:
                 out.append(("ERROR", name, "Primary with no conversions in the period. Broken or not needed."))
         if r["fires_on"] == "thank_you_page":
-            out.append(("WARN", name, "Fires on a page that can reload. Needs an id or a one time push."))
+            out.append(("WARN", name, "Fires on a page that can reload. Needs a one time push."))
         if r["outcome"] in ORDERS:
             if r["count"] == "one":
                 out.append(("ERROR", name, "Orders counted once for each click. Second orders are lost."))

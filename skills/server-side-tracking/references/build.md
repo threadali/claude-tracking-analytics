@@ -11,17 +11,17 @@ Hosting. Subdomain. Web container. Server container. Ids. Match fields. Consent.
 | The store platform's built in server events | A shop that needs only its own events for one or two ad platforms | Little control over fields and consent |
 
 - Ask any host. Region of the servers, who can read requests, what is logged and for how long, what happens at the limit.
-- At least two instances for live traffic if you host it yourself. A single one means lost events at each restart.
+- At least two instances for live traffic if you host it yourself, which is Google's own advice for Cloud Run. A single one can lose events when it stops or restarts.
 - Turn request logging down once testing is over. Set a billing alert before launch, not after.
 
 ## Subdomain
-- Something plain under the site's own domain, such as `data.example.com`.
+- Something plain under the site's own domain, such as `data.example.com`. Google's first choice is a path on the site's own address, such as `example.com/metrics`, where the host allows it. The host's default address cannot set cookies for your site.
 - Pointed at the host the way its own guide says. Certificate valid.
 - Check the set cookie response. The analytics cookie should be first party and set by the server.
 - Some browsers shorten cookies when the subdomain's address does not look related to the site's. Ask the host how it handles this and test on a phone.
 
 ## Web container
-- The Google tag gets the server address as its transport setting. One tag, not a second one beside it.
+- The Google tag gets the server address in its `server_container_url` setting. One tag, not a second one beside it.
 - Every event that needs a server copy carries `event_id`.
 - Keep the direct route to GA4 off. The same event sent straight and through the server is counted twice.
 

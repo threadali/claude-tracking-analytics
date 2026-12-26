@@ -55,7 +55,7 @@ ERROR  Google Ads                           2 primary actions for one order, Pur
 ERROR  Google Ads, Call button              Bidding chases a click, not a result.
 ERROR  Microsoft Ads                        No primary action. Bidding has nothing to aim at.
 WARN   Google Ads, Call button              Leads counted every time. A double send is two leads.
-WARN   Meta, Purchase                       Fires on a page that can reload. Needs an id or a one time push.
+WARN   Meta, Purchase                       Fires on a page that can reload. Needs a one time push.
 
 Platform       Outcome     Claimed  Backend  Ratio  Reading
 Google Ads     lead             96       60   160%  Impossible, over counting
@@ -105,9 +105,9 @@ Checks before naming a primary.
 | Platform | Browser tag | Server route | Click id to keep | Repeat protection | Where to verify |
 |---|---|---|---|---|---|
 | Google Ads | Google tag with a conversion event, or an imported GA4 key event | Enhanced conversions, offline import | `gclid`, `gbraid`, `wbraid` | Order id as transaction id | Conversion status and Tag Assistant |
-| Meta | Pixel | Conversions API | `fbclid`, kept in the `_fbc` cookie | Same event name and `event_id` from both sides | Events Manager test events |
-| LinkedIn | Insight Tag | Conversions API | `li_fat_id` | Event id from both sides | Campaign Manager conversion status |
-| TikTok | Pixel | Events API | `ttclid` | Same `event_id` from both sides | Events Manager test events |
+| Meta | Pixel | Conversions API | `fbclid`, kept in the `_fbc` cookie | Same event name and `event_id` from both sides. Two browser copies are not merged | Events Manager test events |
+| LinkedIn | Insight Tag | Conversions API | `li_fat_id` | Event id from both sides, one rule for each side | Campaign Manager conversion status |
+| TikTok | Pixel | Events API | `ttclid` | Same event name and `event_id` from both sides | Events Manager test events |
 | Microsoft Ads | UET tag | Offline conversion import | `msclkid` | The goal's count setting, unique or all | UET Tag Helper and goal status |
 
 Build steps, checks and usual faults for each platform, and the offline route, are in `references/platforms.md`. The checks that hold for every platform, with fault and fix, are in `references/checks.md`.
@@ -154,7 +154,7 @@ The ten tests in order, with how to clean up after a test order, are in `referen
 **Over counting ladder.** Stop at the first yes.
 1. Two primaries on one outcome.
 2. Two tags or an app and a tag for one platform.
-3. The confirmation page repeats without an id.
+3. The confirmation page repeats. On Meta an id does not stop this, since it merges only a browser copy with a server copy.
 4. Browser and server ids differ.
 5. The event fires on click or page load.
 6. Views are included in the number being compared.
@@ -202,7 +202,7 @@ The method for each fix, and a swap day plan for a new primary, are at the end o
 Change the primary in a quiet week. Note the date in every report that crosses it. Compare after a full buying cycle, not the next morning.
 
 ## Illustration, a booking business
-Airbnb earns when a stay is booked. This uses only that public fact, and every figure is illustrative.
+A made up holiday home marketplace earns a fee when a stay is booked. Every figure is illustrative.
 - **Primary.** A confirmed booking with its fee value, not a search or a saved home.
 - **Late signal.** Stays are often planned weeks ahead, so a seven day window would hide bookings that a longer one shows. The window goes beside the number.
 - **Cancelled bookings.** 100 bookings with 12 cancelled is 88 for the business and 100 for the platform. Decide which one bidding should chase.
