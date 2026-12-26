@@ -185,6 +185,9 @@ A gap of a few percent on sessions and users is normal. Orders and revenue shoul
 - `APPROX` functions used for a figure that must match exactly.
 - Joining two large tables before filtering either.
 
+## Tick before sharing
+Work through `references/checks.md`. It holds 45 checks with fault and fix on the question, data, grain, fields, orders, cost and result, and which to run first for each kind of request.
+
 ## Score the query before it feeds a decision
 Out of 100. Pass line 85. An unrun query scores at most 40 and is labelled "written, not run".
 
