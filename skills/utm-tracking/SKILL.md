@@ -56,7 +56,7 @@ UTM tags are typed by many hands and read by one report. One capital letter make
 2. **Count the damage.** Pairs that differ only by capitals, spaces or hyphens. Share in Unassigned. Paid visits outside a paid channel.
 3. **Write the convention on one page.** Allowed mediums, source spellings, campaign pattern, owner.
 4. **Use a medium GA4 understands**, or give the new one a custom channel on the same day.
-5. **Fill in each channel** from `references/channels.md`, which has a ready row for 22 kinds of link.
+5. **Fill in each channel** from `references/channels.md`, which has a ready row for 23 kinds of link.
 6. **Build links with the script or a sheet**, never by typing.
 7. **Lint every batch** before it goes out.
 8. **Click each kind once**, on a phone, through every redirect. Read the final address. The tags must still be there.
