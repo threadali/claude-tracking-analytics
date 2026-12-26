@@ -80,6 +80,8 @@ Then read what a script cannot judge.
 - **Version history.** Named or blank, and the date of the last ten.
 - **What the container cannot show.** Load the live page and list tags that come from plugins, the theme and apps.
 
+Then work through `references/container-checks.md`, 62 lines on install, data layer, triggers, tags, variables, consent and control, each with its fault and fix. The same file has a plan for cleaning up an old container in stages.
+
 Decide for each tag. Keep, fix, pause or ask. Write the reason beside it.
 
 ## 2. Install once
@@ -179,7 +181,7 @@ Ready parts and tests for forms, embedded forms, phone links, search, video, sin
 The page does not reload, so the page view must be sent on each route change. Pick one way. Either GA4's own setting that listens for browser history changes, or a `page_view` pushed by the app on each route. Using both counts every page twice.
 
 ## 7. Test before publishing
-Run the full list for every event. A tick needs something seen, not assumed.
+Run the full list for every event. A tick needs something seen, not assumed. Which preview screen settles which question is in `references/container-checks.md`.
 - [ ] The success case fires the tag once.
 - [ ] The failure case fires nothing. Missing field, declined card, wrong format.
 - [ ] A fast triple click fires once.
@@ -238,7 +240,7 @@ Take a service shaped like Netflix, where the money step is a subscription. Noth
 ## Output format
 Tables for the build parts, short bullets for everything else.
 1. **Brief** in four lines, with whether the container was seen or described.
-2. **Linter result and decisions** for an existing container. Item, finding, keep, fix, pause or ask, reason.
+2. **Linter result and decisions** for an existing container. Item, check id, finding, keep, fix, pause or ask, reason.
 3. **Data layer contract**, each push as code with its table row.
 4. **Variables, triggers, tags**, three tables.
 5. **Consent need** for each tag.
