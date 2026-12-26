@@ -2,7 +2,7 @@
 name: traffic-drop-analysis
 description: Diagnose a sudden drop or spike in traffic, leads or sales by first separating a real change from a tracking fault, then finding which channel, page, device or country explains it, matching the pattern to its likely cause and saying how sure the answer is, with a script that ranks segments by their share of the change. Use when asked why traffic dropped, why organic traffic, conversions, leads or revenue fell or spiked, whether a drop is real or a tracking problem, what happened on a given date in GA4, whether a Google update or a cookie banner caused a fall, or to investigate any anomaly in analytics. Use it whenever before and after numbers are shared, even when the sums look easy to do by hand, because it runs the breakdown script and tests whether every segment moved together.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Traffic drop analysis
@@ -11,23 +11,50 @@ When a number falls, the first answer people reach for is usually wrong. This sk
 
 **Source.** By Ali Sheikh ([rankarrow.com](https://rankarrow.com)).
 
-## Before you start (restate in four lines)
+## Ground rules (never break)
+- **Diagnose before prescribing.** No page is rewritten, no budget moved and no tag changed on the strength of this analysis alone.
+- **Ask first**
+  - Sending a test form or order.
+  - Rolling back a release or a container version.
+  - Telling a client or a board a cause that is only likely.
+- **Never**
+  - Name a search update as the cause without its date and a matching loss in search.
+  - Make up a benchmark for what similar sites lost.
+  - Leave out a number that points the other way.
+- **Where facts come from.** The backend for real sales or leads, Search Console for Google search, the ad account for paid, the sending tool for email, GA4 for the split, the release log for dates. When GA4 and a source's own tool disagree on direction, trust the source's own tool for its channel and treat GA4 as the suspect.
+
+## 0. Start
 1. The number that moved, by how much and from which date.
 2. Compared with what. The weeks before, the same days last year, a target.
 3. What changed around that date. A release, a banner, a campaign ending, a price change, a holiday.
 4. What can be read. GA4, Search Console, ad accounts, backend orders or leads.
 
-## The method
-1. **Size it properly.** Compare whole weeks with whole weeks. Then compare with the same days a year earlier to rule out season.
-2. **Ask whether it is real.** Use the real or measurement table. If the backend did not move, stop looking for a marketing cause.
-3. **Read the shape.** A cliff on one day points to something switched off or broken. A slope over weeks points to rankings, demand or competition.
-4. **Break it down** with the script, even when the sums look easy. Channel first. Then split the largest mover again by landing page, device and country.
-5. **Match the pattern** to the causes table.
-6. **Look for a second source** that should show the same thing. Search Console for search, the ad account for paid, the send log for email.
-7. **State the cause and how sure you are**, with what would confirm it.
-8. **Say what to do and what to watch**, with a date to look again.
+If line 3 is empty, ask for the release log, container versions, banner changes, campaign calendar, price and stock changes, and host or domain changes. "Nothing changed" is an answer to test, not a fact.
 
-## Real or measurement
+**What moved decides the first look.**
+
+| Moved | Not moved | Start at |
+|---|---|---|
+| Sessions | Leads and sales | Quality of what was lost. Often bots, consent or low intent pages |
+| Sessions and sales | Rate | Real loss of demand or visibility. Step 3 |
+| Sales or leads | Sessions | The funnel, the form or the offer |
+| GA4 everything | Backend | Measurement. Step 2 decides |
+| Key events only, to near zero | Sessions | One broken event. `tracking-debugging` |
+| Revenue | Orders | Basket size, mix, currency or value field |
+
+**What was supplied decides the depth.** Two totals only gives the size and the list of what to export. Totals by segment runs the script. Access or exports by page and day runs everything.
+
+## 1. Size it
+- Whole weeks against whole weeks. At least two, ideally four on each side.
+- Same weekdays last year. A fall of 12 percent that also happened last year at 11 is a season with one point to explain.
+- Daily chart over 13 months. Is the new level outside the usual range of a week, or was the last period unusually high.
+- Leave out the last two or three days.
+- Name the first bad day, and the hour if hourly data exists.
+- Count beside every percent.
+
+**Is it worth chasing.** Look at the last eight or more comparable weeks. A week inside their normal highs and lows is noise. Say so and stop.
+
+## 2. Is it real
 | Check | If yes |
 |---|---|
 | Backend orders or leads fell by a similar share | It is real. Look for a marketing or site cause |
@@ -37,7 +64,29 @@ When a number falls, the first answer people reach for is usually wrong. This sk
 | Search Console clicks are steady while GA4 organic fell | Measurement |
 | Engagement or pages for each session changed sharply on the same day | A tag is firing differently. Measurement |
 
-## The breakdown script
+Then five quick proofs, each ticked from something seen.
+- [ ] Load the home page in a clean profile. One `page_view` leaves.
+- [ ] Press accept, then reject. The tag behaves as before the drop.
+- [ ] Open a page of each type, above all the type that fell.
+- [ ] Compare page views for each session and engagement rate across the first bad day. A step means the tag changed.
+- [ ] Compare by browser. A fall in one browser only is technical.
+
+If measurement, stop here, state which dates are wrong and hand over. Do not go on to explain a fall that did not happen.
+
+## 3. Read the shape
+| Shape | Points to | First question |
+|---|---|---|
+| Cliff in one day, stays down | Switched off, blocked, broken, removed | What was released that day |
+| Cliff, then partial return | Outage, crawl fault, disapproval since fixed | What was repaired |
+| Slope over weeks | Rankings, demand, competition, a tired campaign | Which pages or ads slide |
+| Steps down on several dates | Several causes, or a rollout by country or template | What was rolled out in stages |
+| Return to an old level | The comparison period was the odd one | What lifted the last period |
+| Weekday only fall | Business visitors, a holiday, office filter | Is the office filter new |
+| Spike then gap | A one off post or a bot wave | Which source and page |
+
+## 4. Break it down
+Channel first, with the script. Then split the largest mover by landing page, then by device, country and new or returning. Stop when one more split no longer narrows it.
+
 Export sessions, leads or revenue for each segment in the two periods and run this from the skill's folder. Two samples are in `assets`.
 
 ```
@@ -68,6 +117,16 @@ When the numbers were pasted into the chat, type them in and skip the file. Writ
 python scripts/change_breakdown.py --rows "Organic Search=18240,11310" "Paid Search=6120,6045" "Direct=5310,5488"
 ```
 
+Checks on the reading.
+- Look at gross movement too. Two large opposite moves can hide in a small net change.
+- If Direct rose by about what another channel lost, visits were relabelled, not lost.
+- If a mover explains under half the change, keep splitting. There is a second cause.
+- Channel names may have changed. A new channel in the group moves visits out of an old one with no change on the ground.
+- For a rate, separate the mix from the rate. Rate at the old mix, then the mix at the old rate.
+
+## 5. Investigate the channel
+Follow the block for that channel in `references/investigations.md`. It gives the reads in order and what each result means, for organic, paid, direct, email, referral, social, a conversion only fall, spikes and season.
+
 ## Patterns and likely causes
 | Pattern | Likely causes | Confirm with |
 |---|---|---|
@@ -82,6 +141,15 @@ python scripts/change_breakdown.py --rows "Organic Search=18240,11310" "Paid Sea
 | Everything down by a similar share | Tracking, a banner, an outage, a public holiday | The backend and the release log |
 | One country or city spikes with no engagement | Bots | Hostname, pages hit, engagement time |
 
+## 6. Prove it
+A cause has to pass four tests.
+1. **Date.** It happened on or just before the first bad day.
+2. **Place.** It touches the segment that fell and not those that held.
+3. **Size.** It could plausibly take that many visits.
+4. **Second source.** Something independent shows it too.
+
+Then try to break it. What would also be true if this cause were wrong. Name the next best explanation and why it loses.
+
 ## Confidence
 | Level | Standard |
 |---|---|
@@ -89,6 +157,56 @@ python scripts/change_breakdown.py --rows "Organic Search=18240,11310" "Paid Sea
 | Likely | One source and the timing fit, and no other change explains it |
 | Possible | The pattern fits but timing or a second source is missing |
 | Unknown | Nothing fits. List what was ruled out |
+
+All four tests is confirmed or likely, depending on the second source. Three is possible. Fewer is unknown.
+
+## Places a careless look misses
+- A banner update that changed the default for one region only.
+- A redesign that kept the pages and dropped their internal links.
+- A `noindex` or a blocked folder carried over from staging.
+- A redirect that works and strips the campaign tags.
+- An ad account paused by a failed card on a weekend.
+- A partner that ended a listing.
+- A page moved out of the menu.
+- A product out of stock. The page ranks, the visit comes, nobody buys.
+- A tracking fix. Doubled views were repaired, so the honest number looks like a fall.
+- Last year's comparison holding a one off, such as press coverage.
+- A new internal filter that removed a call centre.
+
+## Score the diagnosis
+Out of 100. Pass line 75 before anything is done on it.
+
+| Points | Category | Full marks when |
+|---|---|---|
+| 20 | Size | Whole weeks, last year, noise ruled out |
+| 25 | Real or not | Backend read and five proofs done |
+| 20 | Place | Segment explains most of it, second split done |
+| 25 | Cause | Four tests passed |
+| 10 | Honesty | Runner up named, unchecked sources listed |
+
+## What to do next
+| Finding | Act now | Do not yet |
+|---|---|---|
+| Measurement | Fix, annotate, restate dates | Report the fall as lost business |
+| Technical search fault | Undo it, request a recheck of key pages | Rewrite content |
+| Rankings lost on a few pages | Compare each with what now ranks, improve the worst first | Change pages that held |
+| Search update, many pages | List what fell and held, look for the shared trait | React within the rollout |
+| Fewer searches | Plan for the season, grow other topics | Call it a failure |
+| Paid stopped | Restore, check alerts | Raise bids to catch up |
+| Conversion fault | Fix the form or step the same day | Buy more traffic |
+| Unknown | The next two checks with an owner | Guess in writing |
+
+## Illustration, a season that looks like a fall
+Spotify runs a year end recap that is widely shared each December. Take a made up site that writes about it. January against December falls sharply, across search, social and referral at once.
+- Every channel falling together suggests tracking. The backend and page check clear it.
+- The page split shows recap pages hold nearly all the loss.
+- The same weeks last year have the same shape.
+- Reading. Season, confirmed by two sources. Compare January with January.
+
+## Confirm with the owner, only when it changes the work
+- **What went live in the week before.** Recommend asking the developer, not the marketing team.
+- **Real orders or leads for both periods.** It settles step 2 in one line.
+- **Is anything already being changed in response.** Recommend holding until the cause is likely.
 
 ## Rules that matter
 - Never name a cause from one report. Find the second source.
@@ -99,16 +217,30 @@ python scripts/change_breakdown.py --rows "Organic Search=18240,11310" "Paid Sea
 - Say what you could not check.
 
 ## Output format
-1. The answer in two sentences. What fell, why, how sure.
-2. The size, with whole week and last year comparisons.
-3. Real or measurement, with the evidence.
-4. The breakdown output, and the second split of the largest mover.
-5. The cause with its confidence level and what would confirm it.
-6. What to do now and what to watch, with a date.
-7. What was not checked.
+Findings are short bullets, each with a date, a place and a count. The breakdown and action list are tables.
+1. **Answer.** What fell, why, how sure, in two sentences.
+2. **Size.** Whole weeks, last year, first bad day.
+3. **Real or measurement**, with the proofs.
+4. **Breakdown** and the second split.
+5. **Cause.** The four tests, with evidence for each.
+6. **Runner up** and what was ruled out.
+7. **Actions.** Number, action, who, effort, expected effect, date.
+8. **Watch.** Which number, what level says it is recovering, when to look.
+9. **Not checked.**
+
+For a client, send 1, 2, 7 and 8 only.
+
+When a source is missing, print it. `skipped: Search Console, no access. Organic cause stays possible at most.`
+
+## Done means
+The first bad day is named, the backend was read or its absence stated, one segment and page group holds the change, the cause passed its tests or is called unknown, and there is a date to look again.
 
 ## Related skills
-`tracking-debugging` (when it is measurement), `consent-mode` (a drop after a banner), `data-reconciliation`, `funnel-analysis` (when conversions fell and traffic did not), `analytics-reporting`, `ai-traffic-tracking`.
+- Measurement. `tracking-debugging`, or `consent-mode` after a banner.
+- Conversions fell, traffic did not. `funnel-analysis`.
+- The two tools disagree. `data-reconciliation`.
+- Hidden AI visits in Direct. `ai-traffic-tracking`.
+- Telling people. `analytics-reporting`, with the answer and the breakdown.
 
 ## Limits
 Say which sources were read and for which dates. This skill finds where the change is and what it matches. Proving a ranking cause needs search data, and proving a tracking cause needs a look at the site.
