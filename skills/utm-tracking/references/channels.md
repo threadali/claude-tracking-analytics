@@ -22,7 +22,7 @@ Source is the place, medium is the kind, campaign is the push, content is the li
 | Press | None | None | None | None | Do not ask an editor to add tags |
 | QR on print | `flyer`, `packaging`, `poster` | `qr` with a custom channel, or `offline` | `202612_store_THEME` | `city_name` | Test the printed size at arm's length. Print cannot be edited, so point to a redirect you control |
 | Text message | `sms_tool` | `sms` | `202612_sales_THEME` | `main_link` | Long links cost characters. Use a short link that keeps tags |
-| WhatsApp or chat | `whatsapp` | `sms` or a custom medium | `support`, `202612_THEME` | `catalog_link` | Decide once where chat belongs |
+| WhatsApp or chat | `whatsapp` | `social` or a custom medium | `support`, `202612_THEME` | `catalog_link` | GA4 lists `whatsapp` as a social source, so even with `sms` it lands in Organic Social. A channel of its own needs a custom channel group |
 | Push message | `web_push`, `app_push` | `push` | `202612_THEME` | `cart_reminder` | Check the channel on the first live click |
 | Map listing | `google` | `organic` | `map_listing` | `website_button`, `booking_button` | Keeps it in Organic Search while the campaign shows it apart |
 | PDF, slides, app | `whitepaper`, `slides` | `referral` | `TITLE` | `page_4` | Opens with no referrer, so without tags it is Direct |
@@ -40,7 +40,8 @@ Keep one column for right and one for wrong in the sheet.
 - `facebook`, not `fb`, `Facebook`, `facebook.com`, `meta`.
 - `linkedin`, not `LinkedIn`, `lnkd`.
 - `newsletter`, not the sending tool's name, which changes when the tool does.
-- If ads spread over Facebook and Instagram, let the platform fill the source. Do not write `meta` for both unless the reports will never split them.
+- If ads spread over Facebook and Instagram, let the platform fill the source. Do not write `meta` for both. It is not on Google's list of social sites, so paid clicks land in Paid Other.
+- `twitter` for paid posts on X, or a custom channel. `x` is not on the list either.
 
 ## The register
 | Column | Why |

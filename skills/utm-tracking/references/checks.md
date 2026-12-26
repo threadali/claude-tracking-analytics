@@ -127,8 +127,8 @@ Convention N1 to N8. Building B1 to B8. Email E1 to E8. Paid P1 to P10. Social a
 Ad platforms can fill tags with the campaign's own name or id. Copy the exact spelling from the platform's help page, since each writes it in its own way.
 - Use the **id** in `utm_id` or `utm_content` as well as the name. Ids stay when names change.
 - Clean the names first. Spaces and capitals travel into the tag.
-- Test on a live ad. Previews often do not fill the fields in.
-- Note which platforms keep the name from the first publish even after a rename.
+- Test on a live ad. Do not trust a preview to fill the fields in.
+- Note which platforms keep the name from the first publish even after a rename. Meta does, by its own developer page. Use the id field where names change.
 
 ## Redirects you control
 A short path on your own domain is the safest carrier for print, audio and partners.

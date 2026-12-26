@@ -53,7 +53,7 @@ Part of the traffic from AI assistants is easy to see, part is hidden in Direct 
 | Hidden visits | A link opened from an assistant's phone app, or copied and pasted | Direct, with no source at all |
 | AI answers inside search | Google AI Overviews and AI Mode | Organic Search, mixed with ordinary Google clicks |
 
-Only the first kind can be counted in GA4. Say so in every report.
+Only the first kind can be counted in GA4 sessions. Google shows the third in its own report, clicks and impressions from AI Overviews and AI Mode, in Search Console and in GA4 once the two are linked. It is search data, not sessions, and GA4 holds it from 18 May 2026. Say what is not counted in every report.
 
 ## The method
 1. **Export session source** with sessions, engaged sessions and key events for at least 90 days.
@@ -68,13 +68,13 @@ Only the first kind can be counted in GA4. Say so in every report.
 10. **Set the next look.** Monthly for the table, quarterly for the rule.
 
 ## The channel rule
-Channel name AI assistants. Condition, session source matches regex.
+Channel name AI assistants. Condition, source matches regex.
 
 ```
 .*(chatgpt|openai|perplexity|gemini\.google|copilot\.microsoft|claude\.ai|deepseek|meta\.ai|grok\.com|mistral\.ai|phind|you\.com|poe\.com).*
 ```
 
-Add a second condition joined with OR, session medium exactly matches `ai-assistant`, so the sessions GA4 already recognises are kept. A custom channel group applies to past data as well, so the history fills in as soon as it is saved. Review the list every quarter. New assistants appear and old ones change domains.
+Add a second condition joined with OR, medium exactly matches `ai-assistant`, so the sessions GA4 already recognises are kept. A custom channel group applies to past data as well, so the history fills in once it is saved. A standard property can hold two custom channel groups beside the default. Review the list every quarter. New assistants appear and old ones change domains.
 
 Checks on the rule.
 - [ ] No partner, customer or page of your own matches it. `poe.com` and `you.com` can match the end of longer names, so read the matches.
@@ -112,7 +112,7 @@ How to read this run. One name on the list is new and needs a look. Assistants c
 | AI visits land on guides, comparisons and data pages | Those pages are being cited. They show what to write more of |
 | High engagement, few key events | Visitors arrive informed and late in their research, often on pages with no next step. Add one |
 | Direct visits to deep pages rise in step with AI referrals | A sign of hidden AI visits. A sign, not a count |
-| The built in channel shows less than your own group | Expected. Google's list is narrower |
+| The built in channel shows less than your own group | Compare the source lists. Google decides which assistants it recognises, and its channel began in May 2026 |
 
 ## What to do with a cited page
 | Finding | Do |
@@ -125,7 +125,7 @@ How to read this run. One name on the list is new and needs a look. Assistants c
 | One comparison page takes most visits | Keep it right, then write its neighbour |
 
 ## Places a careless look misses
-- Visits already tagged by the assistant itself with its own campaign source, which sit in Unassigned or a campaign row.
+- Visits already tagged by the assistant itself with its own campaign source, which can sit in Unassigned or a campaign row. OpenAI's publisher help says ChatGPT adds `utm_source=chatgpt.com` to its links.
 - Search inside an assistant that opens in an app's own browser.
 - The 404 page as a landing page.
 - The same assistant under two addresses, old and new.
@@ -159,7 +159,7 @@ Out of 100. Pass line 80.
 | 10 | Next | One action for each finding, next date |
 
 ## Illustration, a recipe site
-Allrecipes publishes recipes that people ask about in plain words. No data of theirs is used here.
+A made up recipe site publishes dishes that people ask about in plain words.
 - An answer that gives the whole recipe needs no click. Falling visits can go with rising use, and GA4 cannot show it.
 - The visits that do come are likely to be for a photo, reviews or a scaled list. Those are the next steps to offer.
 - The figure to watch is what those visitors do, beside how many there are.

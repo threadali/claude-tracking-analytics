@@ -58,7 +58,7 @@ Question Q1 to Q5. The rule R1 to R10. Sources S1 to S8. Numbers N1 to N9. Landi
 - [ ] **L10. Pages you expected and do not see are listed.** Fault, only winners are read. Fix, check that they can be fetched and read without scripts.
 
 ## Search surfaces
-- [ ] **G1. AI answers inside search are described, not counted, in GA4.** Fault, "AI Overviews sent 400". Fix, "inside Organic Search, not separable".
+- [ ] **G1. AI answers inside search are described, not counted, in GA4.** Fault, "AI Overviews sent 400". Fix, "inside Organic Search sessions, not separable there", and take clicks from Google's generative AI report.
 - [ ] **G2. Any figure from Search Console stands on its own line.** Fault, added to assistants or to clicks. Fix, its own line and label.
 - [ ] **G3. The report's name and definition were read this quarter.** Fault, from memory. Fix, its help page, with the date.
 - [ ] **G4. Impressions up and clicks down is not blamed on AI alone.** Fault, no look at the results page. Fix, search the top queries and see.

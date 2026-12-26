@@ -79,7 +79,7 @@ For an audit, work through `references/checks.md`. It holds 78 checks with fault
 | Medium | Use for | Lands in |
 |---|---|---|
 | `cpc` | Paid search clicks | Paid Search |
-| `paid_social` | Paid ads on social sites | Paid Social |
+| `paid_social` | Paid ads on social sites | Paid Social when the source is on Google's list of social sites, else Paid Other |
 | `social` | Organic posts and profile links | Organic Social |
 | `email` | Newsletters and automated email | Email |
 | `affiliate` | Affiliate partners | Affiliates |
@@ -87,6 +87,8 @@ For an audit, work through `references/checks.md`. It holds 78 checks with fault
 | `display` | Banner ads | Display |
 | `sms` | Text messages | SMS |
 | `audio` | Podcast ads | Audio |
+
+Mediums and sources were read against Google's channel page and its source list on 26 December 2026. `facebook`, `fb`, `instagram`, `ig`, `linkedin`, `tiktok`, `pinterest`, `reddit`, `snapchat`, `quora`, `twitter` and `whatsapp` are on the list. `x`, `threads`, `telegram`, `bluesky` and `meta` are not.
 
 Anything else, such as `qr`, `offline` or `influencer` with an unknown source, lands in Unassigned unless a custom channel group gives it a home. That is fine when planned and a mess when not.
 
@@ -196,7 +198,7 @@ Out of 100. Pass line 85. A tag with personal data scores zero until it is gone.
 The method and proof for each fix, and the plan for moving to a new convention, are in `references/checks.md`.
 
 ## Illustration, one push on four channels
-Suppose Spotify promoted its year end recap in mail, on Instagram, on posters and with a podcast host. The links are made up.
+Suppose a made up music service promotes its year end recap in mail, on Instagram, on posters and with a podcast host. The links are made up as well.
 
 | Link | source | medium | campaign | content |
 |---|---|---|---|---|
@@ -213,7 +215,7 @@ One campaign name gives the whole push in one filter. `qr` needs a custom channe
 - **Where do QR and chat belong.** Recommend a custom channel.
 
 ## Rules that matter
-- Lowercase everything. GA4 treats `Email` and `email` as two channels.
+- Lowercase everything. GA4 shows `Email` and `email` as two rows, though both land in the same channel.
 - Underscores between words, no spaces.
 - Tags describe the link, not the person. `utm_content=hero_button`, not the subscriber's name.
 - Old data cannot be retagged. Fix the convention going forward and group old spellings in the report.

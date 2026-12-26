@@ -18,7 +18,7 @@
 | Top five landing pages | Landing page report, filtered to the channel |
 | New landing pages this month | Compared with last month |
 | Direct sessions to deep pages | Exploration below |
-| Google AI clicks, if shown | Search Console, on its own line, never added |
+| Google AI clicks and impressions, if shown | The generative AI performance report in Search Console, on its own line, never added. It can be missing on sites with few such impressions |
 
 ## The landing page read
 For each of the top ten pages write four things.

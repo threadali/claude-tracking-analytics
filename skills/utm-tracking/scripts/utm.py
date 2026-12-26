@@ -10,7 +10,7 @@ lint reads one URL on each line, or a CSV with a column named "url". Add a
 column named "found_on" with the page that carries each link and it also
 catches UTM parameters on links inside your own site.
 The channel shown is a likely match to the GA4 default channel group, worked out
-from the source and medium. Standard library only.
+from the source, medium and campaign. Standard library only.
 """
 import argparse
 import csv
@@ -21,11 +21,14 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 KNOWN = ["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_term", "utm_content",
          "utm_source_platform", "utm_creative_format", "utm_marketing_tactic"]
 REQUIRED = KNOWN[:3]
-SEARCH = {"google", "bing", "yahoo", "duckduckgo", "baidu", "yandex", "ecosia", "brave", "naver"}
-SOCIAL = {"facebook", "fb", "instagram", "ig", "meta", "linkedin", "twitter", "x", "t.co", "tiktok",
-          "pinterest", "reddit", "threads", "snapchat", "quora", "whatsapp", "telegram", "bluesky", "mastodon"}
+# The common names on Google's own list of sources, read 26 December 2026. x, threads,
+# telegram, bluesky and meta are left out because Google's list does not hold them.
+SEARCH = {"google", "bing", "yahoo", "duckduckgo", "baidu", "yandex", "ecosia.org", "naver"}
+SOCIAL = {"facebook", "fb", "instagram", "ig", "linkedin", "twitter", "t.co", "tiktok",
+          "pinterest", "reddit", "snapchat", "quora", "whatsapp"}
 VIDEO = {"youtube", "vimeo", "twitch", "dailymotion"}
-SHOPPING = {"amazon", "ebay", "etsy", "walmart", "shopping", "google_shopping"}
+SHOPPING = {"amazon", "ebay", "etsy", "walmart", "google shopping"}
+SHOP_CAMPAIGN = re.compile(r"^(.*(([^a-df-z]|^)shop|shopping).*)$")
 PAID = re.compile(r"^(.*cp.*|ppc|retargeting|paid.*)$")
 EMAIL = {"email", "e-mail", "e_mail", "e mail"}
 
@@ -36,28 +39,36 @@ def base(source):
     return re.sub(r"\.(com|org|net|co|io|ai)$", "", s)
 
 
-def channel(source, medium):
-    s, m = base(source), medium.lower()
-    if PAID.match(m):
-        if s in SHOPPING or "shop" in m:
-            return "Paid Shopping"
-        if s in SEARCH:
-            return "Paid Search"
-        if s in SOCIAL:
-            return "Paid Social"
-        if s in VIDEO:
-            return "Paid Video"
-        return "Paid Other"
+def channel(source, medium, campaign=""):
+    """First match wins, in the order of Google's default channel group."""
+    names, m, c = {source.lower(), base(source)}, medium.lower(), campaign.lower()
+    s = base(source)
+    shop = bool(names & SHOPPING) or bool(SHOP_CAMPAIGN.match(c))
+    paid = bool(PAID.match(m))
+    if "cross-network" in c:
+        return "Cross-network"
+    if paid and shop:
+        return "Paid Shopping"
+    if paid and names & SEARCH:
+        return "Paid Search"
+    if paid and names & SOCIAL:
+        return "Paid Social"
+    if paid and names & VIDEO:
+        return "Paid Video"
     if m in ("display", "banner", "expandable", "interstitial", "cpm"):
         return "Display"
-    if s in SHOPPING:
+    if paid:
+        return "Paid Other"
+    if shop:
         return "Organic Shopping"
-    if s in SOCIAL or m in ("social", "social-network", "social-media", "sm", "social network", "social media"):
+    if names & SOCIAL or m in ("social", "social-network", "social-media", "sm", "social network", "social media"):
         return "Organic Social"
-    if s in VIDEO or "video" in m:
+    if names & VIDEO or "video" in m:
         return "Organic Video"
-    if s in SEARCH or m == "organic":
+    if names & SEARCH or m == "organic":
         return "Organic Search"
+    if m == "ai-assistant":
+        return "AI Assistant"
     if m in ("referral", "app", "link"):
         return "Referral"
     if s in EMAIL or m in EMAIL:
@@ -102,7 +113,7 @@ def cmd_build(args):
         kept.append((key, fixed))
     final = dict(kept)
     url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(kept), parts.fragment))
-    guess = channel(final["utm_source"], final["utm_medium"])
+    guess = channel(final["utm_source"], final["utm_medium"], final["utm_campaign"])
     print(f"Tagged URL        {url}")
     print(f"Source and medium {final['utm_source']} / {final['utm_medium']}")
     print(f"Likely channel    {guess}")
@@ -182,7 +193,7 @@ def cmd_lint(args):
         if home and home == host:
             add("ERROR", "UTM on a link inside your own site. It overwrites the real source of the visit.")
         if "utm_source" in values and "utm_medium" in values and values["utm_source"] and values["utm_medium"]:
-            if channel(values["utm_source"], values["utm_medium"]) == "Unassigned":
+            if channel(values["utm_source"], values["utm_medium"], values.get("utm_campaign", "")) == "Unassigned":
                 add("WARN", f"Medium {values['utm_medium']!r} with source {values['utm_source']!r} will most likely land in Unassigned.")
     for (key, _), forms in sorted(spellings.items()):
         if len(forms) > 1:
