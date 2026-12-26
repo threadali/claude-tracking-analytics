@@ -43,12 +43,12 @@ Goals G1 to G10. Firing T1 to T11. Value and identity V1 to V9. Repeat counting 
 
 ## Repeat counting
 - [ ] **D1. Reload adds nothing.** Fault, the count rises. Fix, an order id plus a printed once flag.
-- [ ] **D2. The email's order link adds nothing.** Open it a day later on another device. Fix, as D1, held in the store.
+- [ ] **D2. The email's order link adds nothing.** Open it a day later on another device. Fault, a second sale with the old order id. Fix, as D1, held in the store.
 - [ ] **D3. Browser and server copies share one id.** Read both. Fault, the two sides each make their own. Fix, make it once and pass it to the other side.
 - [ ] **D4. Browser and server copies share one event name.** Fault, `Purchase` beside `purchase` or `CompletePayment`. Fix, one spelling.
 - [ ] **D5. Only one side sends each server event.** Fault, the store app and a server container both send it. Fix, choose one.
-- [ ] **D6. The import and the tag are not both primary.** Fix, G1.
-- [ ] **D7. A double click is one lead.** Press send three times fast. Fix, disable the button after the first press and count one for each click on the ad.
+- [ ] **D6. The import and the tag are not both primary.** Fault, one order shown as two. Fix, G1.
+- [ ] **D7. A double click is one lead.** Press send three times fast. Fault, two or three leads a second apart. Fix, disable the button after the first press and count one for each click on the ad.
 - [ ] **D8. One person on several forms is handled.** Fault, a brochure, then a demo, then a call, sold as three customers. Fix, count one for each ad click for leads, settle the rest in the CRM.
 
 ## Click ids
@@ -79,15 +79,15 @@ Goals G1 to G10. Firing T1 to T11. Value and identity V1 to V9. Repeat counting 
 - [ ] **O5. The upload runs without a person.** Fault, someone's holiday is a gap in the signal. Fix, a schedule and an alert on zero rows.
 - [ ] **O6. Rejected rows are read.** Fault, half refused for weeks. Fix, open the result file each time and log the share.
 - [ ] **O7. Lost and refunded deals are corrected.** Fault, value stays after the refund. Fix, the platform's adjustment route, if it has one.
-- [ ] **O8. The website lead and the offline stage are not both primary.** Fix, choose one, on a planned date.
-- [ ] **O9. Only consented people are in the file.** Fix, filter on the stored choice.
+- [ ] **O8. The website lead and the offline stage are not both primary.** Fault, one customer counted at both stages, so bidding values the lead twice. Fix, choose one, on a planned date.
+- [ ] **O9. Only consented people are in the file.** Fault, everyone in the CRM is uploaded. Fix, filter on the stored choice.
 
 ## Reporting
 - [ ] **R1. Window, count setting and time zone are printed beside every number.** Fault, two platforms compared on different windows. Fix, a line under the table.
 - [ ] **R2. View through results stand apart.** Fault, mixed into the total. Fix, a separate column.
 - [ ] **R3. Modelled results are named.** Fault, read as counted sales. Fix, say "includes estimates by the platform".
 - [ ] **R4. Click date and sale date are not mixed.** Fault, last week looks poor each Monday. Fix, compare after the usual buying time.
-- [ ] **R5. Platform totals are never added together.** Fix, the backend total beside each claim.
+- [ ] **R5. Platform totals are never added together.** Fault, a sum larger than all the orders the business took. Fix, the backend total beside each claim.
 - [ ] **R6. The share against the backend is tracked weekly.** Fault, a move of more than about 10 points with no change logged. Fix, the two ladders in the skill.
 - [ ] **R7. Changes are on the chart.** Fault, a new primary read as growth. Fix, a dated note.
 
