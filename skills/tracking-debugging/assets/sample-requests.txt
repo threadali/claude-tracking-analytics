@@ -1,0 +1,4 @@
+0.0 https://www.google-analytics.com/g/collect?v=2&tid=G-SHOP12345&cid=111.222&sid=900&en=page_view&gcs=G111&dl=https%3A%2F%2Fexample.com%2Fquote
+4.2 https://www.google-analytics.com/g/collect?v=2&tid=G-SHOP12345&cid=111.222&sid=900&en=generate_lead&gcs=G111&dl=https%3A%2F%2Fexample.com%2Fquote&ep.form_name=quote&epn.value=150
+5.0 https://www.google-analytics.com/g/collect?v=2&tid=G-SHOP12345&cid=111.222&sid=900&en=generate_lead&gcs=G111&dl=https%3A%2F%2Fexample.com%2Fquote&ep.form_name=undefined&epn.value=150
+9.1 https://www.google-analytics.com/g/collect?v=2&tid=G-SHOP12345&cid=333.444&sid=901&en=page_view&gcs=G111&dl=https%3A%2F%2Fbook.example.net%2Fslots
