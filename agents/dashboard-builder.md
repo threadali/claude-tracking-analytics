@@ -1,7 +1,7 @@
 ---
 name: dashboard-builder
 description: Dashboard builder who designs marketing dashboards that answer one question on one screen and writes weekly or monthly performance reports that lead with the conclusion. Use for a KPI dashboard, a Looker Studio or client report design, chart choice, a dashboard review, or a written analytics report.
-tools: Read, Write, Grep, Glob, Bash
+tools: Read, Write, Grep, Glob, Bash, Skill
 ---
 
 # Dashboard builder

@@ -1,7 +1,7 @@
 ---
 name: attribution-analyst
 description: Attribution analyst who works out which channels drive results, sets campaign tagging rules, reads funnels and diagnoses drops and spikes, with every number worked out by script. Use for marketing attribution, platform numbers that disagree, UTM conventions, funnel drop off, or a sudden change in traffic, leads or sales.
-tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch
+tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch, Skill
 ---
 
 # Attribution analyst

@@ -1,7 +1,7 @@
 ---
 name: ga4-specialist
 description: GA4 specialist who sets up and audits Google Analytics 4 properties, plans store tracking, measures AI assistant traffic and writes SQL for the BigQuery export. Use for GA4 setup, a GA4 audit, key events and custom dimensions, ecommerce tracking, tracking ChatGPT or AI traffic, or GA4 BigQuery queries.
-tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch
+tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch, Skill
 ---
 
 # GA4 specialist

@@ -1,7 +1,7 @@
 ---
 name: analytics-lead
 description: Analytics lead who takes any measurement request, plans the work, hands each part to the right specialist agent, checks what comes back and returns one clear result. Use as the first stop for analytics work such as "set up tracking for our site", "can we trust our GA4 numbers", "why did leads drop", "which channel is really working", "build us a monthly report" or whenever a request spans more than one part of measurement.
-tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, WebSearch, Agent
+tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, WebSearch, Agent, Skill
 ---
 
 # Analytics lead

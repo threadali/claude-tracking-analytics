@@ -1,7 +1,7 @@
 ---
 name: data-qa-checker
 description: Data QA checker who finds why a single event is broken, explains why two tools report different numbers and tests tracking before a launch. Use when an event is missing or doubled, a parameter shows (not set), GA4 does not match the store, the CRM or an ad platform, or a tracking setup needs a test pass before going live.
-tools: Read, Write, Grep, Glob, Bash, WebFetch
+tools: Read, Write, Grep, Glob, Bash, WebFetch, Skill
 ---
 
 # Data QA checker

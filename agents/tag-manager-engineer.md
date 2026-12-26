@@ -1,7 +1,7 @@
 ---
 name: tag-manager-engineer
 description: Tag manager engineer who designs Google Tag Manager containers, writes the data layer contract for developers, sets up ad platform conversion tracking, plans server side tagging and wires the consent banner. Use for GTM setup, dataLayer pushes, triggers and tags, the Meta pixel or Conversions API, Google Ads conversions, server side GTM, or Consent Mode v2.
-tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch
+tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch, Skill
 ---
 
 # Tag manager engineer
