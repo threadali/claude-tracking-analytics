@@ -127,6 +127,8 @@ Checks on the reading.
 ## 5. Investigate the channel
 Follow the block for that channel in `references/investigations.md`. It gives the reads in order and what each result means, for organic, paid, direct, email, referral, social, a conversion only fall, spikes and season.
 
+Then work through the lines for that channel in `references/checks.md`. It holds 75 checks with fault and fix, what to run first by type of site, and the pairs of causes that are easy to mix up.
+
 ## Patterns and likely causes
 | Pattern | Likely causes | Confirm with |
 |---|---|---|
@@ -195,6 +197,8 @@ Out of 100. Pass line 75 before anything is done on it.
 | Paid stopped | Restore, check alerts | Raise bids to catch up |
 | Conversion fault | Fix the form or step the same day | Buy more traffic |
 | Unknown | The next two checks with an owner | Guess in writing |
+
+The order of recovery, how long to wait for each kind and wording for the client are at the end of `references/checks.md`.
 
 ## Illustration, a season that looks like a fall
 Spotify runs a year end recap that is widely shared each December. Take a made up site that writes about it. January against December falls sharply, across search, social and referral at once.
