@@ -181,6 +181,8 @@ Out of 100. Pass line 80, with no error from the checker.
 | 10 | Key events | Four tests passed, two to five |
 | 10 | Ownership | Builder, checker, phase and version on every row |
 
+Work through `references/checks.md` before scoring. It holds 77 checks with fault and fix, vague triggers rewritten, how to sort an old event list, a redesign map and a one hour workshop.
+
 Half marks when most of the line is true. A plan with a personal data field scores nothing until it is removed.
 
 ## Illustration, a coffee chain's app
