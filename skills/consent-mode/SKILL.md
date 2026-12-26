@@ -9,7 +9,7 @@ metadata:
 
 A cookie banner that is not wired to the tags does one of two things. It tracks people who said no, or it silently drops people who said yes. This skill wires the banner to Google's consent signals and proves the result in the browser.
 
-This is a technical method, not legal advice. Which visitors must be asked, and for what, is a legal question for the business.
+This is a technical method, not legal advice. Which visitors must be asked, and for what, is a legal question for the business. Point them to the regulator's and the platform's own pages, listed at the top of `references/checks.md`.
 
 **Source.** By Ali Sheikh ([rankarrow.com](https://rankarrow.com)).
 
@@ -154,6 +154,8 @@ Questions that settle it for the owner. May any request leave before a choice. I
 5. **Next page and next visit.** The saved choice is applied before any tag, and the banner does not ask again.
 
 These are the short run. The full sheet of twelve, with withdrawal, closing the banner, a slow banner and landing with campaign tags, and what to look at when each fails, is in `references/tests.md`. Use the full sheet before launch.
+
+The tests show that something is wrong. `references/checks.md` finds why, with checks on decisions, inventory, default, update, tags, banner, server copies and upkeep, what to run first by type of site, and where the owner should read the rules.
 
 ## What usually breaks
 | Sign | Cause |
