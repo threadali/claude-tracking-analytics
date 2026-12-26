@@ -2,7 +2,7 @@
 name: consent-mode
 description: Wire a cookie banner to Google Consent Mode v2 correctly, covering the four consent signals, default and update commands, basic against advanced mode, regional defaults, tags that need their own consent checks, and the tests that prove nothing fires before a choice. Use when asked about Consent Mode v2, cookie consent and GA4 or Google Ads, a cookie banner that breaks tracking, why GA4 traffic dropped after adding a banner, ad_user_data or ad_personalization warnings in Google Ads, how to check that tags respect consent, or how to set up a consent platform with Google Tag Manager.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Consent mode
@@ -13,11 +13,45 @@ This is a technical method, not legal advice. Which visitors must be asked, and 
 
 **Source.** By Ali Sheikh ([rankarrow.com](https://rankarrow.com)).
 
-## Before you start (restate in four lines)
+## Ground rules (never break)
+- **Technical method, no legal answers.** When asked "do we have to", say it is a question for the business or its counsel, and carry on with the wiring for either answer.
+- **Ask first**
+  - Setting or changing any default, region rule or category mapping.
+  - Choosing advanced mode.
+  - Publishing the container or switching the banner on.
+  - Adding, removing or recategorising a vendor.
+- **Never**
+  - Default to granted where the owner has said consent is needed.
+  - Suggest wording, colours or steps that push people to accept.
+  - Recover a declined visitor by server tagging, fingerprinting or a renamed cookie.
+  - State a country's rule, a fine or a deadline from memory.
+  - Say the site is compliant. Say which tests passed.
+- **Where facts come from.** What the browser does, then the container and banner settings, then the vendor's current help pages. The owner's written decision sets the regions and categories. If the banner's list and the network log differ, the network log is right and the list needs correcting.
+
+## 0. Start
 1. Where the visitors are and where the business has decided consent is required.
 2. The banner or consent platform in use and whether it has a Google Tag Manager template.
 3. Every tag on the site, Google and others, and what each one stores or sends.
 4. What Google Ads and GA4 show today. Warnings, a drop in data, missing audiences.
+
+**What is asked decides the start.**
+
+| Asked | Start at |
+|---|---|
+| New banner | Step 1, whole method |
+| Traffic fell after the banner | Tests 2, 6 and 9, then compare the gap with the decline share |
+| A warning in Google Ads | Whether all four signals are sent, then whether the update reaches the tag |
+| Does the site respect consent | Script, then the full test sheet. Change nothing |
+| Moving to another banner tool | Record today's test results first, so the change can be compared |
+
+**The banner decides the wiring.**
+
+| Banner | Wiring |
+|---|---|
+| Tool with a tag manager template | Template on Consent Initialization. The template sends default and update |
+| Tool with its own script only | Default in the page above the container, update from the tool's callback |
+| Home made | Default in code, update on click, saved choice read before the container on every page |
+| The store platform's own | Its settings, plus proof that container tags obey it |
 
 ## The four signals
 | Signal | Controls |
@@ -36,14 +70,18 @@ Map the banner's choices to the signals like this.
 | Marketing | `ad_storage`, `ad_user_data`, `ad_personalization` |
 
 ## The method
-1. **List every tag** and the consent it needs. Analytics, marketing or none.
-2. **Set the default before anything else runs.** All four signals denied for visitors who must be asked.
-3. **Send the update** the moment a choice is made, on the same page, and again on every later page from the saved choice.
-4. **Choose basic or advanced mode** with the owner, using the table below.
-5. **Give other vendors' tags their own check.** They do not read Google's signals by themselves. Each needs a consent requirement in the tag manager.
-6. **Set regional defaults** if visitors outside the consent regions should start as granted.
-7. **Run the five tests.**
-8. **Record the date** the banner went live. Traffic in reports will step down that day and that is expected.
+1. **List every tag**, in the container and outside it. Name, host, cookies, purpose, category.
+2. **Get the owner's decision in writing.** Regions, categories, what closing the banner means, basic or advanced.
+3. **Read the source** with the script.
+4. **Set the default before anything else runs.** All four signals.
+5. **Send the update** on the choice, on the same page, and from the saved choice on each later page.
+6. **Set each tag's requirement.** Google tags have built in checks. All others need an added one.
+7. **Give tags a trigger for late consent.** A tag that fires only on page load misses people who accept a few seconds later. Fire on the banner's consent event as well, once.
+8. **Move or gate tags outside the container.**
+9. **Set regional defaults**, the narrow region rule beside the general one.
+10. **Run the twelve tests.**
+11. **Publish, date it, annotate** GA4 and the ad accounts.
+12. **Watch four weeks.** Gap against decline share.
 
 ## The default and the update
 The default runs first, above the tag manager snippet or on the Consent Initialization trigger.
@@ -70,6 +108,34 @@ gtag('consent', 'update', { analytics_storage: 'granted' });
 
 A consent platform's own template does both for you. Use it and still run the tests.
 
+**Tick for the code**
+- [ ] The default stands above the container and every Google tag.
+- [ ] All four signals are named in every default.
+- [ ] The update names every signal the choice covers, and a withdrawal sends denied.
+- [ ] The saved choice is read on each page before the container.
+- [ ] If the banner fails to load, everything stays denied.
+- [ ] A cached page does not carry another visitor's state.
+
+## The source checker
+Save the page source from a fresh profile and run this from the skill's folder.
+
+```
+$ python scripts/check_consent.py assets/sample-page.html
+Order in the source
+  Google tag
+  consent default
+  Meta pixel
+
+ERROR  Default leaves out ad_user_data, ad_personalization.
+NOTE   Default has no wait_for_update. A slow banner can miss the first page view.
+ERROR  Google tag comes before the consent default.
+ERROR  Meta pixel sits in the page with no consent marker. It runs before any choice.
+
+Errors 3, others 1
+```
+
+How to read this run. The tag loads before the default, two of the four signals are missing, and the Meta pixel is pasted in the page where the banner cannot reach it. All three can look fine to someone clicking the banner. Use `python3` where `python` is not found. A banner tool that sets its state by script after loading must be judged in the browser.
+
 ## Basic or advanced
 | | Basic | Advanced |
 |---|---|---|
@@ -78,12 +144,16 @@ A consent platform's own template does both for you. Use it and still run the te
 | Modelling by Google | Little | Google can model part of the gap, once its volume thresholds are met |
 | Who picks it | The cautious choice | The fuller data choice. Confirm it with whoever owns privacy decisions |
 
+Questions that settle it for the owner. May any request leave before a choice. Is modelled data wanted in ad reports. Is there enough volume for modelling to start. A no or an unsure on the first means basic.
+
 ## The five tests
 1. **Fresh visit, no choice.** In the tag manager preview, the consent tab shows the default as denied before the first tag. No analytics or ad cookie is set.
 2. **Accept all.** The update arrives on the same page. Tags fire without a reload. The `gcs` value in the GA4 request reads `G111`.
 3. **Reject all.** No marketing tag fires. In basic mode no Google request leaves. In advanced mode `gcs` reads `G100`.
 4. **Analytics only.** `gcs` reads `G101`. No ad platform tag fires.
 5. **Next page and next visit.** The saved choice is applied before any tag, and the banner does not ask again.
+
+These are the short run. The full sheet of twelve, with withdrawal, closing the banner, a slow banner and landing with campaign tags, and what to look at when each fails, is in `references/tests.md`. Use the full sheet before launch.
 
 ## What usually breaks
 | Sign | Cause |
@@ -96,6 +166,61 @@ A consent platform's own template does both for you. Use it and still run the te
 | Traffic fell far more than the decline rate | The update is not reaching the tags of people who accepted |
 | The banner returns on every page | The choice is not being saved |
 
+## Decide each tag's category
+| Tag | Usual home | Watch for |
+|---|---|---|
+| Analytics | Analytics | Advertising features switched on inside it |
+| Ad pixels, remarketing | Marketing | Copies in store apps |
+| Heatmaps and recordings | Analytics or its own | Form fields must be masked |
+| A/B testing | Owner's decision | Page flicker while it waits |
+| Embedded video, maps | Often marketing | Cookies set on load, use a click to load version |
+| Chat | Necessary only once opened, by owner's decision | Loads its own trackers |
+| Fraud and payment | Necessary | Keep it to checkout |
+
+"Usual home" is common practice, not a ruling. The owner confirms each.
+
+## Places a careless check misses
+- The page builder's landing pages, with no banner at all.
+- A second language with its own banner settings.
+- The checkout or booking domain, which asks again or not at all.
+- Fonts, video and maps that call other hosts before a choice.
+- A tag fired on scroll or timer instead of page load.
+- The withdrawal route. Often there is no link to it.
+- Tags in the mail templates and the app.
+- Consent kept by the browser while the banner's list of vendors has changed.
+- Preview mode that remembers an older choice.
+
+## Score
+Out of 100. Pass line 90. Any request to a vendor before a needed choice caps it at 50.
+
+| Points | Category | Full marks when |
+|---|---|---|
+| 30 | Before a choice | Tests 1, 8 and 12 clean on every template |
+| 25 | After a choice | Tests 2 to 5 exact, no reload |
+| 15 | Memory | Tests 6 and 10 |
+| 10 | Withdrawal | Test 7, with a visible route to it |
+| 10 | Coverage | Every tag listed, categorised and gated |
+| 10 | Record | Owner's decision, date, version, annotation |
+
+## What to tell people about the numbers
+- Reported visitors fall on launch day. It is a change of counting.
+- Expect the fall to be near the share who do not accept. An illustrative sum. 1,000 daily visitors with 30 percent not accepting leaves about 700 in basic mode.
+- Compare with the backend, not with last month.
+- Year on year is unfair until a year has passed. Use shares, or the backend.
+- Accept share moves with the banner's design. When the design changes, annotate again.
+
+## Illustration, a news site
+The Guardian funds its journalism with advertising and reader support, and shows visitors a consent choice in some countries. It is named for its shape only.
+- Article pages carry many vendors, so step 1 is most of the work.
+- Embedded posts and videos in old articles call other hosts, so tests need old pages too.
+- Reader support is a sale. Its confirmation needs the same tests as a shop's.
+
+## Confirm with the owner, only when it changes the work
+- **Which regions are asked.** No recommendation from this skill. Counsel or the privacy owner.
+- **Basic or advanced.** Recommend basic until the privacy owner says otherwise.
+- **What does closing the banner mean.** Recommend the same as reject.
+- **Unknown tags.** Recommend blocking until someone claims them.
+
 ## Rules that matter
 - The default must be the first thing that happens. Order is the most common fault.
 - Never default to granted for visitors who must be asked.
@@ -104,16 +229,27 @@ A consent platform's own template does both for you. Use it and still run the te
 - Do not use server side tracking to send what the visitor declined.
 
 ## Output format
-1. The brief in four lines.
-2. The tag list with the consent each needs.
-3. The default and update code or the consent platform settings.
-4. Basic or advanced, with the reason, marked as the owner's decision.
-5. The five test results, or not checked.
-6. What reports will look like after launch and the date to annotate.
-7. Open questions, including the ones for legal counsel.
+Tag list, test sheet and actions are tables. Findings are bullets with the request seen as proof.
+1. **Answer.** What fires when it should not, what fails to fire when it should.
+2. **Decisions on file** and who made them.
+3. **Tag list.** Tag, host, category, where it lives, gated or not.
+4. **Checker output** and the code or settings to use.
+5. **Test sheet.** Test, seen, pass, fail or not run.
+6. **Actions.** Number, action, who, effort, effect.
+7. **What reports will show** and the date to annotate.
+8. **Score, still open, questions for counsel.**
+
+When a source is missing, print it. `skipped: container access, not given. Requirements judged from network behaviour.`
+
+## Done means
+Twelve tests are recorded, none shows an early request, the owner's decisions are written, the launch is annotated, and the gap has been compared with the decline share after a week and after four.
 
 ## Related skills
-`gtm-setup` (where the consent checks live), `ga4-setup`, `conversion-tracking` (ad tags that need consent), `server-side-tracking`, `tracking-debugging`, `traffic-drop-analysis` (a drop after a banner launch).
+- Tag requirements and triggers. `gtm-setup`, with the tag list.
+- A tag that still misfires. `tracking-debugging`.
+- Ad platform copies. `conversion-tracking`, `server-side-tracking`.
+- The gap after launch. `data-reconciliation`.
+- Someone panics about the fall. `traffic-drop-analysis`.
 
 ## Limits
 Not legal advice. Say which tests were run in a browser and which were not. Signal names and the `gcs` values are those of Google's consent mode in December 2026. Google sets the thresholds for modelling and small sites often do not reach them.
