@@ -85,6 +85,8 @@ An illustrative sum. 480 orders, 350 received, gap 130. About 90 of them decline
 
 Hosting, containers, match fields, preview test, launch order and monthly care are in `references/build.md`.
 
+To decide, sign off or judge one that somebody else built, work through `references/checks.md`. It holds 75 checks with fault and fix, what to run first by route, how to take over a container, the way back and questions for a vendor.
+
 ## Deduplication
 | Platform | The rule |
 |---|---|
