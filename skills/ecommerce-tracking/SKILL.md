@@ -74,6 +74,8 @@ Each item needs `item_id` or `item_name`. Send both, plus `price`, `quantity`, `
 
 Every event with its timing, fields and traps, the item fields, platform routes and ten test orders are in `references/events.md`.
 
+To audit a running store, work through `references/checks.md`. It holds 74 checks with fault and fix, what to run first by type of store, how to read the gap and a launch week plan.
+
 ## The purchase push
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -196,6 +198,8 @@ Any repeated order id caps the score at 60.
 - **Medium.** One time print on confirmation, quick add and wallet events, one id rule.
 - **Large.** Server purchase and refunds, list and promotion events.
 - **Needs approval.** Test orders, checkout code, a new value definition.
+
+The method and the proof for each fix are in `references/checks.md`.
 
 ## Illustration, a brand that sells in colours and sizes
 Allbirds sells shoes in many colours and sizes on its own site and in shops. The rest is an example, with illustrative numbers.
