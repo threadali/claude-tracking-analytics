@@ -77,7 +77,7 @@ Claims added up      590, 118% of real orders
 Revenue over spend   4.00
 Spend for each new customer  39.47
 Break even revenue over spend at 55% margin  1.82
-Reading              The claims cannot all be true. At least 90 orders are claimed twice.
+Reading              The claims cannot all be true. At least 90 claims have no order of their own.
 ```
 
 Read it in this order.

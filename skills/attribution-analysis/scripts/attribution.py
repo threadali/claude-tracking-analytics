@@ -43,7 +43,7 @@ def claims(a):
         print(f"Break even revenue over spend at {a.margin:.0f}% margin  {100 / a.margin:.2f}")
     if claimed > a.orders:
         print("Reading              The claims cannot all be true. At least "
-              f"{claimed - a.orders:,.0f} orders are claimed twice.")
+              f"{claimed - a.orders:,.0f} claims have no order of their own.")
     else:
         print("Reading              The claims fit inside real orders. That does not prove them.")
 
