@@ -29,7 +29,7 @@ Two tools never agree, and they are not supposed to. Each counts different peopl
 3. What can be exported. Order or lead lists with ids from both sides are best.
 4. Changes in the period. A banner, a checkout change, a new payment method.
 
-**The pair decides the route.** Definitions, tests in order and how to read them, for each pair, are in `references/pairs.md`.
+**The pair decides the route.** Definitions, tests in order and how to read them, for each pair, are in `references/pairs.md`. The checks that hold for every pair, with fault and fix, are in `references/checks.md`. Run its export, date and key groups before the matcher.
 
 | Question asked | Pair | Best material |
 |---|---|---|
@@ -155,6 +155,8 @@ Checks on a bridge.
 - [ ] No record sits in two lines.
 - [ ] The remainder is shown, even at zero. Ideally it is under about 2 percent of the record.
 - [ ] Value has its own bridge if value is what matters. Tax, shipping, discount, currency, refunds.
+
+A worked value bridge, clues to read in ten records, the monthly watch and wording for the owner are in `references/checks.md`.
 
 ## System of record
 | Number | Record | Use the other tools for |
