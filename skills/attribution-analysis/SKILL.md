@@ -2,7 +2,7 @@
 name: attribution-analysis
 description: Work out which marketing channels really drive sales when the tools disagree, by anchoring on real revenue, laying each platform's claim beside GA4 and the backend, reading attribution models and windows, using blended measures such as marketing efficiency ratio, adding what customers say and planning a holdout test for the channel in doubt. Use when asked about marketing attribution, which channel deserves credit, whether Meta or Google ads are really working, why platforms claim more sales than exist, last click against data driven attribution, attribution windows, view through conversions, incrementality, blended ROAS or MER, or where to move budget.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Attribution analysis
@@ -11,21 +11,104 @@ Every ad platform marks its own homework, and analytics tools only see clicks. N
 
 **Source.** By Ali Sheikh ([rankarrow.com](https://rankarrow.com)).
 
-## Before you start (restate in four lines)
+## Ground rules (never break)
+- **Recommend a step, never move money.** Budget changes and tests are the owner's to approve, each time.
+- **Ask first**
+  - Pausing or cutting any channel, even for a test.
+  - Holding back a region.
+  - Changing an attribution model, a window or a primary conversion.
+  - Asking customers a new question at checkout.
+- **Never**
+  - Present a model's credit as the truth.
+  - Quote an industry return, or a platform's average, as a target.
+  - Fill in missing spend, margin or new customer figures.
+  - Drop a channel from the table because it cannot be tracked.
+- **Where facts come from.** Backend for sales and new customers, invoices or accounts for spend, each platform for its own claim with its window, GA4 for click shares, customers for what they remember. When two disagree, show both with what each counts. Do not split the difference.
+
+## 0. Start
 1. The decision. Which budget might move, from where to where, and by how much.
 2. Spend by channel for the period, and real revenue and new customers from the backend.
 3. What each platform claims, with its attribution window, and what GA4 shows by channel.
 4. How long people take to buy and whether sales close on the site or later through a salesperson.
 
-## The method
-1. **Anchor on the backend.** Real orders, revenue and new customers for the period. Nothing can add up to more than this.
-2. **Lay the claims side by side.** Each platform's conversions and revenue, with its window, beside GA4's split of the same period.
-3. **Work out the over claim.** Add the platforms' claims and divide by the backend total. Anything over 100 percent is the same sale claimed twice.
-4. **Work out the blended measures.** Revenue divided by all ad spend, and all ad spend divided by new customers. No model can distort these.
-5. **Read the models.** Compare last click with data driven in GA4. A channel whose credit swings between models works early in the journey or late in it, and the swing tells you which.
-6. **Add what customers say.** A plain "How did you hear about us" on the form or after purchase. It finds what clicks never show.
-7. **Test the channel in doubt.** A holdout by region or a planned pause, sized to the decision.
-8. **Decide in steps.** Move budget by a fifth or less, watch the blended measures for a buying cycle, then move again.
+**The business decides how much to trust clicks.**
+
+| Business | Clicks tell you | Lean on |
+|---|---|---|
+| Store, quick purchase, mostly paid search | A lot | Last click beside blended |
+| Store built on social and creators | Little | Blended, new customers, holdout |
+| Leads with a long sale | The first visit at best | CRM source, asked source, cohort by lead month |
+| Subscription | Sign ups, not worth | Cost against value kept after 90 days |
+| Local service | Little, people call | Calls, asked source, area tests |
+| Very small, under about 50 sales a month | Too few for any model | Asked source, one change at a time |
+
+**The question decides the tool.**
+
+| Question | Tool |
+|---|---|
+| Is marketing as a whole paying | Blended measures against break even |
+| Which ad or audience inside a platform | That platform's report |
+| Which channel starts, which closes | Path table |
+| Would we lose sales without this channel | Holdout |
+| Where does the next 1,000 go | Marginal cost, from the last change in spend |
+
+## 1. Check the inputs
+Do not analyse until these are ticked or their absence is written down.
+- [ ] Tracking passed `conversion-tracking`. One primary for each outcome.
+- [ ] Same period and time zone for all rows.
+- [ ] Spend includes agency fees and creative, or says it does not.
+- [ ] New and returning customers are split in the backend.
+- [ ] Refunds are treated the same in revenue and in claims.
+- [ ] Each window is read from the account today. Click days, view days.
+- [ ] The period is at least one buying cycle long and ended one cycle ago.
+- [ ] Sales, stock gaps, press and price changes in the period are listed.
+
+## 2. The scoreboard
+Numbers no platform can bend. Run the script from the skill's folder.
+
+```
+$ python scripts/attribution.py claims --orders 500 --revenue 60000 --new 380 --margin 55 --rows "Meta=9000,310,95" "Google Ads=6000,280,205"
+Platform           Spend  Claimed  Last click  Cost, claimed  Cost, last click
+Meta               9,000      310          95          29.03             94.74
+Google Ads         6,000      280         205          21.43             29.27
+
+Real orders          500, average value 120.00
+Claims added up      590, 118% of real orders
+Revenue over spend   4.00
+Spend for each new customer  39.47
+Break even revenue over spend at 55% margin  1.82
+Reading              The claims cannot all be true. At least 90 orders are claimed twice.
+```
+
+Read it in this order.
+1. **Revenue over spend against break even.** Break even is 1 divided by gross margin. Below it, growth on the first order loses money, which can be right only if repeat orders are proven.
+2. **Spend for each new customer** against what a customer is worth in the first months, from the backend.
+3. **Claims against real orders.** Over 100 percent proves double claims. Under 100 proves nothing.
+4. **The spread between claimed and last click cost.** The wider it is, the more the channel's worth is an open question.
+
+Use `python3` where `python` is not found.
+
+## 3. The path table
+Export conversion paths, or build them with `ga4-bigquery`, and compare four simple models.
+
+```
+$ python scripts/attribution.py paths assets/sample-paths.csv
+Channel                First      Last    Linear  Position   In path  Role
+Organic Search         112.0      70.0     111.0     103.0       46%  starts
+Paid Search             55.0     145.0     100.0     100.0       39%  closes
+Paid Social            138.0       0.0      59.0      63.0       37%  starts
+Direct                  40.0      70.0      55.0      55.0       19%  closes
+Email                   25.0      85.0      45.0      49.0       23%  closes
+
+Conversions 370, with one touch only 51%
+Paths hold clicks only. No model here shows what would have happened without a channel.
+```
+
+How to read this run. Paid Social starts 138 journeys and closes none, so last click would call it worthless. Email mostly closes. Neither line says what would have happened without them. A channel that "starts" is a candidate for a holdout, not a winner.
+
+- A channel in many paths and rarely alone is a helper. Judge it with the channels it feeds.
+- If most conversions have one touch, models will agree and the paths add little.
+- Short windows and rejected cookies cut paths. Direct at the end often hides an earlier channel.
 
 ## What each source is good for
 | Source | Trust it for | Do not trust it for |
@@ -44,6 +127,71 @@ Every ad platform marks its own homework, and analytics tools only see clicks. N
 | Platform reporting | To the platform, for clicks and often for views inside its window | The platform |
 
 Windows decide a great deal. A platform that counts a sale for seven days after a click and one day after a view will claim sales that analytics gives to another channel. Write each platform's current window beside its number, and read it from the account, not from memory.
+
+## 4. Read each channel
+For every channel write five lines. No line may be skipped, "not known" is allowed.
+1. **Job.** Creates demand, catches demand, or brings people back.
+2. **Claim.** Its own number and window. Click and view apart.
+3. **Clicks.** Its last click and first click share.
+4. **People.** How often customers name it.
+5. **Movement.** What happened to total new customers the last time its spend changed by a fifth or more.
+
+| Pattern across the five | Reading | Step |
+|---|---|---|
+| All point up | Working | Raise by a step |
+| Claim high, movement flat | Taking credit | Holdout |
+| Claim low, people name it often | Under credited | Protect, test up |
+| Closes much, starts little, mostly brand terms | Catching demand | Cap it, measure brand demand |
+| Few of anything | Too small to read | Give it a fair budget for one cycle or stop |
+
+## Signs to read
+| What you see | What it suggests |
+|---|---|
+| Platform results rise while total sales stay flat | The platform is claiming sales that would have happened anyway |
+| Branded search has the best return in the account | It is catching demand made elsewhere. Do not scale it as if it created the demand |
+| Retargeting looks far better than prospecting | Same reason. Check with a holdout |
+| A channel has many view through conversions and few click ones | Weak evidence. Report click and view numbers apart |
+| Pausing a channel changes nothing in total sales | It was not adding much. The cheapest test there is |
+| Customers name a channel that analytics never shows | It works without clicks. Protect its budget from last click thinking |
+
+## 5. Ask customers well
+- One question after the order or on the form. "How did you first hear about us." First, not last.
+- A short list in changing order, plus a free text "other".
+- Read the free text by hand each month. It holds the names of shows, people and groups.
+- Compare shares, not counts, and only among those who answered.
+- Expect "search" and "social" to be over named. People recall the place, not the ad.
+
+## 6. The next unit of spend
+Average return hides the last pound spent. Take two periods with different spend and nothing else changed.
+- Added new customers divided into added spend is the marginal cost.
+- An illustrative sum. Spend from 6,000 to 8,000 and customers from 150 to 175 is 2,000 for 25, so 80 each, while the average still reads 46.
+- Move money toward the lower marginal cost, not the lower average.
+- One pair of periods is a hint. Season and offers move it too.
+
+## 7. Test the channel in doubt
+Design, length, noise check, sums and what to do when a test is not possible are in `references/holdout-tests.md`. Write the decision rule before it starts.
+
+## 8. Decide
+| Evidence | Largest step now |
+|---|---|
+| Holdout read outside the noise | Up to a half |
+| Two independent sources agree | About a fifth |
+| One source only | A tenth, or a test |
+| Sources conflict | None, test |
+
+Hold for one buying cycle. Watch blended measures and new customers. Then decide again.
+
+## Places a careless reading misses
+- Brand searches inside "Google Ads", which lift its average.
+- An automated campaign that mixes brand, retargeting and prospecting in one number.
+- Existing customers counted as wins by retargeting.
+- Coupon and cashback sites that join at the checkout.
+- A price cut or press piece in the same weeks.
+- Email credited for sales an ad started.
+- App and shop sales that no click shows.
+- Agency reports with the window in small print.
+- Last days of the period, still filling in.
+- Leads priced the same although one source closes far more.
 
 ## Worked example
 A made up skincare store, one month. Spend was 9,000 on Meta and 6,000 on Google Ads. The store took 500 orders worth 60,000 from 380 new customers.
@@ -65,15 +213,27 @@ A made up skincare store, one month. Spend was 9,000 on Meta and 6,000 on Google
 
 The reading given. Revenue divided by all ad spend is 4.0, and each new customer cost 39.47 in ads. Those two numbers are the scoreboard. Meta claims 310 orders and last click gives it 95. The truth sits between, because Meta creates demand that later arrives through search and direct. Google's 280 includes 120 brand searches from people who already knew the store. The decision asked was whether to move 3,000 from Meta to Google. Answer, not on this evidence. Hold Meta back in one region for three weeks and watch total orders there. If orders hold, Meta is over credited and the money moves. If they fall, the platform numbers were closer to right than last click.
 
-## Signs to read
-| What you see | What it suggests |
-|---|---|
-| Platform results rise while total sales stay flat | The platform is claiming sales that would have happened anyway |
-| Branded search has the best return in the account | It is catching demand made elsewhere. Do not scale it as if it created the demand |
-| Retargeting looks far better than prospecting | Same reason. Check with a holdout |
-| A channel has many view through conversions and few click ones | Weak evidence. Report click and view numbers apart |
-| Pausing a channel changes nothing in total sales | It was not adding much. The cheapest test there is |
-| Customers name a channel that analytics never shows | It works without clicks. Protect its budget from last click thinking |
+## Score the conclusion
+Out of 100. Below 60 give no budget advice, only the next test. From 60 to 79 a small step. 80 and up a full step.
+
+| Points | Category | Full marks when |
+|---|---|---|
+| 25 | Anchor | Backend orders, revenue, new customers, true spend |
+| 20 | Clean signal | Inputs list ticked |
+| 20 | Several views | Claims, clicks, people and movement all read |
+| 25 | Cause | A holdout or a clear past change supports it |
+| 10 | Plain about doubt | Confidence and runner up stated |
+
+## Illustration, a drink with no click
+Red Bull puts its name on sports and events. Almost none of that ends in a click, and most cans are sold in shops.
+- Last click would credit nothing to it. That is a limit of clicks, not a finding about the events.
+- The usable evidence is sales by region around events, and what people say.
+- The lesson for a small brand. Before cutting a channel with no clicks, ask what else would show its effect.
+
+## Confirm with the owner, only when it changes the work
+- **Growth or profit on the first order.** It sets break even. Recommend first order profit unless repeat orders are proven.
+- **Gross margin.** No default. Without it, give no verdict on paying.
+- **Will you hold back a region for three weeks.** Recommend yes for the largest doubtful channel.
 
 ## Rules that matter
 - Never add platform numbers together and never compare one platform's claim with another's.
@@ -84,16 +244,26 @@ The reading given. Revenue divided by all ad spend is 4.0, and each new customer
 - State the confidence of every conclusion. Tested, supported by two sources, or one source only.
 
 ## Output format
-1. The decision and the answer in two sentences, with its confidence.
-2. The anchor. Backend orders, revenue and new customers.
-3. The claims table with each window, and the over claim percent.
-4. The blended measures with the sums shown.
-5. The reading of each channel. What it likely does and the evidence.
-6. The test to run for the channel in doubt. What is held back, where, how long, what result means what.
-7. The budget step to take now and when to review.
+Claims, paths and actions are tables. Channel readings are five short bullets each.
+1. **Answer.** The step and how sure, in two sentences.
+2. **Scoreboard** with break even.
+3. **Claims table** with windows.
+4. **Path table**, if there were paths.
+5. **Channels**, largest spend first.
+6. **Test plan** with its decision rule.
+7. **Actions.** Number, step, amount, who, start, review date, what would reverse it.
+8. **Score, inputs that were missing, still open.**
+
+When a source is missing, print it. `skipped: customer answers, never asked. Channels with no clicks cannot be judged.`
+
+## Done means
+The anchor is from the backend, every channel with spend has five lines, the step matches the evidence table, and a review date and a reversal rule are written.
 
 ## Related skills
-`conversion-tracking` (clean signals first), `data-reconciliation` (line the numbers up), `utm-tracking` (clean channels), `analytics-reporting`, `ga4-bigquery` (click paths from raw data), `funnel-analysis`.
+- Inputs fail. `conversion-tracking`, `utm-tracking`, `data-reconciliation`.
+- Paths from raw data. `ga4-bigquery`.
+- The rate is the problem, not the channel. `funnel-analysis`.
+- Tell the board. `analytics-reporting`, with the scoreboard and the step.
 
 ## Limits
 Say which numbers were supplied and which windows were confirmed in the accounts. This method does not build a media mix model, which needs years of spend data and suits large budgets. A holdout test needs enough sales in the held back region to read. With too few, say the test cannot answer.
