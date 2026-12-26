@@ -63,6 +63,8 @@ UTM tags are typed by many hands and read by one report. One capital letter make
 9. **Check in GA4.** Realtime for the click, the reports next day for the channel.
 10. **Keep the register** and review Unassigned monthly.
 
+For an audit, work through `references/checks.md`. It holds 78 checks with fault and fix, a one hour audit plan, how to use platform name fields and own redirects, and a page to hand to the team.
+
 ## The parameters
 | Parameter | Answers | Example | Needed |
 |---|---|---|---|
@@ -190,6 +192,8 @@ Out of 100. Pass line 85. A tag with personal data scores zero until it is gone.
 - **Small.** Mail templates, profile links, register with closed lists.
 - **Medium.** Ad templates for each platform, custom channel group.
 - **Needs approval.** Live ad edits, reprints, changing the names a cost import uses.
+
+The method and proof for each fix, and the plan for moving to a new convention, are in `references/checks.md`.
 
 ## Illustration, one push on four channels
 Suppose Spotify promoted its year end recap in mail, on Instagram, on posters and with a podcast host. The links are made up.
