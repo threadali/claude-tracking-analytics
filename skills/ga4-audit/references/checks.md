@@ -4,6 +4,8 @@ Every check has an id, a severity and four lines. Look, where to look. Good, the
 
 Severity decides the weight. Critical 4, high 3, medium 2, low 1.
 
+Then add the block for the site type from `references/by-site-type.md`.
+
 ## Contents
 Collection C1 to C10. Configuration F1 to F10. Events E1 to E10. Outcomes and revenue R1 to R10. Traffic sources S1 to S9. Data quality Q1 to Q8. Links and governance G1 to G8.
 
@@ -70,34 +72,34 @@ Collection C1 to C10. Configuration F1 to F10. Events E1 to E10. Outcomes and re
 
 ## Configuration
 **F1. Event data retention.** High
-- Good. The longest setting a standard property offers, 14 months. Fault. The 2 month default. Fix. Change it today. Explorations cannot recover what has expired, standard reports are not affected.
+- Look. The data retention screen in Admin. Good. The longest setting a standard property offers, 14 months. Fault. The 2 month default. Fix. Change it today. Explorations cannot recover what has expired, standard reports are not affected.
 
 **F2. Reporting time zone.** High
-- Good. The time zone the store or CRM reports in. Fault. A different one, which moves evening orders to another day. Fix. Change it at a month end and annotate, because old days are not restated.
+- Look. Property details beside the time zone printed on a store or CRM report. Then orders by hour for one week, both sides. Good. The time zone the store or CRM reports in. Fault. A different one, which moves evening orders to another day. Fix. Change it at a month end and annotate, because old days are not restated.
 
 **F3. Currency.** High for stores
-- Good. The finance currency. Fault. Another currency, or events that send a currency that differs from the price shown. Fix. Correct the property setting and the event value together.
+- Look. Property details, and the currency value on ten recent purchases. Good. The finance currency. Fault. Another currency, or events that send a currency that differs from the price shown. Fix. Correct the property setting and the event value together.
 
 **F4. Internal traffic filter.** High
 - Look. The rule that marks office and agency addresses, then the state of the data filter. Good. Rules exist and the filter is Active. Fault. Rules exist but the filter still sits in Testing, which excludes nothing. This is the most common half finished setting. Fix. Check the test dimension for a week, then activate. Filtered data is gone for good.
 
 **F5. Developer traffic.** Low
-- Good. Debug traffic is excluded or known to be tiny. Fault. A debug flag left on in the live container, so real visits are treated as debug. Fix. Remove the flag from the live tag.
+- Look. Events that carry the debug flag, by day and by country. Good. Debug traffic is excluded or known to be tiny. Fault. A debug flag left on in the live container, so real visits are treated as debug. Fix. Remove the flag from the live tag.
 
 **F6. Domain list.** Critical where there is more than one domain
-- Good. Every domain in the journey. Fault. Missing booking, payment, help or country domains. Fix. Add them, then rerun C6.
+- Look. The domain list in the tag settings beside the list of domains from the inventory. Good. Every domain in the journey. Fault. Missing booking, payment, help or country domains. Fix. Add them, then rerun C6.
 
 **F7. Unwanted referrals.** Critical where payment or login leaves the site
 - Look. Session source for sessions with a purchase or sign up. Good. No payment, bank verification or login provider. Fault. Any of them with revenue. Fix. Add each domain to the list. Past sessions keep the wrong credit.
 
 **F8. Session timeout and engaged session time.** Low
-- Good. Defaults, or a written reason. Fault. Changed with no record, which moves engagement rate for no real cause. Fix. Record or restore.
+- Look. The session timeout screen and the property change history. Good. Defaults, or a written reason. Fault. Changed with no record, which moves engagement rate for no real cause. Fix. Record or restore.
 
 **F9. Reporting identity and Google Signals.** Medium
 - Look. Whether reports show a data threshold notice. Good. A deliberate choice. Fault. Rows withheld on small segments and nobody knows why. Fix. Switch to the device based identity for reading. The change affects reporting only and can be reversed.
 
 **F10. Attribution model and lookback windows.** Medium
-- Good. Chosen and written down, with windows no shorter than the usual buying time. Fault. Changed mid year with no note. Fix. Annotate. A model change alters history in the reports that use it.
+- Look. Attribution settings and their entry in the change history. Good. Chosen and written down, with windows no shorter than the usual buying time. Fault. Changed mid year with no note. Fix. Annotate. A model change alters history in the reports that use it.
 
 ## Events and key events
 **E1. A written plan exists and matches.** Medium
@@ -107,7 +109,7 @@ Collection C1 to C10. Configuration F1 to F10. Events E1 to E10. Outcomes and re
 - Look. The event list for names that differ only by capitals, hyphens, spaces or a plural. The scan script finds these. Good. None. Fault. `Form_Submit` beside `form_submit`. Fix. Pick one, change the tag, group the old names in reports.
 
 **E3. Google's names used where they fit.** Medium
-- Good. `purchase`, `generate_lead`, `sign_up` and the store events spelt as Google spells them. Fault. `order_complete`, `signup`. Fix. Rename at the tag and mark the new name as the key event the same day.
+- Look. The event list beside Google's recommended event names for this kind of site. Good. `purchase`, `generate_lead`, `sign_up` and the store events spelt as Google spells them. Fault. `order_complete`, `signup`. Fix. Rename at the tag and mark the new name as the key event the same day.
 
 **E4. Key events mean money.** Critical
 - Look. The key event list with counts. Good. Two to five for most sites, each a result or a qualified step. Fault. `page_view`, `scroll`, `session_start` or any click marked as a key event. Fix. Unmark. Check first whether an ad account imports it.
@@ -116,16 +118,16 @@ Collection C1 to C10. Configuration F1 to F10. Events E1 to E10. Outcomes and re
 - Look. Send a form with a missing field, then a correct one. Good. Nothing, then one event. Fault. An event on the failed send. Fix. Trigger from the server's confirmation.
 
 **E6. Counting method.** High
-- Good. Once in a session for leads, every event for orders. Fault. A lead counted twice after a double send. Fix. Change the method on the key event. It applies from that day.
+- Look. The counting method on each key event, and one double send. Good. Once in a session for leads, every event for orders. Fault. A lead counted twice after a double send. Fix. Change the method on the key event. It applies from that day.
 
 **E7. Parameters arrive filled.** High
 - Look. Each planned parameter in the last 28 days. Good. `(not set)` under about 5 percent on events that should carry it. Fault. Empty, `undefined`, `null` or `[object Object]` as text. Fix. Correct the variable or its timing.
 
 **E8. Custom dimensions registered, in use and in scope.** Medium
-- Good. Every reported parameter is registered with the right scope and unused ones are archived. Fault. Parameters sent for months with no dimension, or slots nearly full. Fix. Register now. Older values do not appear.
+- Look. The custom definitions list beside the parameters seen in live requests. Good. Every reported parameter is registered with the right scope and unused ones are archived. Fault. Parameters sent for months with no dimension, or slots nearly full. Fix. Register now. Older values do not appear.
 
 **E9. High variety values.** Medium
-- Good. Dimensions hold a limited list. Fault. A session id, timestamp or full address with its query registered as a dimension, which feeds the `(other)` row. Fix. Stop registering it and read it in the raw export.
+- Look. Each registered dimension, sorted by number of different values. Good. Dimensions hold a limited list. Fault. A session id, timestamp or full address with its query registered as a dimension, which feeds the `(other)` row. Fix. Stop registering it and read it in the raw export.
 
 **E10. Events made inside GA4.** Medium
 - Look. Create event and modify event rules. Good. None, or each listed in the plan. Fault. A rule that copies an event the site already sends, or renames one without a trace. Fix. Move the logic to the container.
@@ -137,44 +139,44 @@ For a lead site read order as lead and the store as the CRM. Mark R4, R5, R7 and
 - Look. The same 28 days, same time zone, test and cancelled orders out. Good. A steady gap below the record, ideally capturing 85 to 100 percent. Fault. Above the record, or a share that moved by more than about 5 points between months. Fix. `data-reconciliation`.
 
 **R2. Every order has an id.** Critical
-- Good. The store's own order number on every purchase. Fault. Empty, `(not set)` or the same constant on all. Orders that share a constant id can collapse into one. Fix. Map the order number.
+- Look. Purchases by transaction id. Read the empty row and the top rows. Good. The store's own order number on every purchase. Fault. Empty, `(not set)` or the same constant on all. Orders that share a constant id can collapse into one. Fix. Map the order number.
 
 **R3. No id is counted twice.** Critical
 - Look. Transaction id against event count. Good. One each. Fault. Any id above one. Fix. Block the repeat at source. Check the confirmation page on reload and from the email link.
 
 **R4. Value definition.** High
-- Good. Written once. Tax, shipping and discount treatment match across GA4 and ad platforms. Fault. An average gap near the tax rate, which is the usual giveaway. Fix. Agree one definition, change on one date.
+- Look. Ten orders by id, value in GA4 beside goods, tax, shipping and discount in the store. Good. Written once. Tax, shipping and discount treatment match across GA4 and ad platforms. Fault. An average gap near the tax rate, which is the usual giveaway. Fix. Agree one definition, change on one date.
 
 **R5. Currency on every value.** Critical for stores that sell in several currencies
-- Good. A three letter code in capitals on each purchase. Fault. Missing, so value is dropped or read in the wrong currency. Fix. Send it with the value.
+- Look. Purchases by currency, then the value parameter in one live request. Good. A three letter code in capitals on each purchase. Fault. Missing, so value is dropped or read in the wrong currency. Fix. Send it with the value.
 
 **R6. Value type.** High
-- Good. A number. Fault. Text with a symbol, or `0` where the value is unknown. Fix. Read it from order data, never from the page.
+- Look. Purchases sorted by value, lowest and highest twenty. Good. A number. Fault. Text with a symbol, or `0` where the value is unknown. Fix. Read it from order data, never from the page.
 
 **R7. Items present and ids stable.** Medium
-- Good. The same `item_id` from product view to purchase and in the product feed. Fault. An empty list, or variant ids in one event and parent ids in the next. Fix. Choose one id.
+- Look. One product followed from view to cart to purchase, then found in the feed. Good. The same `item_id` from product view to purchase and in the product feed. Fault. An empty list, or variant ids in one event and parent ids in the next. Fix. Choose one id.
 
 **R8. Refunds.** Medium
-- Good. Sent, or the report says revenue is before refunds. Fault. Neither. Fix. Add the sentence now, the event later.
+- Look. The refund event, then the sentence under the revenue figure in the last report. Good. Sent, or the report says revenue is before refunds. Fault. Neither. Fix. Add the sentence now, the event later.
 
 **R9. Test orders and junk leads.** Medium
-- Good. Known and excluded. Fault. Test ids or spam leads inside reported totals. Fix. Use a staging property. Filter spam before the event fires.
+- Look. Orders and leads on dates when the site was tested, and the staff list beside CRM leads. Good. Known and excluded. Fault. Test ids or spam leads inside reported totals. Fix. Use a staging property. Filter spam before the event fires.
 
 **R10. Every payment and lead route is covered.** High
 - Look. Missing orders by payment method, device and form. Good. An even miss rate. Fault. One route near zero, usually a redirect payment, an embedded form or a chat tool. Fix. Track that route from its own confirmation or from the server.
 
 ## Traffic sources
 **S1. Unassigned share.** High
-- Good. Under about 2 percent of sessions. Fault. Above about 5, or rising. Fix. List the source and medium pairs behind it and correct the tags with `utm-tracking`.
+- Look. Sessions by default channel group, then source and medium inside Unassigned. Good. Under about 2 percent of sessions. Fault. Above about 5, or rising. Fix. List the source and medium pairs behind it and correct the tags with `utm-tracking`.
 
 **S2. Direct is plausible.** High
 - Look. Landing pages inside Direct. Good. Mostly the home page and memorable addresses. Fault. Deep pages with long addresses in Direct, or a jump on one date. Fix. Untagged email, redirects that drop tags, pages without the tag.
 
 **S3. One spelling for each source and medium.** High
-- Good. No pairs that differ by capitals or spaces. Fault. `Email` beside `email`. Fix. A written convention.
+- Look. Every source and medium pair, exported, sorted by letter. The scan script finds twins. Good. No pairs that differ by capitals or spaces. Fault. `Email` beside `email`. Fix. A written convention.
 
 **S4. No self referral.** Critical
-- Good. Your own domains never appear as a source. Fault. They do. Fix. C2, C6 and F6 in that order.
+- Look. Session source, filtered to each of your own domains. Good. Your own domains never appear as a source. Fault. They do. Fix. C2, C6 and F6 in that order.
 
 **S5. No tags on internal links.** High
 - Look. Site search for `utm_` in the page source of the home page, menus and banners. Good. None. Fault. Any. Each click overwrites the visit's source. Fix. Replace with a promotion event.
@@ -183,13 +185,13 @@ For a lead site read order as lead and the store as the CRM. Mark R4, R5, R7 and
 - Look. Ad clicks against paid sessions for the same dates, and paid campaigns by name. Good. Campaign names filled and sessions below clicks by a steady share. Fault. Paid visits sitting in organic or referral. Fix. Auto tagging on, account linked, redirects keep the click id.
 
 **S7. Paid social and email carry tags.** High
-- Good. Every live ad and send has source, medium and campaign. Fault. Paid social inside Organic Social or Referral. Fix. Tag templates in each platform.
+- Look. One live ad and one recent send from each platform. Read the address that opens. Good. Every live ad and send has source, medium and campaign. Fault. Paid social inside Organic Social or Referral. Fix. Tag templates in each platform.
 
 **S8. Channel group fits the business.** Low
-- Good. Partners, AI assistants and other real channels have a home. Fault. A known channel hides in Referral. Fix. A custom group, the default stays.
+- Look. Referral sources sorted by sessions, top thirty. Good. Partners, AI assistants and other real channels have a home. Fault. A known channel hides in Referral. Fix. A custom group, the default stays.
 
 **S9. Search Console agrees in direction.** Medium
-- Good. Clicks and organic sessions move together month by month. Fault. One moves and the other does not. Fix. Date the split and check consent and tag changes.
+- Look. Search Console clicks and organic sessions by month, on one chart for shape only. Good. Clicks and organic sessions move together month by month. Fault. One moves and the other does not. Fix. Date the split and check consent and tag changes.
 
 ## Data quality
 **Q1. No personal data.** Critical
@@ -199,36 +201,36 @@ For a lead site read order as lead and the store as the CRM. Mark R4, R5, R7 and
 - Look. City, screen size, browser version and landing page for sessions with no engagement. Good. No single city or size stands out. Fault. A cluster with near zero engagement. Fix. Exclude it in reports, block it at the site's firewall if heavy.
 
 **Q3. Hostname list.** High
-- Good. Only domains the business owns. Fault. Staging, preview, translate or copied sites. Fix. Fire only on approved hosts.
+- Look. Events by hostname, every row. Good. Only domains the business owns. Fault. Staging, preview, translate or copied sites. Fix. Fire only on approved hosts.
 
 **Q4. The `(other)` row.** Medium
-- Good. Absent in the reports people use. Fault. Present. Fix. Strip needless query parameters, fewer high variety dimensions, use the raw export for detail.
+- Look. The bottom of the pages report and of any report with a custom dimension. Good. Absent in the reports people use. Fault. Present. Fix. Strip needless query parameters, fewer high variety dimensions, use the raw export for detail.
 
 **Q5. The `(not set)` landing page.** Medium
-- Good. A small share. Fault. More than about 5 percent. Fix. Events are arriving in sessions with no page view. Check tag order and server events without a session id.
+- Look. Sessions by landing page, the `(not set)` row, split by device and source. Good. A small share. Fault. More than about 5 percent. Fix. Events are arriving in sessions with no page view. Check tag order and server events without a session id.
 
 **Q6. Engagement rate is believable.** Critical
-- Good. Usually between 40 and 80 percent, differing by channel. Fault. Above about 95 percent everywhere, a sign of double page views or a key event on every visit. Below about 15 percent, a sign of bots or a missing engagement signal. Fix. C1, then E4.
+- Look. Engagement rate by channel, by device and by day. Good. Usually between 40 and 80 percent, differing by channel. Fault. Above about 95 percent everywhere, a sign of double page views or a key event on every visit. Below about 15 percent, a sign of bots or a missing engagement signal. Fix. C1, then E4.
 
 **Q7. Page addresses are clean.** Low
-- Good. One row for one page. Fault. The same page split by slash, capitals or query parameters. Fix. Normalise at the tag or with redirects.
+- Look. The top fifty pages, sorted by letter. Good. One row for one page. Fault. The same page split by slash, capitals or query parameters. Fix. Normalise at the tag or with redirects.
 
 **Q8. Sampling and thresholds are noticed.** Medium
-- Good. Any report used in decisions shows full data, or the caveat is written on it. Fault. Sampled explorations quoted as exact. Fix. Shorter ranges, standard reports or the raw export.
+- Look. The data quality icon on each report that people quote. Good. Any report used in decisions shows full data, or the caveat is written on it. Fault. Sampled explorations quoted as exact. Fix. Shorter ranges, standard reports or the raw export.
 
 ## Links and governance
-**G1. Ownership.** High. Good. The business holds an administrator login on a company address, ideally two people. Fault. Only an agency or a former employee does. Fix. Add the owner first, then remove others with the owner's yes.
+**G1. Ownership.** High. Look. The access list at account level, not only at property level. Good. The business holds an administrator login on a company address, ideally two people. Fault. Only an agency or a former employee does. Fix. Add the owner first, then remove others with the owner's yes.
 
-**G2. Access list.** High. Good. Each person known, lowest role that works. Fault. Leavers or shared logins. Fix. A list for the owner to approve. The audit removes nobody.
+**G2. Access list.** High. Look. Users and groups at account and property level, beside the staff list. Good. Each person known, lowest role that works. Fault. Leavers or shared logins. Fix. A list for the owner to approve. The audit removes nobody.
 
-**G3. Ads link.** Medium. Good. The right account linked, once. Fault. Missing, or an old agency account. Fix. Link or unlink with approval.
+**G3. Ads link.** Medium. Look. The ads link in Admin beside the account number that spends the money. Good. The right account linked, once. Fault. Missing, or an old agency account. Fix. Link or unlink with approval.
 
-**G4. Search Console link.** Low. Good. Linked and its reports published in the menu. Fault. Linked but hidden. Fix. Publish the collection.
+**G4. Search Console link.** Low. Look. The link in Admin, then the report menu as a normal user sees it. Good. Linked and its reports published in the menu. Fault. Linked but hidden. Fix. Publish the collection.
 
-**G5. Raw export.** Medium. Good. BigQuery linked, with recent tables. Fault. Not linked, or tables stopped when billing or a quota failed. Fix. Link today. It never fills in the past.
+**G5. Raw export.** Medium. Look. The link in Admin, then the date of the newest table in the dataset. Good. BigQuery linked, with recent tables. Fault. Not linked, or tables stopped when billing or a quota failed. Fix. Link today. It never fills in the past.
 
-**G6. Change log.** Medium. Good. Annotations or a sheet with dates. Fault. None. Fix. Start with every date found in this audit.
+**G6. Change log.** Medium. Look. Annotations, the change history and any shared sheet. Good. Annotations or a sheet with dates. Fault. None. Fix. Start with every date found in this audit.
 
-**G7. Container access and version notes.** Medium. Good. Named versions, few people able to publish. Fault. Many publishers and blank notes. Fix. `gtm-setup`.
+**G7. Container access and version notes.** Medium. Look. Container users and the last ten versions. Good. Named versions, few people able to publish. Fault. Many publishers and blank notes. Fix. `gtm-setup`.
 
-**G8. Ad platforms and the audit agree on the outcome.** High. Good. The key event an ad account bids on is one this audit passed. Fault. Bidding on an event that failed E4, E5 or R3. Fix. `conversion-tracking`, before the next budget change.
+**G8. Ad platforms and the audit agree on the outcome.** High. Look. The primary actions in each ad account beside the results of E4, E5 and R3. Good. The key event an ad account bids on is one this audit passed. Fault. Bidding on an event that failed E4, E5 or R3. Fix. `conversion-tracking`, before the next budget change.

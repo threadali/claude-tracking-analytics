@@ -11,7 +11,7 @@ Most GA4 properties were set up once and never checked. An audit answers one que
 
 **Source.** By Ali Sheikh ([rankarrow.com](https://rankarrow.com)).
 
-The job has six parts. Set the scope, take an inventory, test the site, run 65 checks, score, write it up with a fix plan.
+The job has six parts. Set the scope, take an inventory, test the site, run 65 checks plus the block for this site type, score, write it up with a fix plan.
 
 ## Ground rules (never break)
 - **Read only.** An audit changes nothing in GA4, the container or the site. It proposes, a person applies.
@@ -54,6 +54,8 @@ Restate in four lines, then go.
 | Publisher | C1, C5, Q2 bots, Q6 engagement, article template coverage | R4 to R8 |
 | Bookings on another domain | C6, F6, F7, R10 | R7 |
 | Several countries or brands | C2 each language, F3 and R5 currency, Q3 hostnames | None |
+
+Each type has its own block of extra checks in `references/by-site-type.md`, 51 lines in all. Run the one or two that fit.
 
 **The period.** The last 28 full days, ending three days ago so late data has landed. Then the same weekdays a year earlier, and 13 months by day for C8.
 
@@ -120,6 +122,8 @@ Suspects  11. Open each one in the property before it becomes a finding.
 ```
 
 A suspect is not a finding. Open the row, read it, look at its landing pages, then decide. `paypal.com / referral` with sessions and no revenue may be people returning after a failed payment, which is a different fix.
+
+**Then the block for the site type.** Each extra line names the scored check it belongs to. Record it there and let the worse result stand, so the score always rests on the same 65 ids. The same file lists twelve readings that settle most report side checks, and a table of patterns that name the cause.
 
 ## 4. Places a quick pass misses
 - **The data filter in Testing.** It looks set up and removes nothing.
@@ -214,6 +218,8 @@ Order by group, then by what unblocks the most. Collection before configuration 
 - **Large.** A new tracking plan, rebuilt container, missing templates and payment routes.
 - **Needs approval.** Activating a filter, removing users, deletion requests, changing a key event used in bidding, changing the time zone.
 
+The method for the ten most common fixes, with the sign that each worked, is at the end of `references/by-site-type.md`.
+
 Never apply two collection fixes on the same day. The effect of each must be readable in the daily chart.
 
 ## 9. The write-up
@@ -243,6 +249,7 @@ Findings are short nested bullets. The trust verdict, the score sheet and the ac
 
 ## 10. Done means
 - Every one of the 65 ids has a result, and every `unchecked` a reason.
+- The block for the site type was run, and its findings sit under their scored ids.
 - Every fail has an address or report name, dates and the exact value seen.
 - No personal data in the write-up.
 - The five trust lines are filled.
