@@ -1,0 +1,6 @@
+platform,action,outcome,source,role,count,fires_on,value,conversions
+Google Ads,Purchase tag,order,platform_tag,primary,every,success,yes,305
+Google Ads,GA4 purchase,order,ga4_import,primary,every,success,yes,241
+Google Ads,Call button,lead,platform_tag,primary,every,click,no,96
+Meta,Purchase,order,platform_tag,primary,every,thank_you_page,yes,214
+Microsoft Ads,Page visit,page,platform_tag,observe,every,page_view,no,5120
