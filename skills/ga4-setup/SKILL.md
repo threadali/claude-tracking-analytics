@@ -71,13 +71,13 @@ Tags added by apps or by the container do not show in source. Confirm in the net
 1. **Property.** One property for one business. A site and its app share a property when the same people use both. Set the time zone and currency now, because changing them later does not restate old data.
 2. **Web data stream.** Create it and open enhanced measurement. Keep page views, scrolls, outbound clicks, site search and file downloads. Turn form interactions off if the site's forms are not standard, because that event misfires often, and track forms from the plan instead.
 3. **Install once.** One Google tag on every page, through Google Tag Manager where possible. Never a plugin and a container and pasted code together.
-4. **Data retention.** Set event data retention to 14 months. The default is 2 months and it limits every exploration.
+4. **Data retention.** Set event data retention to 14 months. It is often found at 2 months, which limits every exploration. Very large properties can be held at 2 months by Google.
 5. **Internal traffic.** Define the office and agency addresses, then set the data filter to Testing, check it, and set it to Active. An active filter removes data for good.
-6. **Domains.** List every domain the visitor crosses under the tag's domain settings. Add payment and login providers to the unwanted referrals list so a sale is not credited to the payment page.
-7. **Events and key events.** Build the events from the plan. Mark the key events. For leads, count once in a session so a double submit is one lead. For orders, count every event.
+6. **Domains.** List every domain the visitor crosses under the tag's domain settings. Add payment and login providers to the unwanted referrals list so a sale is not credited to the payment page. The list holds up to 50 conditions for each stream.
+7. **Events and key events.** Build the events from the plan. Mark the key events. For leads, count once in a session so a double submit is one lead. Google recommends once per event and labels once per session as legacy, so this is a choice for leads only. For orders, count every event.
 8. **Custom dimensions.** Register each custom parameter from the plan. Until it is registered it cannot be used in reports.
-9. **Signals and identity.** Decide on Google Signals. It adds demographics and it also causes rows to be withheld on small numbers. When reports hide rows, switch the reporting identity to device based.
-10. **Attribution settings.** Leave the reporting model on data driven unless there is a reason. Note the lookback windows, 30 days for first visits and 90 days for other key events by default, and set them to match the real buying cycle.
+9. **Signals and identity.** Decide on Google Signals. It adds demographics and interests, and reports with demographics can withhold rows on small numbers. Signals no longer takes part in the reporting identity. Choose the identity apart from it. Device based is the plainest, blended adds user id and modelled users.
+10. **Attribution settings.** Leave the reporting model on data driven unless there is a reason. Note the lookback windows, 30 days for first visits and 90 days for other key events by default, and set them to match the real buying cycle. A new window applies from the day it is set. A new model also changes the past.
 11. **Links.** Google Ads, Search Console and Merchant Center where used. Link BigQuery on day one, because the export starts on the day of the link and never backfills.
 12. **Consent.** Wire the banner before launch with `consent-mode`.
 13. **Access.** The business owns the account from a company login. At least two administrators. Agencies get a role, not ownership.
@@ -112,7 +112,7 @@ If the launch is tomorrow, do these six first and the rest next week. Property t
 
 | Situation | Choose |
 |---|---|
-| Small site, reports read by segment | Off, or on with the device based identity for reports |
+| Small site, reports read by segment | Off, or on with demographics kept out of the reports you read by segment |
 | Remarketing from GA4 audiences is planned and consent covers it | On |
 | Privacy owner has not answered | Off until they do |
 
@@ -161,7 +161,7 @@ Out of 100. Pass line 85, because a new property has no excuse.
 A line that was not tested scores nothing and is listed as open.
 
 ## Illustration, one brand and many addresses
-Think of a business shaped like Shopify, with a public site, a help centre, a community and a signed in product on different addresses. Nothing here describes its real setup.
+Think of a made up software company with a public site, a help centre, a community and a signed in product on different addresses.
 - One property, because the same person reads help, compares plans and signs up.
 - All addresses on the domain list, or each help visit starts a new session with your own site as its source.
 - The signed in product stays out of the marketing property. Daily users would drown the visitors who are deciding.
@@ -203,4 +203,4 @@ Every row of the sheet has a value and a date, every line of the stage checks is
 - After. `utm-tracking` for links, `ga4-bigquery` once tables arrive, `ga4-audit` after a month with this sheet as the baseline.
 
 ## Limits
-Menu names and limits are those of standard GA4 properties as read in December 2026, and Google moves menus often, so describe the setting as well as the path. Say which checks were run and which were not. This skill does not change a live property. It returns the sheet for a person to apply.
+Menu names and limits are those of standard GA4 properties as read in Google's help pages on 26 December 2026, and Google moves menus often, so describe the setting as well as the path. Say which checks were run and which were not. This skill does not change a live property. It returns the sheet for a person to apply.

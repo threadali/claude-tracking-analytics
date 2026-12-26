@@ -72,7 +72,7 @@ Collection C1 to C10. Configuration F1 to F10. Events E1 to E10. Outcomes and re
 
 ## Configuration
 **F1. Event data retention.** High
-- Look. The data retention screen in Admin. Good. The longest setting a standard property offers, 14 months. Fault. The 2 month default. Fix. Change it today. Explorations cannot recover what has expired, standard reports are not affected.
+- Look. The data retention screen in Admin. Good. The longest setting a standard property offers, 14 months. Fault. Left at 2 months. Fix. Change it today. Explorations cannot recover what has expired, standard reports are not affected.
 
 **F2. Reporting time zone.** High
 - Look. Property details beside the time zone printed on a store or CRM report. Then orders by hour for one week, both sides. Good. The time zone the store or CRM reports in. Fault. A different one, which moves evening orders to another day. Fix. Change it at a month end and annotate, because old days are not restated.
@@ -84,7 +84,7 @@ Collection C1 to C10. Configuration F1 to F10. Events E1 to E10. Outcomes and re
 - Look. The rule that marks office and agency addresses, then the state of the data filter. Good. Rules exist and the filter is Active. Fault. Rules exist but the filter still sits in Testing, which excludes nothing. This is the most common half finished setting. Fix. Check the test dimension for a week, then activate. Filtered data is gone for good.
 
 **F5. Developer traffic.** Low
-- Look. Events that carry the debug flag, by day and by country. Good. Debug traffic is excluded or known to be tiny. Fault. A debug flag left on in the live container, so real visits are treated as debug. Fix. Remove the flag from the live tag.
+- Look. Events that carry the debug flag, by day and by country. Good. Debug traffic is excluded or known to be tiny. Fault. A debug flag left on in the live container, so real visits are treated as debug. Fix. Remove the flag from the live tag. Setting it to `false` does not turn it off.
 
 **F6. Domain list.** Critical where there is more than one domain
 - Look. The domain list in the tag settings beside the list of domains from the inventory. Good. Every domain in the journey. Fault. Missing booking, payment, help or country domains. Fix. Add them, then rerun C6.
@@ -96,7 +96,7 @@ Collection C1 to C10. Configuration F1 to F10. Events E1 to E10. Outcomes and re
 - Look. The session timeout screen and the property change history. Good. Defaults, or a written reason. Fault. Changed with no record, which moves engagement rate for no real cause. Fix. Record or restore.
 
 **F9. Reporting identity and Google Signals.** Medium
-- Look. Whether reports show a data threshold notice. Good. A deliberate choice. Fault. Rows withheld on small segments and nobody knows why. Fix. Switch to the device based identity for reading. The change affects reporting only and can be reversed.
+- Look. Whether reports show a data threshold notice. Good. A deliberate choice. Fault. Rows withheld on small segments and nobody knows why. Fix. Widen the dates, take demographics and search terms out of the report, or switch to the device based identity for reading. The identity change affects reporting only and can be reversed. Signals itself is not part of the identity, it feeds demographics and ad audiences.
 
 **F10. Attribution model and lookback windows.** Medium
 - Look. Attribution settings and their entry in the change history. Good. Chosen and written down, with windows no shorter than the usual buying time. Fault. Changed mid year with no note. Fix. Annotate. A model change alters history in the reports that use it.

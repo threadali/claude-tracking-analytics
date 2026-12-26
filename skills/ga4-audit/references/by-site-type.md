@@ -104,7 +104,7 @@ When an exploration shows fewer months than the standard report, retention is th
 ## Fix methods, smallest first
 Each line names what to change and how to know it worked.
 
-1. **Unwanted referral.** Add the provider's domain in the tag settings. Works when no new session starts from it.
+1. **Unwanted referral.** Add the provider's domain in the tag settings. Works when a test in a new browser profile keeps its first source. The old row fades over the lookback window.
 2. **Retention.** Choose the longest value offered. Works when the setting reads back.
 3. **Weak key event.** Unmark after asking whether an ad account uses it. Works when the key event count falls to the real result.
 4. **Second install.** Turn off one source, never both. Works when one load gives one view.

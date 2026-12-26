@@ -144,7 +144,7 @@ Extra work on top of the method, in the order to do it.
 
 ## Fix methods, smallest first
 1. **Setting not saved.** Set it, leave, return, read it back.
-2. **Provider as a source.** Add the domain. Past sessions stay as they are, so note the date.
+2. **Provider as a source.** Add the domain. Past sessions stay as they are, so note the date. People who came through the provider before can still be credited to it until the lookback window has passed. Test with a new browser profile.
 3. **Dimension missing.** Register it and write down from which date it can be used.
 4. **Lead counted twice.** Counting method first, then the double click at the form.
 5. **Staff in the numbers.** Rule, a week of testing, Active. Say in reports from which date staff are out.

@@ -28,7 +28,7 @@ Account and property. Stream. Tag settings. Collection and retention. Data filte
 | Video | On for YouTube embeds | Nothing to check if there are none |
 | File downloads | On | One test file |
 
-- **Redaction.** Turn on email redaction and list any query parameters that can hold names, tokens or ids. It is a net, not a fix. Remove the data at its source.
+- **Redaction.** Email redaction is on by default for new web streams, so confirm it on old ones, and list any query parameters that can hold names, tokens or ids. It is a net, not a fix. Remove the data at its source.
 
 ## Tag settings
 - **Domains.** Every domain in the journey, spelt without a path. Include payment only if you control that page.
@@ -38,8 +38,8 @@ Account and property. Stream. Tag settings. Collection and retention. Data filte
 - **Consent.** Check the signals panel once the banner is live.
 
 ## Collection and retention
-- **Event data retention.** 14 months. Late, already expired data does not return.
-- **Reset on new activity.** On, so active people keep their history.
+- **Event data retention.** 14 months. Late, already expired data does not return. A change takes about a day to start and covers data that has not expired yet.
+- **Reset on new activity.** On, so the ids of active people do not expire while they keep coming back.
 - **Google Signals.** A decision for whoever owns privacy. Write the reason either way.
 - **Data from ad personalisation.** Switch off regions or purposes the business has not agreed to.
 
@@ -51,7 +51,7 @@ Account and property. Stream. Tag settings. Collection and retention. Data filte
 5. Visit from the office and confirm you do not appear.
 
 ## Events
-- **Key events.** Mark each from the plan. Set once in a session for leads, every event for orders.
+- **Key events.** Mark each from the plan. Set once per session for leads, once per event for orders. Google labels once per session as legacy. A change counts from that day on.
 - **A new event can be marked before it first arrives** by typing its exact name.
 - **Default value.** Leave empty for orders. A fixed value for a lead belongs in the event.
 - **Create and modify rules.** None at launch.

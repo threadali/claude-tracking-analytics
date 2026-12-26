@@ -234,7 +234,7 @@ Findings are short nested bullets. The trust verdict, the score sheet and the ac
      - Proof. Session source and medium, 1 to 28 November, row `paypal.com / referral`, 402 sessions.
      - Effect. Those orders are taken from the channel that earned them.
      - Fix. Add the domain to unwanted referrals. Five minutes, GA4 editor.
-     - Proof it worked. No new sessions from that source after two days.
+     - Proof it worked. A test purchase in a new browser profile keeps its first source, and the row shrinks week by week. Returning buyers can still be credited to the provider until the lookback window has passed.
 6. **What passed.** One line for each area, so the owner knows it was looked at.
 7. **Action list.**
 
@@ -280,7 +280,7 @@ Three of eleven findings from an audit of a made up furniture store.
 Verdict given. Traffic totals no, about double. Channel split no for revenue. Orders with care, 9 percent under the store. Revenue with care.
 
 ## Illustration, reading the checks for a large retailer
-IKEA sells online and through stores in many countries. No data from it was used here. The point is which checks carry the weight for a business of that shape.
+A made up furniture chain sells online and through stores in twelve countries. The point is which checks carry the weight for a business of that shape.
 - **C2 and C3** come first. Each country site is a chance to miss a template or reuse an ID.
 - **R1** needs its scope written down. Store sales never pass through a website tag, so the record must be online orders only.
 - **R5** is critical because several currencies are in play.
@@ -289,7 +289,7 @@ IKEA sells online and through stores in many countries. No data from it was used
 
 ## Practical notes
 - Retention limits explorations, not standard reports. Read old trends in the standard reports.
-- When a report shows a threshold notice, switch to the device based identity for the reading and switch back.
+- When a report shows a threshold notice, widen the dates and drop demographic columns first. If user id is collected, try the device based identity for the reading and switch back.
 - Preview mode proves what the container did. Only the request proves what left the browser.
 - Two events a few milliseconds apart mean two triggers. Two events seconds apart mean a reload or a redirect.
 - An engagement rate that jumps to near 100 percent on one date dates the second install to the day.
