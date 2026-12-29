@@ -146,19 +146,19 @@ If the launch is tomorrow, do these six first and the rest next week. Property t
 - A BigQuery project whose free trial or card lapses, stopping the export quietly.
 - The old property still receiving hits, so two teams quote two numbers.
 
-## Score the setup
-Out of 100. Pass line 85, because a new property has no excuse.
+## Judge the setup
+The setup is ready when the first five lines hold. If the launch cannot wait, consent and the settings that cannot be fixed later come first and the rest is listed as open. Other links and access can follow with a date.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Install | One tag, every template, one view for each load |
-| 20 | Settings that cannot be fixed later | All six in the table set before launch |
-| 20 | Key events | From the plan, on success, right counting, seen arriving |
-| 15 | Domains and referrals | Journey keeps one session, no provider as a source |
-| 10 | Consent and privacy | Signals tested, redaction on, no personal data |
-| 10 | Links and access | BigQuery on, right ad account, business owns it |
+| Part | Holds when |
+|---|---|
+| Install | One tag, every template, one view for each load |
+| Settings that cannot be fixed later | All six in the table set before launch |
+| Key events | From the plan, on success, right counting, seen arriving |
+| Domains and referrals | Journey keeps one session, no provider as a source |
+| Consent and privacy | Signals tested, redaction on, no personal data |
+| Links and access | BigQuery on, right ad account, business owns it |
 
-A line that was not tested scores nothing and is listed as open.
+A line that was not tested does not hold and is listed as open.
 
 ## Illustration, one brand and many addresses
 Think of a made up software company with a public site, a help centre, a community and a signed in product on different addresses.
@@ -190,12 +190,12 @@ The settings sheet and the action list are tables. The rest is short bullets.
 6. **Arrival checks**, each with what was seen, or not checked.
 7. **Lost for good.** What was set late, in plain words.
 8. **Actions.** Number, action, who, effort, effect of waiting.
-9. **Score and still open.**
+9. **What does not hold and still open.**
 
 When a source is missing, print it. `skipped: admin access, not given. Sheet lists target values only.`
 
 ## Done means
-Every row of the sheet has a value and a date, every line of the stage checks is ticked or marked not checked, all eight arrival checks are seen or marked, the score is 85 or more, the launch date is annotated, and someone at the business can log in as administrator.
+Every row of the sheet has a value and a date, every line of the stage checks is ticked or marked not checked, all eight arrival checks are seen or marked, the first five lines of the judgement hold, the launch date is annotated, and someone at the business can log in as administrator.
 
 ## Related skills
 - Before. `measurement-plan`, for events and dimensions.

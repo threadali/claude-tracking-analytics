@@ -44,7 +44,7 @@ When line 2 is missing, ask "What decisions will this data inform?" as the first
 Starter plans for seven business types, each with its trap, are in `references/plans-by-business.md`. Start there, then cut.
 
 ## 1. Write the decisions
-Three to five, each in this form. "Every month we decide whether to X or Y, and we would choose X if the number is above Z."
+As many as are really being made, usually three to five. One is enough for a small job. Each in this form. "Every month we decide whether to X or Y, and we would choose X if the number is above Z."
 - Test each one. If no answer would change what is done, drop it.
 - Name who decides. A decision with no name is a curiosity.
 - Reject "understand our users" and "see performance". Ask what they would do next.
@@ -169,21 +169,21 @@ The checker cannot see meaning. Read every row yourself for the following.
 - The second language, the second brand, the app.
 - The start date of each event, without which a chart shows a rise that is only a launch.
 
-## Score the plan
-Out of 100. Pass line 80, with no error from the checker.
+## Judge the plan
+Hand it over when the checker shows no error and every line holds for the launch rows. A gap that touches only later rows is listed as open.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Decisions | Three to five, each with a person and a choice |
-| 20 | KPIs | One each, all seven definition parts, baseline read or owned |
-| 20 | Triggers | Every one testable from its wording, on success |
-| 15 | Names and parameters | Checker clean, closed lists, no overlap |
-| 10 | Key events | Four tests passed, two to five |
-| 10 | Ownership | Builder, checker, phase and version on every row |
+| Part | Holds when |
+|---|---|
+| Decisions | Each has a person and a choice |
+| KPIs | One each, all seven definition parts, baseline read or owned |
+| Triggers | Every one testable from its wording, on success |
+| Names and parameters | Checker clean, closed lists, no overlap |
+| Key events | Each passed the four tests |
+| Ownership | Builder, checker, phase and version on every row |
 
-Work through `references/checks.md` before scoring. It holds 77 checks with fault and fix, vague triggers rewritten, how to sort an old event list, a redesign map and a one hour workshop.
+Work through `references/checks.md` before judging it. It holds 77 checks with fault and fix, vague triggers rewritten, how to sort an old event list, a redesign map and a one hour workshop.
 
-Half marks when most of the line is true. A plan with a personal data field scores nothing until it is removed.
+A plan with a personal data field fails until it is removed.
 
 ## Illustration, a coffee chain's app
 A made up coffee chain has shops, an app and a rewards programme. The choices are examples.
@@ -215,12 +215,12 @@ The KPI table, tracking plan and action list are tables. Everything else is shor
 6. **Checker output** and what was fixed.
 7. **Test line for each launch event.** Do this, expect that event with these values, and nothing when it fails.
 8. **Actions.** Number, action, who, effort, what it unlocks.
-9. **Score, still open and version note.**
+9. **What does not hold, still open and version note.**
 
 When a source is missing, print it. `skipped: CRM report, not supplied. Baseline for accepted leads left empty.`
 
 ## Done means
-The score is 80 or more, the owner has read the decisions and definitions and said yes, the developer has read the triggers and has no question, and the plan has a version and a date.
+Every line of the judgement holds for the launch rows, the owner has read the decisions and definitions and said yes, the developer has read the triggers and has no question, and the plan has a version and a date.
 
 ## Related skills
 Next, with the plan as a CSV.

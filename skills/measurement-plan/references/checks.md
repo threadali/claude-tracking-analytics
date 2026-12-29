@@ -11,7 +11,7 @@ Decisions D1 to D7. KPIs K1 to K10. Definitions F1 to F7. Triggers T1 to T10. Na
 - [ ] **D3. Each has a rhythm.** Weekly, monthly, once. Fault, none, so nobody knows how fresh the number must be. Fix, ask when it was last made.
 - [ ] **D4. The answer could go either way.** Fault, the choice is already made and the number is wanted as cover. Fix, drop it and say why.
 - [ ] **D5. The level that changes the choice is written, or marked to be agreed.** Fault, no level, so every result supports what people wanted. Fix, ask "what number would make you stop".
-- [ ] **D6. There are three to five.** Fault, eleven. Fix, order by money at stake, keep the top.
+- [ ] **D6. They are few enough to act on.** Usually three to five. Fault, eleven. Fix, order by money at stake, keep the top.
 - [ ] **D7. The past was read.** What was decided last quarter, and on what. Fault, not asked. Fix, it shows which numbers are used in truth.
 
 ## KPIs

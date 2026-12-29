@@ -140,7 +140,7 @@ Extra work on top of the method, in the order to do it.
 | 7 | Leads or orders against the backend | The share is under about 85 percent, or above 100 |
 | 8 | The internal filter's test mark | Anyone but staff carries it |
 | 14 | Unassigned, `(not set)` and twin names | Any above about 5 percent |
-| 30 | A short audit, then the review date for access | The score is under the audit's pass line |
+| 30 | A short audit, then the review date for access | The audit says no, or not known, for a number you use |
 
 ## Fix methods, smallest first
 1. **Setting not saved.** Set it, leave, return, read it back.

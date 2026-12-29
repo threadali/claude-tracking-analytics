@@ -178,19 +178,17 @@ The checker reads one payload. Read these yourself.
 - The side cart that counts as a cart view on every add.
 - A page cache that serves one buyer's push to the next.
 
-## Score
-Out of 100. Pass line 85 before revenue from GA4 is reported.
+## Judge the tracking
+Report no revenue from GA4 until the purchase, money and agreement lines hold. One repeated order id means the purchase line does not. Name a gap in the others beside the number.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 30 | Purchase | Right source, once, unique id, all ten test orders as expected |
-| 20 | Money | Written definition, right type and currency, within 1 percent on matched orders |
-| 15 | Items and ids | Same id from feed to purchase, category and brand filled |
-| 15 | Path | All launch events, all routes into the cart |
-| 10 | Redirects and refunds | Source kept, refund decision written |
-| 10 | Agreement | Seven days matched by id, share known and explained |
-
-Any repeated order id caps the score at 60.
+| Part | Holds when |
+|---|---|
+| Purchase | Right source, once, unique id, all ten test orders as expected |
+| Money | Written definition, right type and currency, within 1 percent on matched orders |
+| Items and ids | Same id from feed to purchase, category and brand filled |
+| Path | All launch events, all routes into the cart |
+| Redirects and refunds | Source kept, refund decision written |
+| Agreement | Seven days matched by id, share known and explained |
 
 ## Fix order
 - **Quick.** Provider on unwanted referrals, currency code, id as text, second plugin off.
@@ -231,7 +229,7 @@ Event table, test orders and actions are tables. Findings are bullets with the p
 6. **Checker output.**
 7. **Test orders.** Order, expected, seen, pass or not run.
 8. **Actions.** Number, action, who, effort, expected effect.
-9. **Score, seven day comparison, still open.**
+9. **What does not hold, seven day comparison, still open.**
 
 When a source is missing, print it. `skipped: checkout access, not given. Purchase route taken from the platform's name only.`
 
@@ -243,7 +241,7 @@ Ten test orders behave, no id repeats in seven days, matched orders agree on val
 - Match a week. `data-reconciliation`, with both lists.
 - Send to ads. `conversion-tracking`.
 - Server purchase. `server-side-tracking`.
-- Read the checkout. `funnel-analysis`, after the score passes.
+- Read the checkout. `funnel-analysis`, once the purchase and path lines hold.
 
 ## Limits
 Say which platform facts were checked on the live store and which were assumed. Platform checkout rules change, so confirm the current route in the platform's own settings. The checker validates one payload. It does not prove the event fires on every order.

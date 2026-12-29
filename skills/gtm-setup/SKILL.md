@@ -210,19 +210,19 @@ Run the full list for every event. A tick needs something seen, not assumed. Whi
 - A chat or review widget that pushes its own events under names the plan already uses.
 - A workspace edited months ago and published along with today's fix.
 
-## Score the container
-Judge it out of 100 before handing over. The pass line is 80 with no error left in the linter.
+## Judge the container
+Hand it over when the linter shows no error and the first four lines hold. A gap in order or control goes into the actions.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | One clean install | One container, one Google tag for each property, every template covered |
-| 25 | Triggers on success | Every money event on rung 1, or rung 2 with repeat protection |
-| 15 | Values | Right types, nothing scraped, nothing empty in the test |
-| 15 | Consent | Every tag has the right requirement and passed accept and reject |
-| 10 | Order | Names, folders and notes follow the convention, no orphans |
-| 10 | Control | Few publishers, named versions, no stray workspace |
+| Part | Holds when |
+|---|---|
+| One clean install | One container, one Google tag for each property, every template covered |
+| Triggers on success | Every money event on rung 1, or rung 2 with repeat protection |
+| Values | Right types, nothing scraped, nothing empty in the test |
+| Consent | Every tag has the right requirement and passed accept and reject |
+| Order | Names, folders and notes follow the convention, no orphans |
+| Control | Few publishers, named versions, no stray workspace |
 
-Half marks when most but not all of the line is true. An untested line scores nothing.
+When a line is only partly true, say which part. An untested line does not hold.
 
 ## Illustration, a contract for a streaming sign up
 Take a made up film streaming service, where the money step is a subscription.
