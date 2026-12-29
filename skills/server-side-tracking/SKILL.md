@@ -70,7 +70,7 @@ An illustrative sum. 480 orders, 350 received, gap 130. About 90 of them decline
 | Sending offline outcomes from the CRM | The need to test and maintain it |
 
 ## The method
-1. **Pass the entry check.** Browser container scores 80 or more in `gtm-setup`, consent passes its tests, one primary for each outcome.
+1. **Pass the entry check.** Browser container is ready to hand over by the judgement in `gtm-setup`, consent passes its tests, one primary for each outcome.
 2. **Record two weeks of baseline.** Platform count, GA4 count, backend, accept share, page speed.
 3. **Choose host and subdomain.** The build guide has the questions to ask.
 4. **Create the server container**, GA4 only.
@@ -148,17 +148,17 @@ How to read this run. Purchases share ids and the server adds eight the browser 
 - Refunds, still sent by nobody.
 - The preview address left open.
 
-## Score
-Out of 100. Pass line 85. Double counting or a tag firing after reject caps it at 50.
+## Judge the build
+Double counting or a tag firing after reject is a stop, whatever else holds. Keep the build only when the reason and the proof hold as well. A gap in fields or running is fixed before the next platform is added.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 20 | Reason | Sum written, smallest answer chosen |
-| 25 | Ids | Every money event merges, none without an id |
-| 20 | Consent | Reject silent on both sides, backend events carry the choice |
-| 15 | Fields | A list for each vendor, hashing right, tokens safe |
-| 10 | Running | Alerts, owner, monthly check, way back |
-| 10 | Proof | Two weeks each side, shares against the backend |
+| Part | Holds when |
+|---|---|
+| Reason | Sum written, smallest answer chosen |
+| Ids | Every money event merges, none without an id |
+| Consent | Reject silent on both sides, backend events carry the choice |
+| Fields | A list for each vendor, hashing right, tokens safe |
+| Running | Alerts, owner, monthly check, way back |
+| Proof | Two weeks each side, shares against the backend |
 
 ## Fix order
 - **Quick.** Test codes out, trigger narrowed, billing alert, logging down.
@@ -196,7 +196,7 @@ Event list, comparison and actions are tables. The rest is short bullets.
 6. **Test results** from both previews and the id match.
 7. **Before and after.**
 8. **Cost** from a dated quote, and monthly care.
-9. **Score, way back, still open.**
+9. **What does not hold, way back, still open.**
 
 When a source is missing, print it. `skipped: hosting quote, not supplied. Verdict covers the gain only.`
 

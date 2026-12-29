@@ -15,7 +15,7 @@ Reason R1 to R7. Entry E1 to E6. Host and address H1 to H8. Web side W1 to W7. S
 - [ ] **R7. It is not meant to get round a refusal.** Fault, the brief says "track those who reject". Fix, say no, and offer better consented data.
 
 ## Entry
-- [ ] **E1. The browser set up passes its own score.** Fault, events on clicks. Fix, `gtm-setup` first.
+- [ ] **E1. The browser set up passes its own judgement.** Fault, events on clicks. Fix, `gtm-setup` first.
 - [ ] **E2. Consent passes its tests.** Fault, unknown. Fix, `consent-mode` first.
 - [ ] **E3. One primary for each outcome.** Fault, an import and a tag both count. Fix, `conversion-tracking` first.
 - [ ] **E4. All present server senders are listed.** Store apps, CRM links, a past agency's container. Fault, a second sender turns up after launch. Fix, ask each platform's test tool which sources it receives.

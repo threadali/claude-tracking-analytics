@@ -60,7 +60,7 @@ Only the first kind can be counted in GA4 sessions. Google shows the third in it
 2. **Run the script.** It groups the sources, shows ranges and lists names that look like assistants and are not on the list.
 3. **Read the leftovers by hand.** Scan referral sources with more than a few visits. New assistants appear there first.
 4. **Build the channel group** with the rule below, placed above Referral.
-5. **Read the landing pages.** The top ten, each opened and read, with the four notes from the reference.
+5. **Read the landing pages.** The top ten, or all when there are fewer, each opened and read, with the four notes from the reference.
 6. **Compare quality** against Organic Search on the same landing pages, not site wide. Assistants send people to guides, search sends them everywhere.
 7. **Read Search Console** for Google's AI surfaces, on its own line.
 8. **Look at Direct on deep pages** as a clue.
@@ -147,16 +147,16 @@ A made up software review site, 90 days.
 
 The reading given. AI assistants sent 1.2 percent as many sessions as search. Their key event rate looks twice as high and the ranges are apart, but it rests on 30 key events and on different landing pages, so it is likely and not settled. Four comparison pages took 61 percent of the AI landings. Recommendation, add a clear next step to those four pages and look again in 90 days.
 
-## Score the report
-Out of 100. Pass line 80.
+## Judge the report
+Say in words which lines hold. The report waits while the rule or the scope does not. A gap in the others is named in it.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Rule | Saved above Referral, checked, dated |
-| 25 | Honest scope | The three kinds named, no estimate, no crawler counted |
-| 20 | Numbers | Counts beside rates, ranges shown |
-| 20 | Pages | Ten read, four notes each |
-| 10 | Next | One action for each finding, next date |
+| Part | Holds when |
+|---|---|
+| Rule | Saved above Referral, checked, dated |
+| Honest scope | The three kinds named, no estimate, no crawler counted |
+| Numbers | Counts beside rates, ranges shown |
+| Pages | The top ones read, four notes each |
+| Next | One action for each finding, next date |
 
 ## Illustration, a recipe site
 A made up recipe site publishes dishes that people ask about in plain words.
@@ -190,7 +190,7 @@ Source table, landing pages and actions are tables. Findings are short bullets.
 When a source is missing, print it. `skipped: server logs, no access. Fetches by assistants not reported.`
 
 ## Done means
-The rule is saved and checked, the report has counts with ranges, ten pages were read, the invisible part is named in words, and a date is set.
+The rule is saved and checked, the report has counts with ranges, the top landing pages were read, the invisible part is named in words, and a date is set.
 
 ## Related skills
 - The channel group. `ga4-setup`.

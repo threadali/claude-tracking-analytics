@@ -43,7 +43,7 @@ Analytics tells you what happened. An ad platform's conversions tell its bidding
 | Subscription software | Trial or account now, first payment later | The payment happens on the server, so send it from there |
 | Appointments on a third party page | Confirmed booking | The tool's own event or a webhook, see `tracking-debugging` for broken domains |
 
-**The job decides the depth.** New setup runs steps 1 to 8. "It shows no conversions" starts at step 1, then the under counting ladder. "It shows too many" starts at step 1, then the over counting ladder. An audit before scaling spend runs all, works through the 70 lines in `references/checks.md` for each platform, and ends with the score.
+**The job decides the depth.** New setup runs steps 1 to 8. "It shows no conversions" starts at step 1, then the under counting ladder. "It shows too many" starts at step 1, then the over counting ladder. An audit before scaling spend runs all, works through the 70 lines in `references/checks.md` for each platform, and ends with the judgement.
 
 ## 1. Inventory every action
 One row for each conversion action on every platform, including old and paused ones. Save it as a CSV with the columns the script asks for and run it from the skill's folder.
@@ -177,18 +177,18 @@ The ten tests in order, with how to clean up after a test order, are in `referen
 - Existing customers who sign in through the lead form.
 - Spam. A flood of cheap leads can be the bidding doing exactly what it was told.
 
-## Score
-Out of 100 for each platform. Pass line 80, with no error from the script.
+## Judge each platform
+Bidding can trust the signal when the script shows no error, the first four lines hold and consent is respected. A gap in the rest is named and goes into the actions.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Right goal | One primary for each outcome, and it is a result |
-| 20 | Fires on success | Failure, reload and triple click all tested |
-| 15 | Value and id | Real value, currency, unique id |
-| 15 | No double counting | Import, app, browser and server copies settled |
-| 10 | Click id and match data | Reaches the backend, consent respected |
-| 10 | Agrees with the backend | Ratio is possible, steady and explained |
-| 5 | Written down | Window, count setting and change dates logged |
+| Part | Holds when |
+|---|---|
+| Right goal | One primary for each outcome, and it is a result |
+| Fires on success | Failure, reload and triple click all tested |
+| Value and id | Real value, currency, unique id |
+| No double counting | Import, app, browser and server copies settled |
+| Click id and match data | Reaches the backend, consent respected |
+| Agrees with the backend | Ratio is possible, steady and explained |
+| Written down | Window, count setting and change dates logged |
 
 ## Fix order
 - **Quick.** Demote the duplicate primary, correct count settings, remove click goals from bidding, write down windows.

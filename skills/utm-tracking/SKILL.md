@@ -178,16 +178,16 @@ The script cannot follow a redirect, see a live ad or know your brand's spelling
 | A `{{` or `{` in the name | The platform's name field did not fill in | Fix the field's spelling, test live |
 | Two rows, one with `+` or `%20` | Typed names with spaces | Closed list |
 
-## Score the tagging
-Out of 100. Pass line 85. A tag with personal data scores zero until it is gone.
+## Judge the tagging
+Say in words which lines hold and what each gap does to the reports. A tag with personal data fails the whole set until it is gone.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Coverage | Every link in the "yes" rows carries tags |
-| 25 | Consistency | No spelling twins in the last 28 days |
-| 20 | Channels | Unassigned under about 2 percent |
-| 15 | Survival | Every kind clicked through its redirects |
-| 15 | Control | One page convention, register, one owner |
+| Part | Holds when |
+|---|---|
+| Coverage | Every link in the "yes" rows carries tags |
+| Consistency | No spelling twins in the last 28 days |
+| Channels | Unassigned under about 2 percent |
+| Survival | Every kind clicked through its redirects |
+| Control | One page convention, register, one owner |
 
 ## Fix order
 - **Quick.** Turn off double tagging, remove internal tags, correct capitals in templates.

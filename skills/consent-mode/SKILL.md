@@ -195,17 +195,17 @@ The tests show that something is wrong. `references/checks.md` finds why, with c
 - Consent kept by the browser while the banner's list of vendors has changed.
 - Preview mode that remembers an older choice.
 
-## Score
-Out of 100. Pass line 90. Any request to a vendor before a needed choice caps it at 50.
+## Judge the wiring
+Every line has to hold before launch, only the annotation follows it, and a test that was not run does not hold. Any request to a vendor before a needed choice is a stop, however good the rest is.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 30 | Before a choice | Tests 1, 8 and 12 clean on every template |
-| 25 | After a choice | Tests 2 to 5 exact, no reload |
-| 15 | Memory | Tests 6 and 10 |
-| 10 | Withdrawal | Test 7, with a visible route to it |
-| 10 | Coverage | Every tag listed, categorised and gated |
-| 10 | Record | Owner's decision, date, version, annotation |
+| Part | Holds when |
+|---|---|
+| Before a choice | Tests 1, 8 and 12 clean on every template |
+| After a choice | Tests 2 to 5 exact, no reload |
+| Memory | Tests 6 and 10 |
+| Withdrawal | Test 7, with a visible route to it |
+| Coverage | Every tag listed, categorised and gated |
+| Record | Owner's decision, date, version, annotation |
 
 ## What to tell people about the numbers
 - Reported visitors fall on launch day. It is a change of counting.
@@ -242,7 +242,7 @@ Tag list, test sheet and actions are tables. Findings are bullets with the reque
 5. **Test sheet.** Test, seen, pass, fail or not run.
 6. **Actions.** Number, action, who, effort, effect.
 7. **What reports will show** and the date to annotate.
-8. **Score, still open, questions for counsel.**
+8. **What does not hold, still open, questions for counsel.**
 
 When a source is missing, print it. `skipped: container access, not given. Requirements judged from network behaviour.`
 
