@@ -54,7 +54,7 @@ Templates for each, plus a bad month, a first report and a campaign wrap up, are
 - [ ] Movable holidays, sales and outages are listed for both periods.
 - [ ] Last report's numbers still match when pulled again. If not, say why.
 
-One failed line goes into the data notes. Two failed lines on one KPI and it gets no status. The full list, with the fault and fix for each, is D1 to D14 in `references/checks.md`. Run all of it for a monthly or quarterly report, and the seven above for a weekly note.
+A failed line goes into the data notes. When it could change how a KPI reads, that KPI gets no status. The full list, with the fault and fix for each, is D1 to D14 in `references/checks.md`. Run all of it for a monthly or quarterly report, and the seven above for a weekly note.
 
 ## 2. Do the sums
 Export one row for each day and run this from the skill's folder. A sample is in `assets/sample-daily.csv`.
@@ -97,7 +97,7 @@ Use the rules in the templates file, fixed before looking.
 - A status is about the KPI. Work that went well on a KPI that fell is still behind.
 
 ## 4. Find what drove it
-Two or three changes, no more. `references/checks.md` has an eight step route to the driver, with volume and rate worked apart. For each.
+The few changes that explain most of the move, usually two or three. `references/checks.md` has an eight step route to the driver, with volume and rate worked apart. For each.
 1. **What** moved, in counts.
 2. **Where.** Channel, then page, device or product. Use `traffic-drop-analysis` and its breakdown for a large move.
 3. **Why**, with its evidence word from the table. Because, most likely, may be, not known.
@@ -162,7 +162,7 @@ Written from the script output above for a made up bookkeeping firm.
 - A chart only when the shape matters. Its title says what it shows. "Leads rose after the form was shortened."
 - Read it aloud. Cut what you would not say.
 
-Before scoring, tick H1 to H9 and W1 to W12 in `references/checks.md`.
+Before judging it, tick H1 to H9 and W1 to W12 in `references/checks.md`.
 
 **Read it as the reader would.** Three questions, answered without scrolling. Are we on track. Why. What do you need from me.
 
@@ -178,17 +178,17 @@ Before scoring, tick H1 to H9 and W1 to W12 in `references/checks.md`.
 - Refunds that arrived after the last report.
 - An action from last month that quietly vanished. List last month's actions with done, late or dropped.
 
-## Score before it leaves
-Out of 100. Pass line 85. A wrong number or an unsupported "because" sends it back whatever the score.
+## Judge it before it leaves
+Say in words which lines hold. A wrong number, an unsupported "because", a hidden miss or a headline that leaves the reader's questions open sends it back.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Right numbers | Script used, three rechecked at the source, data list passed |
-| 20 | Conclusion first | Headline and decision answer the reader's three questions |
-| 20 | Causes | Evidence word fits the evidence, tests passed |
-| 15 | Honest | Misses, unknowns and last month's actions shown |
-| 15 | Actions | One owner, one date, expected effect each |
-| 5 | Short | Fits the length for this reader |
+| Part | Holds when |
+|---|---|
+| Right numbers | Script used, three rechecked at the source, data list passed |
+| Conclusion first | Headline and decision answer the reader's three questions |
+| Causes | Evidence word fits the evidence, tests passed |
+| Honest | Misses, unknowns and last month's actions shown |
+| Actions | One owner, one date, expected effect each |
+| Short | Fits the length for this reader |
 
 ## Illustration, the same month told twice
 Think of a made up gym chain in January, when many people join gyms. The numbers are illustrative.

@@ -175,23 +175,23 @@ All four tests is confirmed or likely, depending on the second source. Three is 
 - Last year's comparison holding a one off, such as press coverage.
 - A new internal filter that removed a call centre.
 
-## Score the diagnosis
-Out of 100. Pass line 75 before anything is done on it.
+## Judge the diagnosis
+Act on it when size, real or not, place and cause all hold. If one does not, name it, call the cause possible at most and give the next check. A form, page or tag seen broken is repaired without waiting for the rest.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 20 | Size | Whole weeks, last year, noise ruled out |
-| 25 | Real or not | Backend read and five proofs done |
-| 20 | Place | Segment explains most of it, second split done |
-| 25 | Cause | Four tests passed |
-| 10 | Honesty | Runner up named, unchecked sources listed |
+| Part | Holds when |
+|---|---|
+| Size | Whole weeks, last year, noise ruled out |
+| Real or not | Backend read and five proofs done |
+| Place | Segment explains most of it, second split done |
+| Cause | Four tests passed |
+| Honesty | Runner up named, unchecked sources listed |
 
 ## What to do next
 | Finding | Act now | Do not yet |
 |---|---|---|
 | Measurement | Fix, annotate, restate dates | Report the fall as lost business |
 | Technical search fault | Undo it, request a recheck of key pages | Rewrite content |
-| Rankings lost on a few pages | Compare each with what now ranks, improve the worst first | Change pages that held |
+| Rankings lost on a few pages | Find the cause first. Lost links, a technical change, a better page above. Improve a page only where it answers worse than what now ranks | Rewrite pages that still answer well |
 | Search update, many pages | List what fell and held, look for the shared trait | React within the rollout |
 | Fewer searches | Plan for the season, grow other topics | Call it a failure |
 | Paid stopped | Restore, check alerts | Raise bids to catch up |

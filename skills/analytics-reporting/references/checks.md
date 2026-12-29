@@ -49,7 +49,7 @@ Data D1 to D14. Sums N1 to N12. Causes C1 to C12. Honesty H1 to H9. Page W1 to W
 - [ ] **C9. A swing back to normal is called that.** Fault, a poor month followed by an ordinary one, sold as recovery. Fix, compare with the usual range, not with the low point.
 - [ ] **C10. One cause has one word.** Because, most likely, may be, not known. Fault, "because" on one source and a hunch. Fix, the table in the templates.
 - [ ] **C11. The opposite was tried.** Ask what would be true if the cause were wrong, and look once. Fault, only the evidence that agrees was looked for. Fix, write down what you looked at.
-- [ ] **C12. No more than three.** Fault, eight bullet reasons, which means none. Fix, the ones that explain most of the change in counts.
+- [ ] **C12. Only the few that matter.** Usually two or three. Fault, eight bullet reasons, which means none. Fix, the ones that explain most of the change in counts.
 
 ## Honesty
 - [ ] **H1. The worst KPI is on the first page.** Fault, it sits in an appendix. Fix, put it in the scorecard with its status.

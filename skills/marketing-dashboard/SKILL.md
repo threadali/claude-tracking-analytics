@@ -52,14 +52,14 @@ A dashboard is one screen that answers one question at a glance. Most fail becau
 ## The method
 1. **Pick the type.** It sets everything else.
 2. **Write the question** as the subtitle. If two questions are needed, build two dashboards.
-3. **Choose three to five KPIs** for the top row, taken from the measurement plan.
+3. **Choose the KPIs**, usually three to five, for the top row, taken from the measurement plan.
 4. **Give each KPI a comparison.** Previous period, last year or target.
-5. **Add one main trend chart** and two to four supporting views that explain the KPIs.
+5. **Add one main trend chart** and only the supporting views that explain the KPIs, usually two to four.
 6. **Pick each chart from the question it answers**, using the table.
 7. **Set ranges, filters and freshness.**
 8. **Run the checklist**, then build.
 
-9. **Lint the design sheet** and score it.
+9. **Lint the design sheet** and judge it.
 10. **Prove three numbers.** Each matched to its source by hand.
 11. **Ten second test** with someone who did not build it.
 12. **Look again after a month.** Which tiles changed a decision. Offer to archive the rest.
@@ -195,18 +195,18 @@ How to read this run. Impressions leave the top row, the pie of eight becomes so
 - Currency and time zone that differ between sources.
 - An empty day that shows as zero.
 
-## Score the dashboard
-Out of 100. Pass line 80. Any number that fails its check against the source holds the score at 50.
+## Judge the dashboard
+Say in words which lines hold. A number that fails its check against the source stops the launch. So does a missing question. Fix the rest by what would mislead a reader most.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 20 | Question | One, on the screen, with a reader and an action |
-| 20 | Right numbers | Three proven, definitions shown, record used |
-| 15 | Top row | Three to five, all pass the five tests, each compared |
-| 15 | Charts | Each fits its question, honest axes |
-| 10 | Reading | Ten second test passed, order runs general to detail |
-| 10 | Colour and access | One meaning for each, nothing by colour alone, readable contrast |
-| 10 | Upkeep | Freshness shown, owner named, access through a shared account |
+| Part | Holds when |
+|---|---|
+| Question | One, on the screen, with a reader and an action |
+| Right numbers | Three proven, definitions shown, record used |
+| Top row | All pass the five tests, each compared |
+| Charts | Each fits its question, honest axes |
+| Reading | Ten second test passed, order runs general to detail |
+| Colour and access | One meaning for each, nothing by colour alone, readable contrast |
+| Upkeep | Freshness shown, owner named, access through a shared account |
 
 ## Checklist before it ships
 The short list. For a review, or a dashboard that steers money, run every line of `references/review-checks.md`.
@@ -256,7 +256,7 @@ Tile sheet, checklist and actions are tables. A review is written as short bulle
 6. **Data needed.** Source, grain, owner, exists or not.
 7. **For a review.** Findings, worst first. Check id, tile, what a reader would wrongly conclude, fix. Wrong numbers come before looks.
 8. **Actions.** Number, action, who, effort, effect.
-9. **Score, checklist, still open.**
+9. **What does not hold, checklist, still open.**
 
 When a source is missing, print it. `skipped: CRM access, not given. Qualified leads tile designed, number not proven.`
 

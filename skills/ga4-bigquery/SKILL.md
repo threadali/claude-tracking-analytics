@@ -189,16 +189,16 @@ A gap of a few percent on sessions and users is normal. Orders and revenue shoul
 ## Tick before sharing
 Work through `references/checks.md`. It holds 45 checks with fault and fix on the question, data, grain, fields, orders, cost and result, and which to run first for each kind of request.
 
-## Score the query before it feeds a decision
-Out of 100. Pass line 85. An unrun query scores at most 40 and is labelled "written, not run".
+## Judge the query before it feeds a decision
+An unrun query is labelled "written, not run" and feeds no decision. A run one feeds a decision when the first four lines hold. Settle cost and care before it is saved or scheduled.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 20 | Question | Unit, scope and dates stated, grain is right |
-| 20 | Correct habits | Linter clean, reasons given for any warning |
-| 25 | Tested | One day run, one person followed by hand |
-| 20 | Checked | Compared with the interface or the store, gap explained |
-| 15 | Cost and care | Bytes known, columns named, no writes without a yes |
+| Part | Holds when |
+|---|---|
+| Question | Unit, scope and dates stated, grain is right |
+| Correct habits | Linter clean, reasons given for any warning |
+| Tested | One day run, one person followed by hand |
+| Checked | Compared with the interface or the store, gap explained |
+| Cost and care | Bytes known, columns named, no writes without a yes |
 
 ## Illustration, counting listeners or listening
 Picture a made up audio site with a `play_started` event.

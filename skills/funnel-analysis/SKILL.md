@@ -134,7 +134,7 @@ The biggest loss by count is usually near the top and the worst rate usually nea
 | All steps weak, all segments alike | The offer or the price. No page fix will do |
 | Best step for years, no segment gap | Leave it |
 
-Score three candidates from 1 to 5 on prize, evidence and ease, multiply, and take the highest. Show the scores.
+Weigh the real candidates on prize, evidence and ease, in words. Pick one and say why it beats the next best. If only one leak is real, say so.
 
 ## Size the prize
 1. Take people at the start of the weak step.
@@ -179,16 +179,16 @@ A total rate can fall with no step getting worse, because more people came from 
 - Averages over weekdays and sale days.
 - Segment hunting. Twenty splits will show a gap by chance. Ask for it again in the next period.
 
-## Score the finding
-Out of 100. Pass line 75 before anyone changes a page for it.
+## Judge the finding
+Nobody changes a page for it until the counts, tracking and leak lines hold. If evidence or prize is thin, call it a lead to test. A step that is plainly broken is repaired, not tested.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Counts | Plausibility list passed, one definition |
-| 20 | Tracking | Leaking step tested by hand on two devices |
-| 25 | Leak | Real gap or a dated fall, repeated in a second period |
-| 15 | Evidence | Two kinds beyond counts |
-| 15 | Prize | Upper bound and careful case with sums |
+| Part | Holds when |
+|---|---|
+| Counts | Plausibility list passed, one definition |
+| Tracking | Leaking step tested by hand on two devices |
+| Leak | Real gap or a dated fall, repeated in a second period |
+| Evidence | Two kinds beyond counts |
+| Prize | Upper bound and careful case with sums |
 
 ## Illustration, a sign up on two screens
 A made up language app lets people begin a lesson before they create an account. All numbers here are illustrative.
@@ -216,11 +216,11 @@ Funnel, comparison, candidates and actions are tables. The rest is short bullets
 2. **Definition** in two lines.
 3. **Script output.**
 4. **Splits**, only those that changed the answer.
-5. **Candidates scored** and the one chosen.
+5. **Candidates compared** and why the chosen one wins.
 6. **Prize**, both cases, with sums.
 7. **What was seen at the step**, on phone and desktop.
 8. **Leads to test.** Number, lead, evidence for, what would show it wrong, who, effort.
-9. **Score, what was not checked, still open.**
+9. **What does not hold, what was not checked, still open.**
 
 When a source is missing, print it. `skipped: payment provider report, no access. Declines cannot be told from people who left.`
 

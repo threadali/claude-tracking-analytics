@@ -215,16 +215,16 @@ A made up skincare store, one month. Spend was 9,000 on Meta and 6,000 on Google
 
 The reading given. Revenue divided by all ad spend is 4.0, and each new customer cost 39.47 in ads. Those two numbers are the scoreboard. Meta claims 310 orders and last click gives it 95. The truth sits between, because Meta creates demand that later arrives through search and direct. Google's 280 includes 120 brand searches from people who already knew the store. The decision asked was whether to move 3,000 from Meta to Google. Answer, not on this evidence. Hold Meta back in one region for three weeks and watch total orders there. If orders hold, Meta is over credited and the money moves. If they fall, the platform numbers were closer to right than last click.
 
-## Score the conclusion
-Out of 100. Below 60 give no budget advice, only the next test. From 60 to 79 a small step. 80 and up a full step.
+## Judge the conclusion
+Say in words which lines hold. Without the anchor or a clean signal give no budget advice, only the next test. With both, the table in step 8 sets the size of the step.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Anchor | Backend orders, revenue, new customers, true spend |
-| 20 | Clean signal | Inputs list ticked |
-| 20 | Several views | Claims, clicks, people and movement all read |
-| 25 | Cause | A holdout or a clear past change supports it |
-| 10 | Plain about doubt | Confidence and runner up stated |
+| Part | Holds when |
+|---|---|
+| Anchor | Backend orders, revenue, new customers, true spend |
+| Clean signal | Inputs list ticked |
+| Several views | Claims, clicks, people and movement all read |
+| Cause | A holdout or a clear past change supports it |
+| Plain about doubt | Confidence and runner up stated |
 
 ## Illustration, a drink with no click
 A made up drinks brand puts its name on sports events. Almost none of that ends in a click, and most cans are sold in shops.
@@ -254,7 +254,7 @@ Claims, paths and actions are tables. Channel readings are five short bullets ea
 5. **Channels**, largest spend first.
 6. **Test plan** with its decision rule.
 7. **Actions.** Number, step, amount, who, start, review date, what would reverse it.
-8. **Score, inputs that were missing, still open.**
+8. **What does not hold, inputs that were missing, still open.**
 
 When a source is missing, print it. `skipped: customer answers, never asked. Channels with no clicks cannot be judged.`
 
