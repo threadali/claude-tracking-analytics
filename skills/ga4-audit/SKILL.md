@@ -140,7 +140,7 @@ A suspect is not a finding. Open the row, read it, look at its landing pages, th
 - **The 404 page.** Without a tag, broken campaign links stay invisible.
 
 ## 5. Score it
-Save id and result to a CSV and run the scorer. `na` leaves the sum. `unchecked` leaves the sum and lowers coverage.
+The score is a hint about where to start. Its weights and bands are this skill's own working values, so the verdict in step 6 decides what can be used, and it wins where the two differ. Save id and result to a CSV and run the scorer. `na` leaves the sum. `unchecked` leaves the sum and lowers coverage.
 
 ```
 $ python scripts/score_audit.py assets/sample-results.csv
@@ -171,7 +171,7 @@ Use `python3` where `python` is not found. For a few checks, `--results C1=fail 
 | Band | Final score | What it means |
 |---|---|---|
 | Reliable | 90 and up | Decide from it. Audit again in six to twelve months |
-| Usable with care | 75 to 89 | The pass line. Use trends and shares, know the listed caveats |
+| Usable with care | 75 to 89 | Use trends and shares, know the listed caveats |
 | Directional only | 60 to 74 | Compare weeks, do not move budget on it |
 | Not for money decisions | Under 60, or any critical fail | Fix first, then restart the comparison from the fix date |
 
@@ -304,7 +304,7 @@ Next step by finding. Hand over the findings file and the results CSV.
 - Failed S1, S3, S7. `utm-tracking`.
 - F faults. `ga4-setup`.
 - No plan to audit against. `measurement-plan` before anything is rebuilt.
-- Once the score is 75 or more. `attribution-analysis` and `analytics-reporting`.
+- Once the trust lines you need say yes, or with care and the caveat written down. `attribution-analysis` and `analytics-reporting`.
 
 ## Limits
 Say which access was available and which areas rest on what the owner said. The ranges in the checks are working ranges to start from, not thresholds published by Google. Screen names follow GA4 as described in December 2026 and move often. The score ranks problems inside one property. It is not a benchmark against other companies.

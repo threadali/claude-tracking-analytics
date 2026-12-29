@@ -167,16 +167,16 @@ A worked value bridge, clues to read in ten records, the monthly watch and wordi
 | Results inside one ad platform | That platform | Comparing ads and audiences within it |
 | Google search demand | Search Console | Queries and pages |
 
-## Score the explanation
-Out of 100. Pass line 80. Below it, call the answer provisional.
+## Judge the explanation
+The answer stands when alignment and matching hold and the largest cause is proven. Until then call it provisional and say which part is missing.
 
-| Points | Category | Full marks when |
-|---|---|---|
-| 25 | Alignment | All six checks done, none assumed |
-| 30 | Matching | By id on both sides. By day only, 10 at most |
-| 20 | Causes | Largest cause proven, others with evidence |
-| 15 | Remainder | Under about 2 percent |
-| 10 | Going forward | Record named, gap band and check date set |
+| Part | Holds when |
+|---|---|
+| Alignment | All six checks done, none assumed |
+| Matching | By id on both sides. By day only gives an outline |
+| Causes | Largest cause proven, others with evidence |
+| Remainder | Under about 2 percent |
+| Going forward | Record named, gap band and check date set |
 
 ## Fixes by cause
 | Cause | Fix | Effort | Who |
@@ -219,7 +219,7 @@ Findings are short bullets. The alignment list, matcher output, bridge and actio
 6. **Findings**, largest first. What, how many, proof, cause, how sure.
 7. **Actions.** Number, action, who, effort, records it should recover.
 8. **System of record** and the gap to expect, with the next check date.
-9. **Score and still open.**
+9. **What does not hold and still open.**
 
 When a source is missing, print it. `skipped: GA4 transaction list, not supplied. Compared by day only.`
 

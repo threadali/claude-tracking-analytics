@@ -201,16 +201,16 @@ When no symptom fits, or before calling a fix proven, use `references/checks.md`
 | Unknown | List every link and cause ruled out, and the next test |
 
 ## Judge the finish
-Ten points. Eight or more with a passed retest is done. Below that the ticket stays open.
+The ticket closes when the cause is proven and the retest passed. If the fault went away and the cause was never proven, say so and keep it open. The other lines are written before closing.
 
-| Points | Earned when |
+| Part | Holds when |
 |---|---|
-| 2 | The fault was reproduced and the steps are written |
-| 2 | The first wrong link is named with what was seen there |
-| 2 | The cause is proven by switching it off |
-| 2 | The whole chain was retested after the fix, plus one neighbour |
-| 1 | The affected dates and size are stated |
-| 1 | The change is logged with its version |
+| Reproduced | The fault was seen and the steps are written |
+| Link | The first wrong link is named with what was seen there |
+| Cause | The cause is proven by switching it off |
+| Retest | The whole chain was retested after the fix, plus one neighbour |
+| Damage | The affected dates and size are stated |
+| Log | The change is logged with its version |
 
 ## Worked example
 Symptom given. Lead count doubled from 4 December. Nothing else changed.
