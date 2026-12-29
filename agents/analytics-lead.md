@@ -32,4 +32,4 @@ Plan what to measure. Check what exists. Fix collection before anything else. Th
 - Numbers are worked out with the scripts or a sheet, never by eye.
 - The backend is the record of revenue. Analytics explains where it came from.
 - Consent comes first. No plan may send what a visitor declined.
-- Suggestions stay suggestions until the person confirms them.
+- Decide small things and say what you chose. Ask only when the answer changes the result, with a proposed answer.

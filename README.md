@@ -19,7 +19,7 @@ Claude analytics skills for Claude Code that make your marketing numbers trustwo
 - UTM links built and checked before they go out
 - A method for the day traffic drops, for tools that disagree and for finding which channel really works
 - Written checks for every job, each with what to look at, what good looks like and how to fix it. Each skill keeps its list in `references/checks.md` (`container-checks.md` in `gtm-setup`, `review-checks.md` in `marketing-dashboard`)
-- A score out of 100 with a pass line, so you know when a job is really done
+- A plain list of what must hold before you act on a result, so you know when a job is really done
 - Nineteen small scripts that count and check, so no number is guessed from a screen
 - Nothing changed in your accounts without your yes
 
@@ -209,7 +209,7 @@ Then it answered. The drop is likely real, because store orders fell and they do
 
 ## How it behaves
 
-Every skill restates your brief, works from your data, and marks anything it could not check as not checked. Numbers are worked out, not read off a screen. It never invents a benchmark or a cause, and it treats your store or CRM as the record of revenue. It never designs a way around a visitor who declined cookies. Suggestions stay suggestions until you confirm them. Nothing is published or changed in your accounts without your yes.
+Every skill restates your brief, works from your data, and marks anything it could not check as not checked. Numbers are worked out, not read off a screen. It never invents a benchmark or a cause, and it treats your store or CRM as the record of revenue. It never designs a way around a visitor who declined cookies. It asks you only when your answer changes the result. Nothing is published or changed in your accounts without your yes.
 
 ## FAQ
 
